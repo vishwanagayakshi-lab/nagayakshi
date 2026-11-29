@@ -1,0 +1,51 @@
+{
+  "hero": {
+    "badge": "Annual Grand Festival",
+    "title": "Shankarodath Ayilyam<br>Valiya Arattu Mahotsavam 2026",
+    "tagline": "October 26 – November 2, 2026 — Sree Pulikkal Vishwanagayakshi Temple",
+    "scheduleCta": "View Full Schedule",
+    "offerCta": "Make an Offering"
+  },
+  "announce": {
+    "greeting": "Namaskaram,",
+    "body1": "We are happy to inform devotees that the <strong>Shankarodath Ayilyam Valiya Arattu Mahotsavam</strong>, conducted every year at Sree Pulikkal Vishwanagayakshi Temple, Thekkumpuram, Kavilpad, will be held on Monday, 2nd November 2026 (1202 Thulam 16).",
+    "body2": "The celebration begins with Kodiyettam on October 26th (Thulam 9th) and concludes on November 2nd (Thulam 16th). The Kodiyettam, poojas at the different Kavus, and special poojas at the Nilavara and Machakam are conducted elaborately under the auspicious supervision of the Kshetra Tantri, Brahmasree Shankarodath Ambotti Thampuran.",
+    "body3": "It is our humble request that devotees take part in all the special poojas and receive the blessings of the Nagadevis and Nagadevas.",
+    "sign": "— Kovilakam Trust"
+  },
+  "annadhanam": {
+    "title": "Annadhanam — Sacred Offering of Food",
+    "time": "11:30 AM on 2nd November 2026",
+    "sponsor": "Sponsored by Nagaraj & Vani Nagaraj, SPAN Technology Services Pvt. Ltd., Coimbatore"
+  },
+  "schedule": {
+    "label": "Nine Sacred Days",
+    "title": "Festival Schedule",
+    "intro": "October 26 – November 2, 2026",
+    "note": "Nadathurappu resumes November 9th (Thulam 23); regular Nithyapooja resumes November 10th (Thulam 24). The Trust has full authority to make changes to the programme."
+  },
+  "culture": {
+    "label": "Shankarodath Nagasandhya",
+    "title": "Cultural Programmes"
+  },
+  "offerings": {
+    "label": "Vazhipaadukal",
+    "title": "Special Poojas & Offerings",
+    "intro": "Sponsor a special pooja during the Mahotsavam",
+    "poojaHeader": "Pooja",
+    "amountHeader": "Amount (₹)"
+  },
+  "payment": {
+    "title": "Make an Offering",
+    "text": "Select a pooja and fill in your details below—this information is used for your sankalpa and payment receipt.",
+    "bankTitle": "Prefer Bank Transfer?",
+    "bankDetails": "Account No: 120024145263 · IFSC Code: CNRB0014460 · Bank: Canara Bank, Branch: Puthur",
+    "bankNote": "For enquiries and to arrange offerings: +91 99463 73522 · +91 89213 32023 · 0491 2552910"
+  },
+  "cta": {
+    "title": "Join Us for the Mahotsavam",
+    "address": "Shankarodath Kovilakam, Thekkumpuram, Kavilpad, Olavakkode, Palakkad – 678012, Kerala",
+    "visit": "Plan Your Visit",
+    "call": "Call: +91 99463 73522"
+  }
+}

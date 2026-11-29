@@ -1,5 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('poojas-noorum-paalum', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Noorum Paalum | Classic Naga Offering | Nagayakshi Temple">
@@ -7,22 +13,22 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>
     <div class="pooja-hero-content">
-      <span class="pooja-badge">Monthly Ritual</span>
-      <h1>Noorum Paalum</h1>
-      <p class="pooja-tagline">Kerala&#8217;s most sacred Naga offering — rice and milk presented with devotion to the divine serpents</p>
+      <span class="pooja-badge">{t.hero.badge}</span>
+      <h1>{t.hero.title}</h1>
+      <p class="pooja-tagline">{t.hero.tagline}</p>
       <div class="pooja-quick-info">
         <div class="quick-info-item">
-          <span class="info-label">Frequency</span>
-          <span class="info-value">Monthly / As Needed</span>
+          <span class="info-label">{t.hero.freqLabel}</span>
+          <span class="info-value">{t.hero.freqValue}</span>
         </div>
         <div class="quick-info-item">
-          <span class="info-label">Duration</span>
-          <span class="info-value">1&#8211;2 hours</span>
+          <span class="info-label">{t.hero.durationLabel}</span>
+          <span class="info-value">{t.hero.durationValue}</span>
         </div>
       </div>
       <div class="hero-ctas">
-        <a href="/support/pooja-request?homam=Noorum%20Paalum" class="btn-primary-gold">Enquire</a>
-        <a href="#details" class="btn-secondary-outline">Learn More</a>
+        <a href={href('support/pooja-request?homam=Noorum%20Paalum')} class="btn-primary-gold">{t.hero.cta}</a>
+        <a href="#details" class="btn-secondary-outline">{t.hero.learnMore}</a>
       </div>
     </div>
   </section>
@@ -30,73 +36,36 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section" id="details">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>What is Noorum Paalum?</h2>
+        <h2>{t.details.heading}</h2>
       </div>
       <div class="content-grid">
         <div class="content-main">
-          <p class="intro-text">
-            Noorum Paalum (Malayalam: നൂറും പാലും) is one of the most ancient and widespread
-            serpent-deity offerings in Kerala, literally meaning "rice flour and milk." This
-            offering is presented to Naga deities at Sarpa Kavu (serpent groves) to pacify
-            Sarpa Dosha, invoke blessings for childless couples, remove obstacles to marriage,
-            and seek the Naga deity&#8217;s protection for the household and all its members.
-            It is the foundational offering upon which all other Naga rituals are built.
-          </p>
-          <h3>The Significance of Noorum Paalum</h3>
-          <p>
-            Rice (Nooram) and milk (Paalum) are the two most primal offerings in Kerala&#8217;s
-            Naga tradition. Rice symbolizes the earth&#8217;s abundance and the devotee&#8217;s
-            surrender of the harvest to the divine. Milk, drawn from the sacred cow, represents
-            purity, nourishment, and the flowing grace of the deity. Together, they form the
-            simplest yet most complete offering one can make to the Naga.
-          </p>
+          <p class="intro-text">{t.details.intro}</p>
+          <h3>{t.details.significanceHeading}</h3>
+          <p>{t.details.significanceBody}</p>
           <div class="variant-cards">
-            <div class="variant-card">
-              <h4>1. Basic Noorum Paalum</h4>
-              <p>
-                <strong>For:</strong> Regular Naga propitiation<br>
-                <strong>Includes:</strong> Rice flour offering, milk pouring, flowers, lamps,
-                and basic Naga mantra recitation at the serpent shrine
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>2. Noorum Paalum with Payasabali</h4>
-              <p>
-                <strong>For:</strong> Enhanced blessings for progeny or marriage<br>
-                <strong>Includes:</strong> Noorum Paalum combined with sweet rice pudding
-                (payasam) offered to the Naga deity for sweetness and fulfillment of wishes
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>3. Saparivara Noorum Paalum</h4>
-              <p>
-                <strong>For:</strong> Comprehensive household Naga blessings<br>
-                <strong>Includes:</strong> Full Naga family worship with Noorum Paalum offered
-                to all eight Naga deities (Ashta Nagas) and their consorts
-              </p>
-            </div>
+            {t.details.variants.map((v: any) => (
+              <div class="variant-card">
+                <h4>{v.title}</h4>
+                <p>
+                  <strong>For:</strong> {v.for}<br />
+                  <strong>Includes:</strong> {v.includes}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
         <div class="content-sidebar">
           <div class="info-box">
-            <h4>Quick Facts</h4>
+            <h4>{t.details.factsHeading}</h4>
             <ul>
-              <li>Kerala&#8217;s most common Naga offering</li>
-              <li>Can be performed monthly on Ayilyam</li>
-              <li>Suitable for all Sarpa Dosha types</li>
-              <li>Simple yet highly efficacious</li>
-              <li>Ideal for first-time Naga worshippers</li>
+              {t.details.facts.map((f: string) => <li>{f}</li>)}
             </ul>
           </div>
           <div class="info-box highlight">
-            <h4>Best For</h4>
+            <h4>{t.details.bestForHeading}</h4>
             <ul>
-              <li>Sarpa Dosha relief</li>
-              <li>Childlessness &amp; progeny</li>
-              <li>Delayed or blocked marriage</li>
-              <li>Skin disorders (Naga-related)</li>
-              <li>Household protection</li>
-              <li>Regular Naga worship</li>
+              {t.details.bestFor.map((f: string) => <li>{f}</li>)}
             </ul>
           </div>
         </div>
@@ -107,58 +76,32 @@ import Layout from '../../layouts/Layout.astro';
   <section class="tradition-section">
     <div class="pooja-container">
       <div class="section-header">
-        <span class="section-label">Sacred Origins</span>
-        <h2>The Tradition of Noorum Paalum</h2>
+        <span class="section-label">{t.tradition.label}</span>
+        <h2>{t.tradition.heading}</h2>
       </div>
       <div class="tradition-story">
         <div class="story-image">
-          <img src="/images/Noorum%20Paalum.jpeg" alt="Noorum Paalum offering at Naga shrine">
+          <img src="/images/Noorum%20Paalum.jpeg" alt="Noorum Paalum offering at Naga shrine" />
         </div>
         <div class="story-content">
-          <h3>The Original Naga Offering</h3>
-          <p>
-            In Kerala&#8217;s ancient Naga worship tradition, the Sarpa Kavu (sacred serpent
-            groves) adjacent to family homesteads were the primary sites of Naga veneration.
-            These groves, undisturbed by human activity, were believed to be the dwelling places
-            of the Naga deities who protected the family land. The daily or monthly Noorum Paalum
-            maintained this sacred relationship between the family and the resident Naga.
-          </p>
-          <p>
-            Over centuries, as urbanization reduced the Sarpa Kavus, the practice moved into
-            dedicated Naga temples like Sree Pulikkal Vishwanagayakshi Temple, where the same
-            ancient tradition is maintained with complete ritual authenticity under the guidance
-            of Ambotti Thampuran.
-          </p>
+          <h3>{t.tradition.originalHeading}</h3>
+          <p>{t.tradition.originalBody1}</p>
+          <p>{t.tradition.originalBody2}</p>
           <div class="scripture-quote">
-            <p>
-              &#8220;May the Nagas, who dwell in the earth, water, and sky, accept this
-              offering of Noorum Paalum and grant long life, prosperity, and children
-              to the devotee who offers with a pure heart.&#8221;
-            </p>
-            <span class="quote-attribution">&#8212; Kerala Naga Pooja Tradition, Oral Lineage</span>
+            <p>&#8220;{t.tradition.quote}&#8221;</p>
+            <span class="quote-attribution">{t.tradition.quoteAttribution}</span>
           </div>
         </div>
       </div>
       <div class="tradition-variants">
-        <h3>Ritual Details</h3>
+        <h3>{t.tradition.detailsHeading}</h3>
         <div class="variant-detail">
-          <h4>Auspicious Timing</h4>
-          <p>
-            Noorum Paalum is most potent when performed on Ayilyam Nakshathra (the serpent
-            star), which occurs monthly. It is also performed on Pooyam, Atham, and on the
-            Naga Panchami festival. In cases of urgent need, it may be performed on any day
-            auspicious to the individual&#8217;s nakshatra.
-          </p>
+          <h4>{t.tradition.timingHeading}</h4>
+          <p>{t.tradition.timingBody}</p>
         </div>
         <div class="variant-detail">
-          <h4>What Happens During the Ritual</h4>
-          <p>
-            The priest prepares the offering vessels with rice flour mixed with water into a
-            smooth paste, which is shaped into symbolic serpent forms. Fresh milk is poured
-            over the Naga shrine. Specific Naga stotras and the Sarpa Sukta from the Atharva
-            Veda are recited. The ritual concludes with a lamp offering (deepa aradhana)
-            and the distribution of prasadam including turmeric, flowers, and sacred ash.
-          </p>
+          <h4>{t.tradition.happensHeading}</h4>
+          <p>{t.tradition.happensBody}</p>
         </div>
       </div>
     </div>
@@ -166,14 +109,14 @@ import Layout from '../../layouts/Layout.astro';
 
   <section class="booking-cta-section" id="booking">
     <div class="booking-cta-container">
-      <h2>Enquire About Noorum Paalum</h2>
+      <h2>{t.booking.heading}</h2>
       <p>
-        Most auspicious on <strong>Ayilyam Nakshathra</strong> &#8212; performed monthly<br>
-        Also available on request for any auspicious day
+        {t.booking.prefix} <strong>{t.booking.strong}</strong> {t.booking.suffix}<br />
+        {t.booking.line2}
       </p>
       <div class="booking-cta-buttons">
-        <a href="/support/pooja-request?homam=Noorum%20Paalum" class="btn-primary-gold btn-large">Enquire Now</a>
-        <a href="tel:+919946373522" class="btn-secondary-outline">Call: +91 9946373522</a>
+        <a href={href('support/pooja-request?homam=Noorum%20Paalum')} class="btn-primary-gold btn-large">{t.booking.cta}</a>
+        <a href="tel:+919946373522" class="btn-secondary-outline">{t.booking.call}</a>
       </div>
     </div>
   </section>

@@ -1,0 +1,62 @@
+{
+  "hero": {
+    "eyebrow": "The Living Root of This Sacred Land",
+    "title": "Kashyapa Maharishi",
+    "subtitle": "Saptarishi. Father of the Nagas. The ancient sage whose divine presence consecrates every grain of this sacred earth."
+  },
+  "verse": "\"To step onto this land is not to visit a temple — it is to enter the living ashram of Sage Kashyapa, whose prayers still echo through these sacred groves.\"",
+  "sage": {
+    "label": "The Saptarishi",
+    "title": "Who Was Kashyapa Maharishi?",
+    "p1": "Among the seven great sages — the Saptarishis — who form the pillars of Vedic civilization, Kashyapa Maharishi stands as one of the most foundational. He is not simply a historical figure of ancient scripture; he is a cosmic architect whose lineage gave rise to the very fabric of creation.",
+    "p2": "Sage Kashyapa is revered as the progenitor of the Devas, the Asuras, and — most significantly for this sacred land — the Nagas. Through his divine union with Kadru, the great serpent race was born. Every Naga deity worshipped in the world traces its sacred lineage to this great sage.",
+    "p3Html": "His wisdom was so profound that it birthed its own scripture — the <em>Kashyapa Samhita</em> — a revered Vedic text that governs the worship of the Nagas to this day. At the Pulikkal Vishwanagayakshi Temple, the rituals performed by Ambotti Thampuran draw directly from this ancient tradition established by the sage himself.",
+    "facts": [
+      { "icon": "📿", "title": "Saptarishi", "body": "One of the seven cosmic sages who embody the divine wisdom of the Vedas" },
+      { "icon": "🐍", "title": "Father of the Nagas", "body": "Through Kadru, father of the entire Naga race — the divine serpent deities" },
+      { "icon": "📖", "title": "Kashyapa Samhita", "body": "Author of the sacred text governing authentic Naga worship traditions" }
+    ]
+  },
+  "ashram": {
+    "label": "The Ancient Hermitage",
+    "title": "The Kashyapa Ashram",
+    "p1": "The land of Kavilpad in Palakkad, Kerala — where the Pulikkal Shankarodath Kovilakam stands today — was once the vibrant hermitage of Sage Kashyapa himself.",
+    "p2": "It was on this very earth that the great Maharishi performed his most intense tapas (sacred austerities), invoked the divine, and established a space of extraordinary cosmic energy. The ancient lore of the temple affirms that the sage chose this land not by chance, but through divine sankalpa — a conscious spiritual intention that permanently consecrated the ground beneath.",
+    "p3Html": "The primary deities enshrined in the temple's Srilakam — the sanctum sanctorum — are believed to be rooted in the <em>Thevara Sankalpa</em>: the original divine invocation and worship rituals first initiated by Sage Kashyapa on this soil. What the priests perform today is not ceremony — it is a continuation of that primordial act of worship.",
+    "p4": "For the devotee who understands this, walking into the temple complex is not an ordinary act of faith. It is an act of stepping into a living tradition, breathing the same consecrated air that once surrounded a sage of cosmic stature."
+  },
+  "nilavara": {
+    "label": "The Sacred Heart",
+    "title": "The Nilavara — Eternal Abode of the Sage",
+    "p1": "Within the sacred precincts of the traditional Nalambalam — the inner temple enclosure — lies the ancestral Nilavara: a consecrated underground vault of profound spiritual significance.",
+    "p2": "Temple lore and the unbroken memory of its lineage hold that this vault enshrines the eternal spiritual presence of Kashyapa Maharishi — his Samadhi, where his divine consciousness remains permanently established. This is not legend alone; it is the living conviction of every priest and devotee who has felt the extraordinary energy that radiates from within.",
+    "p3Html": "Inside this deeply consecrated space, Kashyapa Maharishi is worshipped with profound reverence as <strong>Nagamuthassan</strong> — the Grandfather of all Nagas. The Chaitanya, the divine consciousness of the sage and the devathas he invoked, are believed to reside here permanently, silently blessing all who seek with a pure heart.",
+    "p4": "It is this eternal presence that imbues the temple with an energy unlike any other Naga kshetra in Kerala. Devotees who pray here do not merely offer rituals to an enshrined deity — they pray in the very presence of the sage who gave birth to the Nagas, on the very earth he consecrated."
+  },
+  "trinity": {
+    "label": "The Living Legacy",
+    "title": "The Divine Naga Trinity",
+    "intro": "Because this land is the ashram of the father of the Nagas, the serpent worship here carries a potency that is rare in the spiritual world. Three supreme Naga deities are worshipped together in a single sanctum — a distinction unique to this temple.",
+    "cards": [
+      { "number": "I", "title": "Nagaraja Swamy", "body": "The King of Serpents — the direct divine offspring of Sage Kashyapa and Kadru. His presence here, on his father's sacred land, is the homecoming of a divine son to his father's abode.", "featured": false },
+      { "number": "II", "title": "Vishwanagayakshi Amma", "body": "The reigning Empress of the Yaksha Kula and self-manifested (Swayambhu) matriarch of the Nagas. Her divine manifestation on this land is inseparable from the sanctity established by the sage.", "featured": true },
+      { "number": "III", "title": "Sarpayakshi Amma", "body": "The sovereign mother and eternal protector of all serpents. Her presence completes the divine trinity, creating a confluence of Naga energy found nowhere else.", "featured": false }
+    ]
+  },
+  "significance": {
+    "label": "For the Devotee",
+    "title": "Why This Sacred Land Is Extraordinary",
+    "cards": [
+      { "icon": "🌿", "title": "Unbroken Vedic Lineage", "body": "Guided by Ambotti Thampuran, the temple preserves a form of worship that draws directly from the Kashyapa Samhita — the same sacred text authored by the sage whose presence graces this land. This is Vedic tradition in its most authentic form." },
+      { "icon": "✨", "title": "Amplified Grace", "body": "Praying in the presence of a Maharishi's eternal abode is considered among the most auspicious acts in the Hindu tradition. Devotees seeking relief from Naga Dosha, Kala Sarpa Dosha, or life's persistent obstacles find the remedies performed here carry an exceptional depth of efficacy." },
+      { "icon": "🌳", "title": "The Seven Sacred Kavus", "body": "Surrounding the sage's eternal abode are seven highly protected Sarpa Kavus — sacred groves that serve as the ecological and spiritual guardians of his consecrated land. Devotees who walk through these untamed groves report experiencing a profound quieting of the mind and a deep physical peace." },
+      { "icon": "🔱", "title": "The Father's Own Land", "body": "Nowhere else does one worship Nagaraja on the very soil where his father, the sage who gave birth to the entire Naga race, established his ashram. The prayers offered here carry a filial energy — a son receiving blessings in his father's own home." }
+    ]
+  },
+  "cta": {
+    "title": "Come. This Land Awaits You.",
+    "body": "For centuries, seekers have arrived at this sacred ground carrying the weight of unseen obstacles, ancestral burdens, and unanswered prayers. And they have left — lighter, quieter, and touched by a grace that belongs to this ancient earth alone.",
+    "primary": "Explore Sacred Rituals",
+    "secondary": "Plan Your Visit"
+  }
+}

@@ -1,5 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { tPage } from '../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('support', locale);
 ---
 
 <Layout title="Support Kavu Preservation | Nagayakshi Temple">
@@ -8,8 +12,8 @@ import Layout from '../layouts/Layout.astro';
   <section class="support-hero">
     <div class="support-hero-overlay"></div>
     <div class="support-hero-content">
-      <h1>Preserve the Sacred Kavus</h1>
-      <p>Help protect and restore the seven ancient Sarpa groves for future generations</p>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.subtitle}</p>
     </div>
   </section>
 
@@ -17,13 +21,11 @@ import Layout from '../layouts/Layout.astro';
   <section class="unavailable-section">
     <div class="support-container">
       <div class="unavailable-card">
-        <h2>Online Donations Temporarily Unavailable</h2>
+        <h2>{t.unavailable.title}</h2>
         <p>
-          We&#8217;re currently not accepting online donations through this page. If you&#8217;d
-          like to support the temple or the Kavu preservation effort, please contact the temple
-          office directly.
+          {t.unavailable.body}
         </p>
-        <a href="tel:+919946373522" class="btn-primary-gold">Call: +91 9946373522</a>
+        <a href="tel:+919946373522" class="btn-primary-gold">{t.unavailable.cta}</a>
       </div>
     </div>
   </section>

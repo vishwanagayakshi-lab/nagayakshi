@@ -1,15 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('poojas', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Temple Poojas & Rituals | Sree Vishwanagayakshi Temple">
-  
+
   <!-- Hero -->
   <section class="poojas-hero">
     <div class="poojas-hero-overlay"></div>
     <div class="poojas-hero-content">
-      <h1>Sacred Rituals & Poojas</h1>
-      <p>Traditional remedies performed with Vedic authenticity for spiritual wellbeing</p>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.subtitle}</p>
     </div>
   </section>
 
@@ -18,19 +24,19 @@ import Layout from '../layouts/Layout.astro';
     <div class="poojas-container">
       <!-- Desktop tabs -->
       <div class="filter-tabs">
-        <button class="filter-tab active" data-filter="all">All Poojas</button>
-        <button class="filter-tab" data-filter="monthly">Monthly</button>
-        <button class="filter-tab" data-filter="annual">Annual</button>
-        <button class="filter-tab" data-filter="special">Special Events</button>
-        <button class="filter-tab" data-filter="onsite">On-Site Services</button>
+        <button class="filter-tab active" data-filter="all">{t.filters.all}</button>
+        <button class="filter-tab" data-filter="monthly">{t.filters.monthly}</button>
+        <button class="filter-tab" data-filter="annual">{t.filters.annual}</button>
+        <button class="filter-tab" data-filter="special">{t.filters.special}</button>
+        <button class="filter-tab" data-filter="onsite">{t.filters.onsite}</button>
       </div>
       <!-- Mobile dropdown -->
       <select class="filter-select" id="filter-select">
-        <option value="all">All Poojas</option>
-        <option value="monthly">Monthly</option>
-        <option value="annual">Annual</option>
-        <option value="special">Special Events</option>
-        <option value="onsite">On-Site Services</option>
+        <option value="all">{t.filters.all}</option>
+        <option value="monthly">{t.filters.monthly}</option>
+        <option value="annual">{t.filters.annual}</option>
+        <option value="special">{t.filters.special}</option>
+        <option value="onsite">{t.filters.onsite}</option>
       </select>
     </div>
   </section>
@@ -41,295 +47,280 @@ import Layout from '../layouts/Layout.astro';
 
       <!-- Monthly Poojas -->
       <div class="pooja-card" data-category="monthly">
-        <a href="/poojas/ayilyam" class="card-link" aria-label="Ayilyam Pooja details"></a>
+        <a href={href('poojas/ayilyam')} class="card-link" aria-label="Ayilyam Pooja details"></a>
         <div class="card-image">
           <img src="/images/Ayiliyam.png" alt="Ayilyam Pooja">
         </div>
         <div class="card-body">
-          <div class="pooja-badge monthly-badge">Monthly</div>
-          <h3>Ayilyam Pooja</h3>
-          <p class="pooja-deity">For Nagaraja, Nagayakshi &amp; Sarpayakshiamma</p>
+          <div class="pooja-badge monthly-badge">{t.cards[0].badge}</div>
+          <h3>{t.cards[0].title}</h3>
+          <p class="pooja-deity">{t.cards[0].deity}</p>
           <p class="pooja-description">
-            The most powerful monthly remedy for Sarpa Dosha, performed on Ayilyam Nakshathra.
-            Includes Noorum Paalum, Payasabali, and Saparivara variants.
+            {t.cards[0].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Ayilyam%20Pooja" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Ayilyam%20Pooja')} class="btn-book">{t.cards[0].cta}</a>
           </div>
         </div>
       </div>
 
       <div class="pooja-card" data-category="monthly">
-        <a href="/poojas/noorum-paalum" class="card-link" aria-label="Noorum Paalum details"></a>
+        <a href={href('poojas/noorum-paalum')} class="card-link" aria-label="Noorum Paalum details"></a>
         <div class="card-image">
           <img src="/images/Noorum%20Paalum.jpeg" alt="Noorum Paalum">
         </div>
         <div class="card-body">
-          <div class="pooja-badge monthly-badge">Monthly</div>
-          <h3>Noorum Paalum</h3>
-          <p class="pooja-deity">For Naga Deities</p>
+          <div class="pooja-badge monthly-badge">{t.cards[1].badge}</div>
+          <h3>{t.cards[1].title}</h3>
+          <p class="pooja-deity">{t.cards[1].deity}</p>
           <p class="pooja-description">
-            Kerala&#8217;s most sacred Naga offering — rice flour and milk presented to the
-            divine serpents for Sarpa Dosha relief, progeny blessings, and household protection.
+            {t.cards[1].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Noorum%20Paalum" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Noorum%20Paalum')} class="btn-book">{t.cards[1].cta}</a>
           </div>
         </div>
       </div>
 
       <!-- Annual Events -->
       <div class="pooja-card featured" data-category="annual">
-        <a href="/poojas/kala-sarpa-bali" class="card-link" aria-label="Kala Sarpa Bali details"></a>
-        <div class="featured-tag">Most Powerful</div>
+        <a href={href('poojas/kala-sarpa-bali')} class="card-link" aria-label="Kala Sarpa Bali details"></a>
+        <div class="featured-tag">{t.cards[2].tag}</div>
         <div class="card-image">
           <img src="/images/Kala%20sarppabali%20pooja.jpeg" alt="Kala Sarpa Bali">
         </div>
         <div class="card-body">
-          <div class="pooja-badge annual-badge">Annual Event</div>
-          <h3>Kala Sarpa Bali</h3>
-          <p class="pooja-deity">For Rahu, Ketu &amp; Kala Sarpa Deities</p>
+          <div class="pooja-badge annual-badge">{t.cards[2].badge}</div>
+          <h3>{t.cards[2].title}</h3>
+          <p class="pooja-deity">{t.cards[2].deity}</p>
           <p class="pooja-description">
-            The most intensive annual remedy for severe Kala Sarpa Dosha.
-            Full-day ceremony for comprehensive karmic healing.
+            {t.cards[2].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Kala%20Sarpa%20Bali" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Kala%20Sarpa%20Bali')} class="btn-book">{t.cards[2].cta}</a>
           </div>
         </div>
       </div>
 
       <div class="pooja-card" data-category="annual">
-        <a href="/poojas/guruthi-pooja" class="card-link" aria-label="Maha Guruthi Pooja details"></a>
+        <a href={href('poojas/guruthi-pooja')} class="card-link" aria-label="Maha Guruthi Pooja details"></a>
         <div class="card-image">
           <img src="/images/Maha%20Guruthi%20Pooja.jpeg" alt="Maha Guruthi Pooja">
         </div>
         <div class="card-body">
-          <div class="pooja-badge annual-badge">Annual Event</div>
-          <h3>Maha Guruthi Pooja</h3>
-          <p class="pooja-deity">For Goddess Bhadrakali</p>
+          <div class="pooja-badge annual-badge">{t.cards[3].badge}</div>
+          <h3>{t.cards[3].title}</h3>
+          <p class="pooja-deity">{t.cards[3].deity}</p>
           <p class="pooja-description">
-            Powerful offering ceremony to Goddess Bhadrakali for protection, enemy destruction,
-            and fulfillment of specific wishes.
+            {t.cards[3].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Maha%20Guruthi%20Pooja" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Maha%20Guruthi%20Pooja')} class="btn-book">{t.cards[3].cta}</a>
           </div>
         </div>
       </div>
 
       <!-- Special Events -->
       <div class="pooja-card" data-category="special">
-        <a href="/poojas/navagraha-homam" class="card-link" aria-label="Navagraha Homam details"></a>
+        <a href={href('poojas/navagraha-homam')} class="card-link" aria-label="Navagraha Homam details"></a>
         <div class="card-image">
           <img src="/images/navagraha-idols-1.jpg" alt="Navagraha Homam">
         </div>
         <div class="card-body">
-          <div class="pooja-badge special-badge">Special Event</div>
-          <h3>Navagraha Homam</h3>
-          <p class="pooja-deity">For the Nine Planetary Deities</p>
+          <div class="pooja-badge special-badge">{t.cards[4].badge}</div>
+          <h3>{t.cards[4].title}</h3>
+          <p class="pooja-deity">{t.cards[4].deity}</p>
           <p class="pooja-description">
-            Powerful fire ritual to pacify malefic planetary positions and strengthen beneficial planets.
-            Balances planetary energies in your horoscope.
+            {t.cards[4].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Navagraha%20Homam" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Navagraha%20Homam')} class="btn-book">{t.cards[4].cta}</a>
           </div>
         </div>
       </div>
 
       <div class="pooja-card" data-category="special">
-        <a href="/poojas/pratyangira-homam" class="card-link" aria-label="Maha Pratyangira Homam details"></a>
+        <a href={href('poojas/pratyangira-homam')} class="card-link" aria-label="Maha Pratyangira Homam details"></a>
         <div class="card-image">
           <img src="/images/Mahaprathyangari%20homam1.jpeg" alt="Maha Pratyangira Homam">
         </div>
         <div class="card-body">
-          <div class="pooja-badge special-badge">Special Event</div>
-          <h3>Maha Pratyangira Homam</h3>
-          <p class="pooja-deity">For Goddess Maha Pratyangira</p>
+          <div class="pooja-badge special-badge">{t.cards[5].badge}</div>
+          <h3>{t.cards[5].title}</h3>
+          <p class="pooja-deity">{t.cards[5].deity}</p>
           <p class="pooja-description">
-            Intense protective ritual for removing black magic, evil eye, and negative energies.
-            Invokes fierce protective powers against all forms of harm.
+            {t.cards[5].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Maha%20Pratyangira%20Homam" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Maha%20Pratyangira%20Homam')} class="btn-book">{t.cards[5].cta}</a>
           </div>
         </div>
       </div>
 
       <div class="pooja-card" data-category="special">
-        <a href="/support/pooja-request?homam=Ganapathi%20Homam" class="card-link" aria-label="Ganapathi Homam enquiry"></a>
+        <a href={href('support/pooja-request?homam=Ganapathi%20Homam')} class="card-link" aria-label="Ganapathi Homam enquiry"></a>
         <div class="card-image">
           <img src="/images/Tantra.jpg" alt="Ganapathi Homam">
         </div>
         <div class="card-body">
-          <div class="pooja-badge special-badge">Special Event</div>
-          <h3>Ganapathi Homam</h3>
-          <p class="pooja-deity">For Lord Ganapati</p>
+          <div class="pooja-badge special-badge">{t.cards[6].badge}</div>
+          <h3>{t.cards[6].title}</h3>
+          <p class="pooja-deity">{t.cards[6].deity}</p>
           <p class="pooja-description">
-            Traditional fire ritual to Lord Ganesha for removing obstacles in life, business,
-            and education. Brings auspicious beginnings and smooth progress.
+            {t.cards[6].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Ganapathi%20Homam" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Ganapathi%20Homam')} class="btn-book">{t.cards[6].cta}</a>
           </div>
         </div>
       </div>
 
       <div class="pooja-card" data-category="special">
-        <a href="/poojas/kala-sarpa-shanti-homam" class="card-link" aria-label="Kala Sarpa Shanti Homam details"></a>
+        <a href={href('poojas/kala-sarpa-shanti-homam')} class="card-link" aria-label="Kala Sarpa Shanti Homam details"></a>
         <div class="card-image">
           <img src="/images/Kala%20sarppabali%20pooja.jpeg" alt="Kala Sarpa Shanti Homam">
         </div>
         <div class="card-body">
-          <div class="pooja-badge special-badge">Special Event</div>
-          <h3>Kala Sarpa Shanti Homam</h3>
-          <p class="pooja-deity">For Rahu &amp; Ketu</p>
+          <div class="pooja-badge special-badge">{t.cards[7].badge}</div>
+          <h3>{t.cards[7].title}</h3>
+          <p class="pooja-deity">{t.cards[7].deity}</p>
           <p class="pooja-description">
-            Fire ritual for mild to moderate Kala Sarpa Dosha. Less intensive than the annual
-            Bali but highly effective for ongoing relief and protection.
+            {t.cards[7].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Kala%20Sarpa%20Shanti%20Homam" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Kala%20Sarpa%20Shanti%20Homam')} class="btn-book">{t.cards[7].cta}</a>
           </div>
         </div>
       </div>
 
       <div class="pooja-card" data-category="special">
-        <a href="/poojas/sarpa-bali" class="card-link" aria-label="Sarpa Bali Pooja details"></a>
+        <a href={href('poojas/sarpa-bali')} class="card-link" aria-label="Sarpa Bali Pooja details"></a>
         <div class="card-image">
           <img src="/images/Sarppabali%20pooja.jpeg" alt="Sarpa Bali Pooja">
         </div>
         <div class="card-body">
-          <div class="pooja-badge special-badge">Special Event</div>
-          <h3>Sarpa Bali Pooja</h3>
-          <p class="pooja-deity">For Naga Deities</p>
+          <div class="pooja-badge special-badge">{t.cards[8].badge}</div>
+          <h3>{t.cards[8].title}</h3>
+          <p class="pooja-deity">{t.cards[8].deity}</p>
           <p class="pooja-description">
-            Sacred offerings to propitiate the Naga deities and dissolve Sarpa Dosha afflictions
-            affecting health, progeny, and family welfare.
+            {t.cards[8].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Sarpa%20Bali%20Pooja" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Sarpa%20Bali%20Pooja')} class="btn-book">{t.cards[8].cta}</a>
           </div>
         </div>
       </div>
 
       <div class="pooja-card" data-category="special">
-        <a href="/poojas/ashta-naga-pooja" class="card-link" aria-label="Ashta Naga Pooja details"></a>
+        <a href={href('poojas/ashta-naga-pooja')} class="card-link" aria-label="Ashta Naga Pooja details"></a>
         <div class="card-image">
           <img src="/images/Ayiliyam.png" alt="Ashta Naga Pooja">
         </div>
         <div class="card-body">
-          <div class="pooja-badge special-badge">Special Event</div>
-          <h3>Ashta Naga Pooja</h3>
-          <p class="pooja-deity">For the Eight Divine Serpents</p>
+          <div class="pooja-badge special-badge">{t.cards[9].badge}</div>
+          <h3>{t.cards[9].title}</h3>
+          <p class="pooja-deity">{t.cards[9].deity}</p>
           <p class="pooja-description">
-            Complete worship of all eight Naga deities for total protection, prosperity, and
-            liberation from all forms of Sarpa Dosha and ancestral serpent karma.
+            {t.cards[9].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Ashta%20Naga%20Pooja" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Ashta%20Naga%20Pooja')} class="btn-book">{t.cards[9].cta}</a>
           </div>
         </div>
       </div>
 
       <!-- Supreme & Special Rituals -->
       <div class="pooja-card featured" data-category="annual">
-        <a href="/poojas/shiva-vaishnava-shaktheya-homam" class="card-link" aria-label="Shaiva Vaishnava Shaktheya Homam details"></a>
-        <div class="featured-tag">Supreme Ritual</div>
+        <a href={href('poojas/shiva-vaishnava-shaktheya-homam')} class="card-link" aria-label="Shaiva Vaishnava Shaktheya Homam details"></a>
+        <div class="featured-tag">{t.cards[10].tag}</div>
         <div class="card-image">
           <img src="/images/Noorum%20Paalum.jpeg" alt="Shaiva Vaishnava Shaktheya Homam">
         </div>
         <div class="card-body">
-          <div class="pooja-badge annual-badge">Annual Event</div>
-          <h3>Shaiva Vaishnava Shaktheya Homam</h3>
-          <p class="pooja-deity">For Lord Shiva, Vishnu &amp; Goddess Shakti</p>
+          <div class="pooja-badge annual-badge">{t.cards[10].badge}</div>
+          <h3>{t.cards[10].title}</h3>
+          <p class="pooja-deity">{t.cards[10].deity}</p>
           <p class="pooja-description">
-            The most powerful tri-unity fire ritual invoking the combined cosmic energies of Shiva,
-            Vishnu, and Shakti for complete divine protection and blessings.
+            {t.cards[10].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Shaiva%20Vaishnava%20Shaktheya%20Homam" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Shaiva%20Vaishnava%20Shaktheya%20Homam')} class="btn-book">{t.cards[10].cta}</a>
           </div>
         </div>
       </div>
 
       <div class="pooja-card" data-category="special">
-        <a href="/poojas/sarva-karya-siddhi-puja" class="card-link" aria-label="Sarvaishwarya Karyasiddhi Puja details"></a>
+        <a href={href('poojas/sarva-karya-siddhi-puja')} class="card-link" aria-label="Sarvaishwarya Karyasiddhi Puja details"></a>
         <div class="card-image">
           <img src="/images/temple.jpg" alt="Sarvaishwarya Karyasiddhi Puja">
         </div>
         <div class="card-body">
-          <div class="pooja-badge special-badge">Special Event</div>
-          <h3>Sarvaishwarya Karyasiddhi Puja</h3>
-          <p class="pooja-deity">For Ganesha, Lakshmi, Vishnu, Durga &amp; Navagrahas</p>
+          <div class="pooja-badge special-badge">{t.cards[11].badge}</div>
+          <h3>{t.cards[11].title}</h3>
+          <p class="pooja-deity">{t.cards[11].deity}</p>
           <p class="pooja-description">
-            Comprehensive Vedic ceremony invoking seven divine powers for accomplishing all tasks,
-            removing obstacles, and achieving complete success in every sphere of life.
+            {t.cards[11].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Sarvaishwarya%20Karyasiddhi%20Puja" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Sarvaishwarya%20Karyasiddhi%20Puja')} class="btn-book">{t.cards[11].cta}</a>
           </div>
         </div>
       </div>
 
       <div class="pooja-card" data-category="special">
-        <a href="/poojas/panjastra-homam" class="card-link" aria-label="Panjastra Homam details"></a>
+        <a href={href('poojas/panjastra-homam')} class="card-link" aria-label="Panjastra Homam details"></a>
         <div class="card-image">
           <img src="/images/Mahaprathyangari%20homam1.jpeg" alt="Panjastra Homam">
         </div>
         <div class="card-body">
-          <div class="pooja-badge special-badge">Special Event</div>
-          <h3>Panjastra Homam</h3>
-          <p class="pooja-deity">For Lord Vishnu's Five Divine Weapons</p>
+          <div class="pooja-badge special-badge">{t.cards[12].badge}</div>
+          <h3>{t.cards[12].title}</h3>
+          <p class="pooja-deity">{t.cards[12].deity}</p>
           <p class="pooja-description">
-            Sacred fire ceremony invoking Lord Vishnu's five divine weapons — Sudarshana Chakra,
-            Panchajanya, Kaumodaki, Nandaka, and Saranga — for complete protection from all dangers.
+            {t.cards[12].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Panjastra%20Homam" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Panjastra%20Homam')} class="btn-book">{t.cards[12].cta}</a>
           </div>
         </div>
       </div>
 
       <!-- On-Site Services -->
       <div class="pooja-card onsite-card" data-category="onsite">
-        <a href="/support/pooja-request?homam=Griha%20Pravesham%20%26%20Naga%20Avahanam" class="card-link" aria-label="Griha Pravesham enquiry"></a>
+        <a href={href('support/pooja-request?homam=Griha%20Pravesham%20%26%20Naga%20Avahanam')} class="card-link" aria-label="Griha Pravesham enquiry"></a>
         <div class="card-image">
           <img src="/images/temple%20main%20entrance.jpg" alt="Griha Pravesham">
         </div>
         <div class="card-body">
-          <div class="pooja-badge onsite-badge">On-Site Service</div>
-          <h3>Griha Pravesham &amp; Naga Avahanam</h3>
-          <p class="pooja-deity">House Blessing &amp; Sarpa Protection Installation</p>
+          <div class="pooja-badge onsite-badge">{t.cards[13].badge}</div>
+          <h3>{t.cards[13].title}</h3>
+          <p class="pooja-deity">{t.cards[13].deity}</p>
           <p class="pooja-description">
-            Complete house warming combined with Sarpa protection installation.
-            Priests travel to your location with all ritual materials.
+            {t.cards[13].desc}
           </p>
           <div class="onsite-note">
-            Host arranges: Travel for 6 people, accommodation, local transport
+            {t.cards[13].note}
           </div>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=Griha%20Pravesham%20%26%20Naga%20Avahanam" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=Griha%20Pravesham%20%26%20Naga%20Avahanam')} class="btn-book">{t.cards[13].cta}</a>
           </div>
         </div>
       </div>
 
       <div class="pooja-card onsite-card" data-category="onsite">
-        <a href="/support/pooja-request?homam=On-Site%20Sarpa%20Pooja" class="card-link" aria-label="On-Site Sarpa Pooja enquiry"></a>
+        <a href={href('support/pooja-request?homam=On-Site%20Sarpa%20Pooja')} class="card-link" aria-label="On-Site Sarpa Pooja enquiry"></a>
         <div class="card-image">
           <img src="/images/temple1.jpg" alt="On-Site Sarpa Pooja">
         </div>
         <div class="card-body">
-          <div class="pooja-badge onsite-badge">On-Site Service</div>
-          <h3>On-Site Sarpa Pooja</h3>
-          <p class="pooja-deity">At Your Location</p>
+          <div class="pooja-badge onsite-badge">{t.cards[14].badge}</div>
+          <h3>{t.cards[14].title}</h3>
+          <p class="pooja-deity">{t.cards[14].deity}</p>
           <p class="pooja-description">
-            Any of our temple poojas performed at your home, office, or property. Ideal
-            for those who cannot travel to Kerala.
+            {t.cards[14].desc}
           </p>
           <div class="pooja-actions">
-            <a href="/support/pooja-request?homam=On-Site%20Sarpa%20Pooja" class="btn-book">Enquire</a>
+            <a href={href('support/pooja-request?homam=On-Site%20Sarpa%20Pooja')} class="btn-book">{t.cards[14].cta}</a>
           </div>
         </div>
       </div>
@@ -340,28 +331,28 @@ import Layout from '../layouts/Layout.astro';
   <!-- Not Sure Section -->
   <section class="guidance-section">
     <div class="guidance-container">
-      <h2>Not Sure Which Pooja to Choose?</h2>
+      <h2>{t.guidance.title}</h2>
       <p class="guidance-intro">
-        Different life situations require different spiritual remedies. Let us help you choose the right pooja.
+        {t.guidance.intro}
       </p>
-      
+
       <div class="guidance-grid">
         <div class="guidance-option">
-          <h3>📞 Call for Guidance</h3>
-          <p>Speak with our temple staff or Ambotti Thampuran for personalized recommendation</p>
-          <a href="tel:+919946373522" class="btn-guidance">Call: +91 9946373522</a>
+          <h3>{t.guidance.call.heading}</h3>
+          <p>{t.guidance.call.body}</p>
+          <a href="tel:+919946373522" class="btn-guidance">{t.guidance.call.cta}</a>
         </div>
-        
+
         <div class="guidance-option">
-          <h3>📋 Use Our Guide</h3>
-          <p>Check our detailed protocols page to understand which ritual is appropriate for your situation</p>
-          <a href="/protocols" class="btn-guidance">View Protocols Guide</a>
+          <h3>{t.guidance.guide.heading}</h3>
+          <p>{t.guidance.guide.body}</p>
+          <a href={href('protocols')} class="btn-guidance">{t.guidance.guide.cta}</a>
         </div>
-        
+
         <div class="guidance-option">
-          <h3>💬 WhatsApp Us</h3>
-          <p>Send your name and situation description for personalized guidance</p>
-          <a href="https://wa.me/919946373522" class="btn-guidance" target="_blank">WhatsApp Now</a>
+          <h3>{t.guidance.whatsapp.heading}</h3>
+          <p>{t.guidance.whatsapp.body}</p>
+          <a href="https://wa.me/919946373522" class="btn-guidance" target="_blank">{t.guidance.whatsapp.cta}</a>
         </div>
       </div>
     </div>
@@ -372,37 +363,23 @@ import Layout from '../layouts/Layout.astro';
     <div class="poojas-container">
       <div class="info-grid">
         <div class="info-card">
-          <h3>How to Enquire</h3>
+          <h3>{t.info.enquire.title}</h3>
           <ol>
-            <li>Click "Enquire" on any pooja</li>
-            <li>Fill out the enquiry form with your details</li>
-            <li>We will contact you to confirm the date &amp; details</li>
-            <li>Receive preparation guidelines before the ritual</li>
-            <li>Prasadam couriered to your address after the pooja</li>
+            {t.info.enquire.steps.map((step: string) => <li>{step}</li>)}
           </ol>
         </div>
-        
+
         <div class="info-card">
-          <h3>What You'll Receive</h3>
+          <h3>{t.info.receive.title}</h3>
           <ul>
-            <li>Confirmation with exact date & time</li>
-            <li>Pre-pooja preparation guidelines</li>
-            <li>WhatsApp updates during ceremony</li>
-            <li>Photos/videos of your ritual</li>
-            <li>Prasadam couriered to your address</li>
-            <li>Post-pooja instructions & follow-up</li>
+            {t.info.receive.items.map((item: string) => <li>{item}</li>)}
           </ul>
         </div>
-        
+
         <div class="info-card">
-          <h3>Important Notes</h3>
+          <h3>{t.info.notes.title}</h3>
           <ul>
-            <li>All poojas performed by trained Vedic priests</li>
-            <li>Sankalpa (intention) uses your name; Nakshatra can be included if known</li>
-            <li>In-person participation always welcome</li>
-            <li>Advance booking required for annual events</li>
-            <li>Custom timings available on request</li>
-            <li>Group bookings get special coordination</li>
+            {t.info.notes.items.map((item: string) => <li>{item}</li>)}
           </ul>
         </div>
       </div>

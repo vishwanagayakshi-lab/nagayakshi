@@ -1,5 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('kashyapa-maharishi', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Kashyapa Maharishi — The Sacred Legacy | Sree Pulikkal Vishwanagayakshi Temple">
@@ -8,63 +14,40 @@ import Layout from '../layouts/Layout.astro';
   <section class="km-hero">
     <div class="km-hero-overlay"></div>
     <div class="km-hero-content">
-      <span class="hero-eyebrow">The Living Root of This Sacred Land</span>
-      <h1>Kashyapa Maharishi</h1>
-      <p>Saptarishi. Father of the Nagas. The ancient sage whose divine presence consecrates every grain of this sacred earth.</p>
+      <span class="hero-eyebrow">{t.hero.eyebrow}</span>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.subtitle}</p>
     </div>
   </section>
 
   <!-- Opening Verse -->
   <section class="verse-section">
     <div class="verse-container">
-      <blockquote class="opening-verse">
-        "To step onto this land is not to visit a temple — it is to enter the living ashram of Sage Kashyapa, whose prayers still echo through these sacred groves."
-      </blockquote>
+      <blockquote class="opening-verse">{t.verse}</blockquote>
     </div>
   </section>
 
   <!-- Section 1: The Sage -->
   <section class="story-section bg-base">
     <div class="story-container">
-      <div class="story-label">The Saptarishi</div>
-      <h2>Who Was Kashyapa Maharishi?</h2>
+      <div class="story-label">{t.sage.label}</div>
+      <h2>{t.sage.title}</h2>
 
       <div class="story-grid">
         <div class="story-text">
-          <p class="story-lead">
-            Among the seven great sages — the Saptarishis — who form the pillars of Vedic civilization,
-            Kashyapa Maharishi stands as one of the most foundational. He is not simply a historical figure
-            of ancient scripture; he is a cosmic architect whose lineage gave rise to the very fabric of creation.
-          </p>
-          <p>
-            Sage Kashyapa is revered as the progenitor of the Devas, the Asuras, and — most significantly
-            for this sacred land — the Nagas. Through his divine union with Kadru, the great serpent race
-            was born. Every Naga deity worshipped in the world traces its sacred lineage to this great sage.
-          </p>
-          <p>
-            His wisdom was so profound that it birthed its own scripture — the <em>Kashyapa Samhita</em> —
-            a revered Vedic text that governs the worship of the Nagas to this day. At the Pulikkal
-            Vishwanagayakshi Temple, the rituals performed by Ambotti Thampuran draw directly from
-            this ancient tradition established by the sage himself.
-          </p>
+          <p class="story-lead">{t.sage.p1}</p>
+          <p>{t.sage.p2}</p>
+          <p set:html={t.sage.p3Html} />
         </div>
 
         <div class="story-facts">
-          <div class="fact-card">
-            <div class="fact-icon">📿</div>
-            <h4>Saptarishi</h4>
-            <p>One of the seven cosmic sages who embody the divine wisdom of the Vedas</p>
-          </div>
-          <div class="fact-card">
-            <div class="fact-icon">🐍</div>
-            <h4>Father of the Nagas</h4>
-            <p>Through Kadru, father of the entire Naga race — the divine serpent deities</p>
-          </div>
-          <div class="fact-card">
-            <div class="fact-icon">📖</div>
-            <h4>Kashyapa Samhita</h4>
-            <p>Author of the sacred text governing authentic Naga worship traditions</p>
-          </div>
+          {t.sage.facts.map((fact: { icon: string; title: string; body: string }) => (
+            <div class="fact-card">
+              <div class="fact-icon">{fact.icon}</div>
+              <h4>{fact.title}</h4>
+              <p>{fact.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -73,33 +56,14 @@ import Layout from '../layouts/Layout.astro';
   <!-- Section 2: The Ashram -->
   <section class="story-section bg-alt">
     <div class="story-container">
-      <div class="story-label">The Ancient Hermitage</div>
-      <h2>The Kashyapa Ashram</h2>
+      <div class="story-label">{t.ashram.label}</div>
+      <h2>{t.ashram.title}</h2>
 
       <div class="story-text-wide">
-        <p class="story-lead">
-          The land of Kavilpad in Palakkad, Kerala — where the Pulikkal Shankarodath Kovilakam
-          stands today — was once the vibrant hermitage of Sage Kashyapa himself.
-        </p>
-        <p>
-          It was on this very earth that the great Maharishi performed his most intense tapas
-          (sacred austerities), invoked the divine, and established a space of extraordinary
-          cosmic energy. The ancient lore of the temple affirms that the sage chose this land
-          not by chance, but through divine sankalpa — a conscious spiritual intention that
-          permanently consecrated the ground beneath.
-        </p>
-        <p>
-          The primary deities enshrined in the temple's Srilakam — the sanctum sanctorum —
-          are believed to be rooted in the <em>Thevara Sankalpa</em>: the original divine
-          invocation and worship rituals first initiated by Sage Kashyapa on this soil.
-          What the priests perform today is not ceremony — it is a continuation of that
-          primordial act of worship.
-        </p>
-        <p>
-          For the devotee who understands this, walking into the temple complex is not
-          an ordinary act of faith. It is an act of stepping into a living tradition,
-          breathing the same consecrated air that once surrounded a sage of cosmic stature.
-        </p>
+        <p class="story-lead">{t.ashram.p1}</p>
+        <p>{t.ashram.p2}</p>
+        <p set:html={t.ashram.p3Html} />
+        <p>{t.ashram.p4}</p>
       </div>
     </div>
   </section>
@@ -108,32 +72,12 @@ import Layout from '../layouts/Layout.astro';
   <section class="nilavara-section">
     <div class="nilavara-container">
       <div class="nilavara-content">
-        <div class="story-label light">The Sacred Heart</div>
-        <h2>The Nilavara — Eternal Abode of the Sage</h2>
-        <p>
-          Within the sacred precincts of the traditional Nalambalam — the inner temple enclosure —
-          lies the ancestral Nilavara: a consecrated underground vault of profound spiritual
-          significance.
-        </p>
-        <p>
-          Temple lore and the unbroken memory of its lineage hold that this vault enshrines
-          the eternal spiritual presence of Kashyapa Maharishi — his Samadhi, where his divine
-          consciousness remains permanently established. This is not legend alone; it is the
-          living conviction of every priest and devotee who has felt the extraordinary energy
-          that radiates from within.
-        </p>
-        <p>
-          Inside this deeply consecrated space, Kashyapa Maharishi is worshipped with profound
-          reverence as <strong>Nagamuthassan</strong> — the Grandfather of all Nagas. The
-          Chaitanya, the divine consciousness of the sage and the devathas he invoked, are
-          believed to reside here permanently, silently blessing all who seek with a pure heart.
-        </p>
-        <p>
-          It is this eternal presence that imbues the temple with an energy unlike any other
-          Naga kshetra in Kerala. Devotees who pray here do not merely offer rituals to an
-          enshrined deity — they pray in the very presence of the sage who gave birth to the
-          Nagas, on the very earth he consecrated.
-        </p>
+        <div class="story-label light">{t.nilavara.label}</div>
+        <h2>{t.nilavara.title}</h2>
+        <p>{t.nilavara.p1}</p>
+        <p>{t.nilavara.p2}</p>
+        <p set:html={t.nilavara.p3Html} />
+        <p>{t.nilavara.p4}</p>
       </div>
     </div>
   </section>
@@ -141,42 +85,18 @@ import Layout from '../layouts/Layout.astro';
   <!-- Section 4: The Naga Trinity -->
   <section class="story-section bg-base">
     <div class="story-container">
-      <div class="story-label">The Living Legacy</div>
-      <h2>The Divine Naga Trinity</h2>
-      <p class="section-intro">
-        Because this land is the ashram of the father of the Nagas, the serpent worship here
-        carries a potency that is rare in the spiritual world. Three supreme Naga deities are
-        worshipped together in a single sanctum — a distinction unique to this temple.
-      </p>
+      <div class="story-label">{t.trinity.label}</div>
+      <h2>{t.trinity.title}</h2>
+      <p class="section-intro">{t.trinity.intro}</p>
 
       <div class="trinity-grid">
-        <div class="trinity-card">
-          <div class="trinity-number">I</div>
-          <h3>Nagaraja Swamy</h3>
-          <p>
-            The King of Serpents — the direct divine offspring of Sage Kashyapa and Kadru.
-            His presence here, on his father's sacred land, is the homecoming of a divine
-            son to his father's abode.
-          </p>
-        </div>
-        <div class="trinity-card featured">
-          <div class="trinity-number">II</div>
-          <h3>Vishwanagayakshi Amma</h3>
-          <p>
-            The reigning Empress of the Yaksha Kula and self-manifested (Swayambhu)
-            matriarch of the Nagas. Her divine manifestation on this land is inseparable
-            from the sanctity established by the sage.
-          </p>
-        </div>
-        <div class="trinity-card">
-          <div class="trinity-number">III</div>
-          <h3>Sarpayakshi Amma</h3>
-          <p>
-            The sovereign mother and eternal protector of all serpents. Her presence
-            completes the divine trinity, creating a confluence of Naga energy found
-            nowhere else.
-          </p>
-        </div>
+        {t.trinity.cards.map((card: { number: string; title: string; body: string; featured: boolean }) => (
+          <div class:list={['trinity-card', { featured: card.featured }]}>
+            <div class="trinity-number">{card.number}</div>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -184,53 +104,17 @@ import Layout from '../layouts/Layout.astro';
   <!-- Section 5: Why It Matters -->
   <section class="story-section bg-alt">
     <div class="story-container">
-      <div class="story-label">For the Devotee</div>
-      <h2>Why This Sacred Land Is Extraordinary</h2>
+      <div class="story-label">{t.significance.label}</div>
+      <h2>{t.significance.title}</h2>
 
       <div class="significance-grid">
-        <div class="significance-card">
-          <div class="sig-icon">🌿</div>
-          <h3>Unbroken Vedic Lineage</h3>
-          <p>
-            Guided by Ambotti Thampuran, the temple preserves a form of worship that
-            draws directly from the Kashyapa Samhita — the same sacred text authored
-            by the sage whose presence graces this land. This is Vedic tradition in
-            its most authentic form.
-          </p>
-        </div>
-
-        <div class="significance-card">
-          <div class="sig-icon">✨</div>
-          <h3>Amplified Grace</h3>
-          <p>
-            Praying in the presence of a Maharishi's eternal abode is considered among
-            the most auspicious acts in the Hindu tradition. Devotees seeking relief from
-            Naga Dosha, Kala Sarpa Dosha, or life's persistent obstacles find the
-            remedies performed here carry an exceptional depth of efficacy.
-          </p>
-        </div>
-
-        <div class="significance-card">
-          <div class="sig-icon">🌳</div>
-          <h3>The Seven Sacred Kavus</h3>
-          <p>
-            Surrounding the sage's eternal abode are seven highly protected Sarpa Kavus —
-            sacred groves that serve as the ecological and spiritual guardians of his
-            consecrated land. Devotees who walk through these untamed groves report
-            experiencing a profound quieting of the mind and a deep physical peace.
-          </p>
-        </div>
-
-        <div class="significance-card">
-          <div class="sig-icon">🔱</div>
-          <h3>The Father's Own Land</h3>
-          <p>
-            Nowhere else does one worship Nagaraja on the very soil where his father,
-            the sage who gave birth to the entire Naga race, established his ashram.
-            The prayers offered here carry a filial energy — a son receiving blessings
-            in his father's own home.
-          </p>
-        </div>
+        {t.significance.cards.map((card: { icon: string; title: string; body: string }) => (
+          <div class="significance-card">
+            <div class="sig-icon">{card.icon}</div>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -238,15 +122,11 @@ import Layout from '../layouts/Layout.astro';
   <!-- Closing CTA -->
   <section class="km-cta-section">
     <div class="km-cta-container">
-      <h2>Come. This Land Awaits You.</h2>
-      <p>
-        For centuries, seekers have arrived at this sacred ground carrying the weight of
-        unseen obstacles, ancestral burdens, and unanswered prayers. And they have left
-        — lighter, quieter, and touched by a grace that belongs to this ancient earth alone.
-      </p>
+      <h2>{t.cta.title}</h2>
+      <p>{t.cta.body}</p>
       <div class="km-cta-buttons">
-        <a href="/poojas" class="btn-km-primary">Explore Sacred Rituals</a>
-        <a href="/visit" class="btn-km-secondary">Plan Your Visit</a>
+        <a href={href('poojas')} class="btn-km-primary">{t.cta.primary}</a>
+        <a href={href('visit')} class="btn-km-secondary">{t.cta.secondary}</a>
       </div>
     </div>
   </section>

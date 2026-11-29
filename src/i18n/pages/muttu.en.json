@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "title": "Sacred Muttu Offerings",
+    "subtitle": "Divine coconut breaking rituals for obstacle removal and spiritual blessings"
+  },
+  "filters": { "all": "All Offerings", "muttuarukkal": "Muttuarukkal", "special": "Special Muttu" },
+  "muttuarukkalIntro": {
+    "title": "Muttuarukkal - The Obstacle Remover",
+    "text": "Muttuarukkal is a powerful divine intervention where Ambotti Thampuran breaks the coconut and reveals your problems without you having to speak a word. Through this sacred ritual, he identifies spiritual afflictions such as Sarpa Dosham, Navagraha Dosham, Naga Dosham, Pitru Dosham and provides customized remedies for your specific situation.",
+    "noticeTitle": "Important Information",
+    "notice": [
+      { "label": "Karma Dependent:", "text": "Not all problems can be solved through rituals alone. Solutions depend on your karmic patterns." },
+      { "label": "Scheduled Event:", "text": "This is a scheduled darshan with Ambotti Thampuran" },
+      { "label": "Booking Process:", "text": "Registration opens the day before at 5:00 PM" },
+      { "label": "Phone Only:", "text": "Bookings can only be made by calling the temple directly" },
+      { "label": "Token Limit:", "text": "Maximum 5 tokens per person" },
+      { "label": "Family Restriction:", "text": "The 5 tokens can only be used within one family" },
+      { "label": "One Token = One Question:", "text": "Each token represents one specific problem/question from the first 20 Muttuarukkal categories" }
+    ],
+    "bookingText": "Book your Muttuarukkal session online or by phone:",
+    "bookOnline": "Book Online",
+    "or": "— or —",
+    "call": "Call: +91 99463 73522",
+    "timingNote": "Registration opens at 5:00 PM the day before"
+  },
+  "cards": [
+    { "badge": "Muttuarukkal #1", "title": "Deha Muttu", "purpose": "Physical Health & Well-Being", "desc": "For overcoming physical ailments, chronic health issues, and overall bodily wellness. Addresses health obstacles preventing you from living a full life.", "benefitsLabel": "For:", "benefits": "Chronic illness, physical weakness, recovery from disease, vitality restoration, immunity improvement" },
+    { "badge": "Muttuarukkal #2", "title": "Drishti Muttu", "purpose": "Protection from Evil Eye", "desc": "To ward off evil eye (drishti dosha) and negative influences from jealous or envious people. Clears harmful energies cast upon you, consciously or unconsciously.", "benefitsLabel": "For:", "benefits": "Sudden health decline, unexplained failures, constant bad luck, children's protection, business obstacles from jealousy" },
+    { "badge": "Muttuarukkal #3", "title": "Shathru Muttu", "purpose": "Protection from Enemies", "desc": "For protection against known and unknown enemies, both visible and invisible. Neutralizes harmful intentions and protects from those who wish you harm.", "benefitsLabel": "For:", "benefits": "Enemy harassment, workplace rivalry, false accusations, legal troubles from opponents, business competition threats" },
+    { "badge": "Muttuarukkal #4", "title": "Thozhil Muttu", "purpose": "Job & Employment Success", "desc": "For securing employment, job stability, promotions, and career advancement. Removes obstacles preventing professional growth and opportunities.", "benefitsLabel": "For:", "benefits": "Job search success, interview clearance, promotion, workplace recognition, job security, career change" },
+    { "badge": "Muttuarukkal #9", "title": "Vyapara Muttu", "purpose": "Business Success & Prosperity", "desc": "For business growth, customer attraction, profit increase, and commercial success. Removes financial blockages and brings prosperity to entrepreneurial ventures.", "benefitsLabel": "For:", "benefits": "Business expansion, customer retention, profit margins, partnership success, market reputation, competitive advantage" },
+    { "badge": "Muttuarukkal #7", "title": "Kaaryasaadya Muttu", "purpose": "Success in Ventures & Endeavors", "desc": "For accomplishing important tasks, projects, and personal goals. Ensures smooth completion of ventures and removes obstacles in endeavors.", "benefitsLabel": "For:", "benefits": "Project completion, goal achievement, venture success, important tasks, new initiatives, milestone accomplishment" },
+    { "badge": "Muttuarukkal #5", "title": "Griha Muttu", "purpose": "Family & Household Peace", "desc": "For harmony within the household, resolving family conflicts, and creating a peaceful domestic environment. Strengthens family bonds and unity.", "benefitsLabel": "For:", "benefits": "Family disputes, parent-child relationships, sibling harmony, household peace, intergenerational conflicts, domestic tranquility" },
+    { "badge": "Muttuarukkal #10", "title": "Mangalya Muttu", "purpose": "Marriage Blessings", "desc": "For finding a suitable life partner, removing marriage obstacles, and ensuring marital success. Addresses doshas preventing marriage proposals.", "benefitsLabel": "For:", "benefits": "Finding spouse, marriage delays, proposal success, auspicious alliance, breaking marriage-blocking doshas" },
+    { "badge": "Muttuarukkal #12", "title": "Dhampathya Muttu", "purpose": "Marital Harmony", "desc": "For strengthening existing marriages, resolving spousal conflicts, and creating understanding between husband and wife. Restores love and mutual respect.", "benefitsLabel": "For:", "benefits": "Marriage troubles, spouse misunderstanding, compatibility issues, domestic discord, restoring affection, relationship repair" },
+    { "badge": "Muttuarukkal #11", "title": "Santhaana Muttu", "purpose": "Childbearing & Fertility", "desc": "For couples seeking the blessing of children. Addresses fertility issues, pregnancy obstacles, and ensures healthy progeny.", "benefitsLabel": "For:", "benefits": "Conception difficulties, fertility issues, pregnancy obstacles, santana doshas, healthy childbirth, progeny blessings" },
+    { "badge": "Muttuarukkal #6", "title": "Sthala Muttu", "purpose": "Land & Property Blessings", "desc": "For matters related to land, property purchase, construction, real estate deals, and property-related disputes. Ensures auspicious property transactions.", "benefitsLabel": "For:", "benefits": "Property purchase, land disputes, construction obstacles, real estate success, property inheritance, vastu issues" },
+    { "badge": "Muttuarukkal #8", "title": "Vyavahara Muttu", "purpose": "Legal Issues & Dispute Resolution", "desc": "For resolving legal matters, court cases, disputes, and litigation. Brings favorable outcomes in legal proceedings and arbitration.", "benefitsLabel": "For:", "benefits": "Court cases, legal battles, property disputes, arbitration, contractual issues, justice in proceedings" },
+    { "badge": "Muttuarukkal #13", "title": "Dhana Muttu", "purpose": "Financial Prosperity", "desc": "For wealth accumulation, financial stability, debt clearance, and monetary growth. Removes financial obstacles and attracts prosperity.", "benefitsLabel": "For:", "benefits": "Money problems, debt relief, wealth creation, income increase, financial security, prosperity attraction" },
+    { "badge": "Muttuarukkal #15", "title": "Manasthapa Muttu", "purpose": "Relief from Mental Distress", "desc": "For overcoming mental anguish, depression, anxiety, and emotional suffering. Brings peace of mind and emotional stability.", "benefitsLabel": "For:", "benefits": "Mental peace, depression relief, anxiety reduction, emotional trauma healing, stress management, psychological wellness" },
+    { "badge": "Muttuarukkal #18", "title": "Darmadaiva Muttu", "purpose": "Dharma & Spiritual Strength", "desc": "For strengthening one's dharmic path, spiritual growth, and righteous living. Enhances spiritual connection and moral fortitude.", "benefitsLabel": "For:", "benefits": "Spiritual advancement, dharmic clarity, righteous path, divine connection, spiritual obstacles, faith strengthening" },
+    { "badge": "Muttuarukkal #16", "title": "Vidya Muttu", "purpose": "Academic Success & Knowledge", "desc": "For students seeking academic excellence, exam success, concentration improvement, and knowledge acquisition. Removes learning obstacles.", "benefitsLabel": "For:", "benefits": "Exam success, concentration, memory improvement, academic excellence, competitive exams, learning difficulties" },
+    { "badge": "Muttuarukkal #17", "title": "Vahana Muttu", "purpose": "Vehicle Safety & Blessings", "desc": "For vehicle purchase, safe travels, accident prevention, and transportation blessings. Ensures divine protection during journeys.", "benefitsLabel": "For:", "benefits": "Vehicle purchase, travel safety, accident prevention, transportation troubles, journey protection, new vehicle blessing" },
+    { "badge": "Muttuarukkal #19", "title": "Badhashamana Muttu", "purpose": "Obstacle & Trouble Removal", "desc": "For overcoming general obstacles, troubles, and difficulties in life. A comprehensive remedy for various life impediments.", "benefitsLabel": "For:", "benefits": "General obstacles, repeated failures, life difficulties, persistent troubles, blockages, impediments removal" },
+    { "badge": "Muttuarukkal #20", "title": "Sthapana Muttu", "purpose": "New Beginnings", "desc": "For auspicious new starts - new business, new house, new venture. Ensures divine blessings for fresh beginnings and endeavors.", "benefitsLabel": "For:", "benefits": "Business launch, house warming, new ventures, fresh starts, inaugural blessings, foundation laying" }
+  ],
+  "specialIntro": {
+    "title": "Special Muttu Offerings",
+    "text": "These are count-based ceremonial offerings performed with specific numbers of coconuts. The power increases with the count, making them suitable for major life intentions, fulfilled vows, and seeking profound divine blessings."
+  },
+  "specialCards": [
+    { "badge": "Special Muttu", "title": "Ekadasha Muttu", "count": "11 Coconuts", "desc": "A foundational special offering with 11 coconuts. Symbolic for general spiritual benefits and divine grace. Suitable for regular devotional practices and expressing gratitude.", "purposeLabel": "Purpose:", "purpose": "General blessings, gratitude expression, minor wishes, devotional merit, spiritual connection" },
+    { "badge": "Special Muttu", "title": "Nakshathra Muttu", "count": "28 Coconuts", "desc": "Performed specifically for astrological and nakshatra-related remedies. The 28 coconuts represent the 27 nakshatras plus the adhika nakshatra, providing comprehensive astrological balance.", "purposeLabel": "Purpose:", "purpose": "Nakshatra doshas, astrological afflictions, birth star remedies, planetary influences, horoscope corrections" },
+    { "badge": "Special Muttu", "tag": "Highly Powerful", "title": "Ashtothara Muttu", "count": "108 Coconuts", "desc": "One of the most powerful offerings. The number 108 holds sacred significance in Hindu tradition. Suitable for major life intentions and seeking profound divine intervention.", "purposeLabel": "Purpose:", "purpose": "Major life goals, serious obstacles, significant blessings, deep spiritual merit, transformative intentions, major vow fulfillment" },
+    { "badge": "Special Muttu", "tag": "Intense", "title": "Thrishadhi Muttu", "count": "333 Coconuts", "desc": "A more intense and powerful offering representing the triple sacred number. Undertaken for serious karmic issues and when seeking extraordinary divine grace.", "purposeLabel": "Purpose:", "purpose": "Serious karmic obstacles, generational issues, major life transformations, intense doshas, extraordinary wishes", "note": "Requires advance planning and temple coordination" },
+    { "badge": "Special Muttu", "tag": "Most Auspicious", "title": "Sahasra Muttu", "count": "1,008 Coconuts", "desc": "Highly auspicious grand offering usually performed for major blessings or fulfilled vows. The number 1008 represents spiritual completion and divine perfection.", "purposeLabel": "Purpose:", "purpose": "Major vow fulfillment, life-changing blessings, ancestral liberation, profound gratitude, monumental intentions, divine intervention", "note": "Requires significant advance notice and detailed planning" },
+    { "badge": "Special Muttu", "tag": "Grandest Offering", "title": "Ka Pandheerayiram Muttu", "count": "3,001 Coconuts", "desc": "The grandest and most powerful form of this ritual. Usually undertaken for fulfilling very important or long-standing vows, major life milestones, or extraordinary divine gratitude.", "purposeLabel": "Purpose:", "purpose": "Fulfilled major vows, life-altering blessings received, extraordinary gratitude, monumental achievements, generational blessings, supreme divine intervention received", "note": "Requires extensive planning, temple coordination, and significant advance notice. May require multiple days to complete." }
+  ],
+  "info": {
+    "about": {
+      "title": "About Muttu Offerings",
+      "p1": "Muttu offerings are sacred coconut-breaking rituals performed at Sree Vishwanagayakshi Temple. The coconut represents the ego and breaking it symbolizes surrendering to the divine. These offerings are powerful remedies for various life obstacles and spiritual advancement.",
+      "p2": "Ambotti Thampuran, the temple representative, conducts the Muttuarukkal sessions with divine guidance, revealing the root causes of devotees' problems and providing personalized spiritual solutions."
+    },
+    "participate": {
+      "title": "How to Participate",
+      "items": [
+        "Muttuarukkal: Call temple the day before at 5:00 PM for registration",
+        "Special Muttu: Contact temple in advance for scheduling and pricing",
+        "Follow temple purity guidelines before attending",
+        "Arrive on time for your scheduled session",
+        "Bring prescribed materials if informed"
+      ]
+    },
+    "expect": {
+      "title": "What to Expect",
+      "duringLabel": "During Muttuarukkal:",
+      "items": [
+        "Ambotti Thampuran will break the coconut in divine presence",
+        "He will reveal your problems without you speaking",
+        "Identification of specific doshas affecting you",
+        "Customized remedies and spiritual guidance",
+        "Honest assessment of what can and cannot be resolved",
+        "Follow-up recommendations if needed"
+      ]
+    }
+  },
+  "cta": {
+    "title": "Ready to Remove Life's Obstacles?",
+    "subtitle": "Contact the temple to book your Muttu offering session",
+    "contact": "Get Contact Details",
+    "viewOther": "View Other Poojas"
+  }
+}

@@ -3,7 +3,10 @@ export const prerender = false;
 
 import Layout from '../../layouts/Layout.astro';
 import HomamRequestForm from '../../components/booking/HomamRequestForm';
+import { tPage } from '../../i18n/pageMessages';
 
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('pooja-request', locale);
 const defaultHomam = Astro.url.searchParams.get('homam') ?? '';
 ---
 
@@ -13,9 +16,9 @@ const defaultHomam = Astro.url.searchParams.get('homam') ?? '';
   <section class="request-hero">
     <div class="request-hero-overlay"></div>
     <div class="request-hero-content">
-      <span class="hero-label">Divine Offerings</span>
-      <h1>Request a Pooja</h1>
-      <p>Submit your pooja request and the temple will get back to you with all the details</p>
+      <span class="hero-label">{t.hero.label}</span>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.subtitle}</p>
     </div>
   </section>
 
@@ -24,12 +27,12 @@ const defaultHomam = Astro.url.searchParams.get('homam') ?? '';
     <div class="strip-container">
       <div class="strip-item">
         <span class="strip-icon">📿</span>
-        <span>Fill the form below with your details</span>
+        <span>{t.strip.item1}</span>
       </div>
       <div class="strip-divider"></div>
       <div class="strip-item">
         <span class="strip-icon">🙏</span>
-        <span>The temple will get back to you with all details</span>
+        <span>{t.strip.item2}</span>
       </div>
     </div>
   </section>
@@ -39,9 +42,9 @@ const defaultHomam = Astro.url.searchParams.get('homam') ?? '';
     <div class="form-container">
 
       <div class="form-intro">
-        <h2>Fill Your Details</h2>
+        <h2>{t.form.title}</h2>
         <p>
-          Every request is received with devotion and attended to with care by the temple.
+          {t.form.intro}
         </p>
       </div>
 
@@ -54,14 +57,14 @@ const defaultHomam = Astro.url.searchParams.get('homam') ?? '';
   <section class="contact-fallback">
     <div class="fallback-container">
       <div class="fallback-content">
-        <h3>Prefer to Contact Directly?</h3>
-        <p>Reach out to us via phone or WhatsApp for immediate assistance with your pooja request.</p>
+        <h3>{t.fallback.title}</h3>
+        <p>{t.fallback.body}</p>
         <div class="fallback-actions">
           <a href="tel:+919946373522" class="btn-call">
-            <span>📞</span> Call: +91 9946373522
+            <span>📞</span> {t.fallback.call}
           </a>
           <a href="https://wa.me/919946373522" class="btn-whatsapp" target="_blank" rel="noopener">
-            <span>💬</span> WhatsApp Us
+            <span>💬</span> {t.fallback.whatsapp}
           </a>
         </div>
       </div>

@@ -1,0 +1,38 @@
+{
+  "hero": {
+    "badge": "Rahu Peyarchi – Special Homam",
+    "title": "How to Book Navagraha Homam",
+    "tagline": "December 5, 2026 – four simple steps to reserve your place"
+  },
+  "steps": [
+    {
+      "heading": "Make Your Payment – ₹10,000",
+      "body": "Pay using either UPI or Netbanking.",
+      "upi": { "title": "UPI", "number": "UPI Number", "name": "Name", "bankingName": "Banking Name", "amount": "Amount" },
+      "netbanking": { "title": "Netbanking", "account": "Account No.", "bank": "Bank", "branch": "Branch", "ifsc": "IFSC Code", "amount": "Amount" }
+    },
+    {
+      "heading": "Send Your Payment Screenshot on WhatsApp",
+      "body": "Message the temple's WhatsApp number at <strong>+91 99463 73522</strong> with a screenshot of your payment, along with:",
+      "list": ["Your Name", "Nakshatra", "Pooja Name: Navagraha Homam"],
+      "cta": "Message on WhatsApp"
+    },
+    {
+      "heading": "Receive Your Receipt",
+      "body1": "The temple will send you a receipt on the same WhatsApp number, confirming your booking.",
+      "note": "All pooja items are included in the ₹10,000—there's no need to buy anything extra."
+    },
+    {
+      "heading": "On the Day — December 5, 2026",
+      "body1": "Please arrive by <strong>9:30 AM</strong>. Show the soft copy of your receipt at the temple office when you arrive, and collect your original receipt there.",
+      "body2": "Navagraha Homam is performed one graha (planet) at a time, so the ceremony runs through the day. Please plan to stay until around <strong>7:00 PM</strong>, and avoid booking onward travel or flight tickets before then."
+    }
+  ],
+  "help": {
+    "title": "Need Help?",
+    "body": "Call or message the temple office directly for any questions about your booking.",
+    "call": "Call: +91 9946373522",
+    "whatsapp": "WhatsApp",
+    "backLink": "← Back to Navagraha Homam"
+  }
+}

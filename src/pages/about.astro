@@ -1,5 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('about', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Our Sacred History | Sree Pulikkal Vishwanagayakshi Temple">
@@ -7,8 +13,8 @@ import Layout from '../layouts/Layout.astro';
   <section class="about-hero">
     <div class="about-hero-overlay"></div>
     <div class="about-hero-content">
-      <h1>The Sacred Story of Vishwanagayakshi Temple</h1>
-      <p>Where divine manifestation met ancestral devotion on Kashyapa Maharshi's blessed land</p>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.subtitle}</p>
     </div>
   </section>
 
@@ -16,75 +22,28 @@ import Layout from '../layouts/Layout.astro';
   <section class="content-section">
     <div class="content-container">
       <div class="content-header">
-        <span class="content-label">Our Origin</span>
-        <h2>The Miraculous Manifestation</h2>
+        <span class="content-label">{t.origin.label}</span>
+        <h2>{t.origin.title}</h2>
       </div>
       <div class="story-content">
-        <p class="story-intro">
-          A few years ago, this place was a dilapidated ancestral home surrounded by Kavus and ponds,
-          devoid of any prosperity and without any worship, rituals or the temple complex seen in the
-          present day. This place was also the home to all the family members of Pulikkal Shankarodath
-          Kovilakam.
-        </p>
+        <p class="story-intro">{t.origin.intro}</p>
 
-        <h3>The Golden Serpent Incident</h3>
-        <p>
-          Valyambaratti Lakshmikutty Nambishtathiri (Ambika Thampurati), known as Thangamaniamma
-          Thampati and fondly called "Muthassi amma" (grandmother), attained heavenly abode in 2019
-          (1195 Malayalam calendar), merging in the lotus feet of Veeraporkkali. She suffered the death
-          of her mother at a very young age and was under the care of her Mathamahi (grandmother), when
-          curiosity caused her to kill a golden snake that was crawling in the southern courtyard of the house.
-        </p>
-        <p>
-          The family, already living in misery, slipped into greater misery. Valyambaratti, who was a
-          small girl, was afflicted with Vitiligo (Chithradharan). In those times there were lot of
-          obstacles to a woman's marriage, and remedial atonements were performed for the marriage
-          (Podamuri) of Valyambaratti.
-        </p>
+        <h3>{t.origin.s1Heading}</h3>
+        <p>{t.origin.s1p1}</p>
+        <p>{t.origin.s1p2}</p>
 
-        <h3>The Path to Restoration</h3>
-        <p>
-          Valyambaratti, who continued to experience misery due to the malefic effects of Sarpa Dosha
-          and Parambarya doshas, followed the instructions and advice from her gurus and
-          knowledgeable astrologers. She resumed the Upasana and Thevaram of the ancestors, performed
-          sankalpa form of worship for the Paradevathas and Gramadevathas, and took care of the serpent
-          deities in the residence by offering prayers to the best of her knowledge.
-        </p>
-        <p>
-          With the efforts of the family patriarch, who was a soldier in the Second World War, the
-          Kovilakam became habitable and its inmates began to live happily.
-        </p>
+        <h3>{t.origin.s2Heading}</h3>
+        <p>{t.origin.s2p1}</p>
+        <p>{t.origin.s2p2}</p>
 
-        <h3>The Divine Revelation</h3>
-        <p>
-          However, the misery of the family continued as all the male children met with unnatural deaths
-          one after another. After that, with the efforts of knowledgeable astrologers, the history of
-          the place and presence of Lord Nagamuthassan in the cellar (Nilavara) came to light.
-        </p>
-        <p>
-          After knowing this, Valyambaratti devised a ritual for worship of Lord Nagamuthassan and
-          continued to follow it with the blessings of Mannarashala Valyamma. Valyambaratti strived
-          to bring her children to traditional worship but failed. However, the only son of
-          Mallikakshi Nambishtathiri alias Mallika Varma, the second daughter among the remaining
-          children, commenced worship of Lord Nagamuthassan and started doing the Kavu Upasana
-          practiced by Thampurati.
-        </p>
+        <h3>{t.origin.s3Heading}</h3>
+        <p>{t.origin.s3p1}</p>
+        <p>{t.origin.s3p2}</p>
 
-        <h3>The Swayambhu Manifestation</h3>
-        <p class="highlight-text">
-          Despite many persuasions to repel serpent worship due to fear, Unni indulged in intense
-          worship at the burrow (Putt) under the tamarind tree in the southern courtyard. At the
-          turn of the year, the burrow collapsed due to heavy rains and a self-manifested (Swayambhu)
-          stone became visible.
-        </p>
-        <p class="highlight-text">
-          The present day Vishwanagayakshi Temple stands on the foundation of this Swayambhu, which
-          is also the Chaitanyavakta (divine energy) of the temple.
-        </p>
-        <p>
-          The name Pulikkal was added as prefix to the temple name as the origination of the temple
-          was under the tamarind tree (Puli in Malayalam).
-        </p>
+        <h3>{t.origin.s4Heading}</h3>
+        <p class="highlight-text">{t.origin.s4p1}</p>
+        <p class="highlight-text">{t.origin.s4p2}</p>
+        <p>{t.origin.s4p3}</p>
       </div>
     </div>
   </section>
@@ -93,12 +52,8 @@ import Layout from '../layouts/Layout.astro';
   <section class="unique-feature-section">
     <div class="content-container">
       <div class="unique-box">
-        <h2>The Only Temple of Its Kind</h2>
-        <p>
-          Sree Pulikkal Vishwanagayakshi Temple is the only serpent temple (Nagakshethra) where all
-          three deities&#8212;<strong>Vishwanagayakshiamma, Nagaraja, and Sarpayakshiamma</strong>&#8212;are worshiped
-          in the same sanctum with equal importance.
-        </p>
+        <h2>{t.unique.title}</h2>
+        <p set:html={t.unique.bodyHtml} />
       </div>
     </div>
   </section>
@@ -107,22 +62,14 @@ import Layout from '../layouts/Layout.astro';
   <section class="content-section kashyapa-section">
     <div class="content-container">
       <div class="content-header">
-        <span class="content-label">Ancient Heritage</span>
-        <h2>Kashyapa Maharshi's Sacred Land</h2>
+        <span class="content-label">{t.kashyapaConnection.label}</span>
+        <h2>{t.kashyapaConnection.title}</h2>
       </div>
       <div class="story-content">
-        <p class="story-intro">
-          The legend of this place reveals that in ancient times, this was the Kashyap Ashram.
-          The Nilavara (secret vault) houses the samadhi of the great sage and the Chaitanya
-          (divine consciousness) of the devathas worshipped by Kashyapa Maharshi.
-        </p>
+        <p class="story-intro">{t.kashyapaConnection.intro}</p>
         <div class="info-box">
-          <h4>Divine Sankalpa</h4>
-          <p>
-            The Deities enshrined in Srilakam are based on the <strong>Thevara Sankalpa</strong>
-            (divine invocation) of Kashyapa Maharshi himself. This ancient connection imbues the temple
-            with extraordinary spiritual power.
-          </p>
+          <h4>{t.kashyapaConnection.infoTitle}</h4>
+          <p set:html={t.kashyapaConnection.infoBodyHtml} />
         </div>
       </div>
     </div>
@@ -132,79 +79,55 @@ import Layout from '../layouts/Layout.astro';
   <section class="kavus-section">
     <div class="content-container">
       <div class="content-header">
-        <span class="content-label">Sacred Groves</span>
-        <h2>The Seven Protected Kavus</h2>
-        <p class="section-intro">
-          The temple is surrounded by seven sacred Sarpa Kavus (naga groves), each with specific
-          spiritual powers and purposes. These protected groves are integral to the temple's sanctity.
-        </p>
+        <span class="content-label">{t.kavus.label}</span>
+        <h2>{t.kavus.title}</h2>
+        <p class="section-intro">{t.kavus.intro}</p>
       </div>
       <div class="kavus-grid">
         <div class="kavu-card">
-          <div class="kavu-direction">East</div>
-          <h3>Krishnasarpakavu</h3>
-          <p>Sacred grove dedicated to Krishna Sarpa, located to the east of the main temple.</p>
+          <div class="kavu-direction">{t.kavus.cards[0].direction}</div>
+          <h3>{t.kavus.cards[0].title}</h3>
+          <p>{t.kavus.cards[0].body}</p>
         </div>
         <div class="kavu-card">
-          <div class="kavu-direction">East</div>
-          <h3>Kaalasarpakavu</h3>
-          <p>
-            Darshan and prayer at this Kavu, which is not widely known, provides relief from
-            the troubles of adverse planetary placement in the birth star horoscope.
-          </p>
+          <div class="kavu-direction">{t.kavus.cards[1].direction}</div>
+          <h3>{t.kavus.cards[1].title}</h3>
+          <p>{t.kavus.cards[1].body}</p>
         </div>
         <div class="kavu-card featured">
-          <div class="kavu-direction">South</div>
-          <h3>Shankarodath Kavu</h3>
-          <p>
-            Home to the 8-feet tall idol of <strong>Veeraporkkali Devi</strong>, the clan deity
-            of the Kovilakam, seated in Veeryasana pose facing north. The sanctum houses a
-            Sumeru Chakra used as Archana idol of Devi and Anthimahakalan.
-          </p>
-          <div class="kavu-deities">
-            <strong>Sub-deities:</strong> Ashta Mathru, Kshethrapalan, Markandeya Shastha, Bhuvaneshwari Devi
-          </div>
+          <div class="kavu-direction">{t.kavus.cards[2].direction}</div>
+          <h3>{t.kavus.cards[2].title}</h3>
+          <p set:html={t.kavus.cards[2].bodyHtml} />
+          <div class="kavu-deities" set:html={t.kavus.cards[2].deitiesHtml} />
         </div>
         <div class="kavu-card">
-          <div class="kavu-direction">Northwest</div>
-          <h3>Brahmanasarpakavu</h3>
-          <p>Also known as Vadakke Kavu (Northern Grove), dedicated to Brahmana lineage nagas.</p>
+          <div class="kavu-direction">{t.kavus.cards[3].direction}</div>
+          <h3>{t.kavus.cards[3].title}</h3>
+          <p>{t.kavus.cards[3].body}</p>
         </div>
         <div class="kavu-card">
-          <div class="kavu-direction">West</div>
-          <h3>Kshathriyasarpakavu</h3>
-          <p>
-            Also known as Padinjare Kavu (Western Grove) or Aagamasarpa Kavu, dedicated to
-            Kshatriya lineage nagas.
-          </p>
+          <div class="kavu-direction">{t.kavus.cards[4].direction}</div>
+          <h3>{t.kavus.cards[4].title}</h3>
+          <p>{t.kavus.cards[4].body}</p>
         </div>
         <div class="kavu-card">
-          <div class="kavu-direction">South</div>
-          <h3>Shivakavu</h3>
-          <p>The kavu in the south, dedicated to the Shudra sarpas.</p>
+          <div class="kavu-direction">{t.kavus.cards[5].direction}</div>
+          <h3>{t.kavus.cards[5].title}</h3>
+          <p>{t.kavus.cards[5].body}</p>
         </div>
         <div class="kavu-card">
-          <div class="kavu-direction">South</div>
-          <h3>Gandharvankavu, Yakshikavu &amp; Rakshaskota</h3>
-          <p>
-            Combined sacred space housing celestial beings&#8212;Gandharvas, Yakshis, and protective
-            Rekshus who guards the temple grounds.
-          </p>
+          <div class="kavu-direction">{t.kavus.cards[6].direction}</div>
+          <h3>{t.kavus.cards[6].title}</h3>
+          <p>{t.kavus.cards[6].body}</p>
         </div>
       </div>
       <div class="kavus-power">
-        <h3>The Power of the Five Kavus</h3>
-        <p>A devotee who offers prayers at the five main kavus can &#8212;</p>
+        <h3>{t.kavus.powerTitle}</h3>
+        <p set:html={t.kavus.powerIntro} />
         <ul>
-          <li>Get rid of the Panchapatakas (five great sins)</li>
-          <li>Receive relief from skin diseases</li>
-          <li>Find peace from mental illness</li>
+          {t.kavus.powerList.map((item: string) => <li>{item}</li>)}
         </ul>
-        <p>
-          They give precedence to the four caste systems, namely Brahmana&#8212;the quality of knowledge,
-          Kshatriya&#8212;the quality of success in any activity, auspiciousness in every work,
-          Vaisya&#8212;the quality of wealth and prosperity, and Shudra&#8212;the quality of families, health, etc.
-        </p>
+        <p set:html={t.kavus.powerBodyHtml} />
       </div>
     </div>
   </section>
@@ -213,64 +136,45 @@ import Layout from '../layouts/Layout.astro';
   <section class="mahatmya-section">
     <div class="content-container">
       <div class="content-header">
-        <span class="content-label">Divine Powers</span>
-        <h2>Temple Mahatmya</h2>
-        <p class="section-intro">
-          The spiritual powers and blessings bestowed by the deities enshrined in this sacred temple
-        </p>
+        <span class="content-label">{t.mahatmya.label}</span>
+        <h2>{t.mahatmya.title}</h2>
+        <p class="section-intro">{t.mahatmya.intro}</p>
       </div>
       <div class="mahatmya-grid">
         <div class="mahatmya-card">
           <div class="mahatmya-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22v-6M12 8v8M7 13s1.5-2 5-2 5 2 5 2M7 18s1.5-2 5-2 5 2 5 2M12 8c-2.5 0-4-2.5-4-5 0-2 1.5-3 4-3s4 1 4 3c0 2.5-1.5 5-4 5z"/></svg>
           </div>
-          <h3>The Three Divine Nagas</h3>
-          <p>
-            Nagaraja, Nagayakshiamma, and Sarpayakshiamma, who are enshrined in the sanctum as
-            family, bestow Abhishtakamya to the devotees resulting in:
-          </p>
+          <h3>{t.mahatmya.cards[0].title}</h3>
+          <p>{t.mahatmya.cards[0].body}</p>
           <ul>
-            <li>Happy married life</li>
-            <li>Progeny (children)</li>
-            <li>Prosperity and wealth</li>
+            {t.mahatmya.cards[0].list.map((item: string) => <li>{item}</li>)}
           </ul>
         </div>
         <div class="mahatmya-card">
           <div class="mahatmya-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
           </div>
-          <h3>Kaalasarpakavu</h3>
-          <p>
-            Darshan and prayer at this Kavu provides relief from the troubles of adverse
-            planetary placement in the birth star horoscope.
-          </p>
+          <h3>{t.mahatmya.cards[1].title}</h3>
+          <p>{t.mahatmya.cards[1].body}</p>
         </div>
         <div class="mahatmya-card">
           <div class="mahatmya-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
-          <h3>Veeraporkkali Devi</h3>
-          <p>
-            A devotee who serves and worships the fiercely appearing Shankarodathamma
-            (Veeraporkkali) will experience all their miseries caused by:
-          </p>
+          <h3>{t.mahatmya.cards[2].title}</h3>
+          <p>{t.mahatmya.cards[2].body}</p>
           <ul>
-            <li>Shalya (arrows/afflictions)</li>
-            <li>Shaapa (curses)</li>
-            <li>Shathru (enemies)</li>
+            {t.mahatmya.cards[2].list.map((item: string) => <li>{item}</li>)}
           </ul>
-          <p>&#8230;turning into ashes.</p>
+          <p set:html={t.mahatmya.cards[2].afterList} />
         </div>
         <div class="mahatmya-card">
           <div class="mahatmya-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           </div>
-          <h3>Vettakarappan (The Hunter form of Shiva &#8211; Kiratha murthy)</h3>
-          <p>
-            Shankarodathappan (Vettakarappan), who fulfills all wishes of his devotees,
-            is seen by devotees as <strong>Kshipra Prasadhi</strong>&#8212;quickly pleasable
-            and swift to grant boons.
-          </p>
+          <h3>{t.mahatmya.cards[3].title}</h3>
+          <p set:html={t.mahatmya.cards[3].bodyHtml} />
         </div>
       </div>
     </div>
@@ -280,34 +184,21 @@ import Layout from '../layouts/Layout.astro';
   <section class="content-section">
     <div class="content-container">
       <div class="content-header">
-        <span class="content-label">Sacred Architecture</span>
-        <h2>Temple Structure</h2>
+        <span class="content-label">{t.structure.label}</span>
+        <h2>{t.structure.title}</h2>
       </div>
       <div class="story-content">
-        <h3>The Nalambalam (Temple Complex)</h3>
-        <p>The temple Nalambalam houses the idols worshiped by Valyambaratti, including:</p>
+        <h3>{t.structure.nalambalamHeading}</h3>
+        <p>{t.structure.nalambalamIntro}</p>
         <ul>
-          <li><strong>Maninagam and Karinagam</strong> &#8212; The divine nagas</li>
-          <li><strong>Balaganapati</strong> &#8212; Lord Ganesha in child form</li>
-          <li><strong>Balamanikandan</strong> &#8212; Lord Ayyappa in child form</li>
-          <li><strong>Baladhandayudhapani</strong> &#8212; Lord Murugan in child form</li>
-          <li><strong>Keraladhiswarathappan</strong> (Ambotti Kannan) &#8212; The Moola Kudumbha Devatha of Shankarodath family</li>
-          <li><strong>Vettath Bhagavathy</strong> &#8212; Poorvika Swarupa Devatha of Shankarodath family</li>
-          <li><strong>Alathiyur Hanuman</strong> &#8212; The Gramadevatha (village deity)</li>
+          {t.structure.deityList.map((item: string) => <li set:html={item} />)}
         </ul>
-        <p>
-          In addition, Nagadevatha, Nagakanyaka, Nagachamundi, more than thirty Saligramas,
-          and Banalingams are also worshiped in the Nalambalam.
-        </p>
+        <p>{t.structure.extraP}</p>
         <div class="info-box">
-          <h4>The Sacred Nilavara &amp; Machakam</h4>
-          <p>
-            The Nalambalam includes the <strong>Nilavara</strong> (secret vault) and
-            <strong>Machakam</strong> of the ancestral house.
-          </p>
+          <h4>{t.structure.infoTitle}</h4>
+          <p set:html={t.structure.infoBodyHtml} />
           <ul>
-            <li>Kashyapa Maharshi is worshipped as <strong>Nagamuthassan</strong> in the Nilavara</li>
-            <li>Mannarshalayappan is worshiped as <strong>Mani Nagararaja</strong> in Machakam</li>
+            {t.structure.infoList.map((item: string) => <li set:html={item} />)}
           </ul>
         </div>
       </div>
@@ -317,10 +208,10 @@ import Layout from '../layouts/Layout.astro';
   <!-- CTA -->
   <section class="about-cta-section">
     <div class="about-cta-container">
-      <h2>Experience This Sacred Heritage</h2>
-      <p>Visit the temple and participate in sacred rituals</p>
+      <h2>{t.cta.title}</h2>
+      <p>{t.cta.subtitle}</p>
       <div class="about-cta-buttons">
-        <a href="/poojas" class="btn-primary-gold">View Sacred Rituals</a>
+        <a href={href('poojas')} class="btn-primary-gold">{t.cta.cta}</a>
       </div>
     </div>
   </section>

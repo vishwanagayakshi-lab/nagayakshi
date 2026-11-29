@@ -1,0 +1,74 @@
+{
+  "hero": { "title": "Ambotti Thampuran", "subtitle": "Custodian & Guardian of the Sacred Tradition" },
+  "intro": {
+    "imageCaption": "Ambotti Thampuran, Temple Administrator",
+    "title": "Guardian of Ancient Tradition",
+    "lead": "As the custodian of Sree Pulikkal Vishwanagayakshi Temple, Ambotti Thampuran carries forward a sacred lineage spanning generations, ensuring the preservation of ancient rituals and the protection of the seven sacred Sarpa Kavus.",
+    "body": "Born into the noble Pulikkal Shankarodath Kovilakam family, he has dedicated his life to maintaining the sanctity of this ancient shrine and serving the countless devotees who seek blessings from the Divine Nagas. His deep knowledge of traditional rituals, combined with his compassionate approach to addressing devotees' spiritual needs, makes him a trusted guide for those seeking relief from Sarpa Dosha and other life obstacles."
+  },
+  "lineage": {
+    "label": "Sacred Heritage",
+    "title": "The Pulikkal Shankarodath Lineage",
+    "intro": "The Shankarodath Kovilakam is an ancient noble family entrusted with the sacred responsibility of protecting and maintaining the Vishwanagayakshi Temple and its seven Sarpa Kavus. This sacred duty has been passed down through generations, with each Thampuran dedicating their life to preserving the ancient traditions established by Kashyapa Maharshi himself.",
+    "cards": [
+      { "icon": "📜", "title": "Sacred Guardianship", "body": "The role of Thampuran is not administrative—it is a spiritual responsibility passed through bloodline. Each generation receives the sacred knowledge of rituals, mantras, and temple protocols directly from their predecessors, ensuring unbroken continuity of tradition dating back centuries." },
+      { "icon": "🕉️", "title": "Ritual Authority", "body": "Ambotti Thampuran oversees all major ceremonies and poojas performed at the temple, ensuring strict adherence to Vedic protocols and traditional procedures. His presence and sanction are required for the most important rituals, particularly the annual Kala Sarpa Bali and major homams." },
+      { "icon": "🌳", "title": "Kavu Protection", "body": "The seven sacred Sarpa Kavus are under his direct guardianship. He ensures their preservation, maintains their sanctity, and prevents any disruption or harm of the sacred groves. Each Kavu requires specific care and spiritual maintenance, which he personally oversees." }
+    ]
+  },
+  "vision": {
+    "label": "Guiding Purpose",
+    "title": "Mission for Temple & Devotees",
+    "cards": [
+      { "title": "Preserve Ancient Traditions", "body": "\"Our first duty is to maintain the purity of rituals exactly as they have been performed for centuries. Every mantra, every offering, every procedure must remain authentic. This is not just about preserving history—it's about maintaining the spiritual power that makes these rituals effective for devotees.\"", "primary": true },
+      { "title": "Restore Sacred Kavus", "body": "The seven Sarpa Kavus require ongoing protection and restoration. Natural degradation, encroachment, and modern development threaten these ancient groves. A major mission is to restore each Kavu to its original sanctity, replant native trees, and create protective boundaries ensuring their preservation for future generations." },
+      { "title": "Serve Devotees with Compassion", "body": "Beyond ritual administration, the role involves genuine care for devotees' spiritual wellbeing. Many arrive with deep suffering—childlessness, financial ruin, health crises, marriage problems. Each person deserves patient guidance, proper ritual recommendations, and follow-up care to ensure they receive maximum benefit from their prayers." },
+      { "title": "Educate & Guide", "body": "Modern devotees often lack understanding of traditional rituals and their significance. Education is crucial—explaining why certain poojas work, what spiritual principles are at play, and how devotees should prepare and follow through. This bridges ancient wisdom with contemporary understanding." }
+    ]
+  },
+  "responsibilities": {
+    "title": "Sacred Duties & Responsibilities",
+    "cards": [
+      { "title": "🌅 Daily Rituals", "list": ["Supervise morning temple opening and purification", "Oversee daily poojas and abhishekams", "Ensure proper maintenance of deity idols", "Personal prayers at each of the seven Kavus", "Evening deeparadhana supervision"] },
+      { "title": "🙏 Devotee Guidance", "list": ["Personal consultation with devotees (by appointment)", "Recommending appropriate poojas based on problems", "Blessing devotees during major ceremonies", "Providing spiritual counseling", "Follow-up with devotees on remedy effectiveness"] },
+      { "title": "🔥 Ritual Oversight", "list": ["Leading major homams and special ceremonies", "Training priests in traditional procedures", "Quality control for ritual materials", "Ensuring Vedic accuracy of mantras", "Sanctioning modifications only when necessary"] },
+      { "title": "🌳 Temple Maintenance", "list": ["Kavu preservation and restoration projects", "Temple infrastructure upkeep", "Financial management and accounting", "Coordination with government authorities", "Planning for temple expansion and improvements"] }
+    ]
+  },
+  "preservation": {
+    "label": "Critical Mission",
+    "title": "The Kavu Preservation Project",
+    "intro": "\"The greatest challenge we face is protecting the seven sacred Sarpa Kavus from the pressures of modern development. These are not just tree groves—they are the very homes of the naga deities. Without these Kavus, the temple loses its spiritual foundation.\"",
+    "items": [
+      { "title": "The Challenge", "body": "Over decades, natural degradation, lack of maintenance, and surrounding development have threatened the integrity of several Kavus. Some have lost native trees, others face encroachment, and a few require complete restoration to their original sacred status." },
+      { "title": "The Vision", "body": "Restore all seven Kavus to pristine condition—replanting native species, creating protective boundaries, conducting purification rituals, and establishing permanent maintenance systems. Each Kavu should be a thriving sacred grove where devotees can feel the presence of the nagas." },
+      { "title": "How You Can Help", "body": "The restoration requires significant resources—native saplings, boundary walls, ritual materials, and ongoing maintenance. Devotees can contribute through Kavu adoption programs, Gau-daanam (sacred cow donation), or direct support for specific restoration projects." }
+    ]
+  },
+  "trust": {
+    "title": "Temple Trust & Administration",
+    "intro": "The temple operates under traditional custodial guardianship, with Ambotti Thampuran as the principal authority. While maintaining ancient governance structures, the temple also ensures transparency and accountability in all operations.",
+    "cards": [
+      { "title": "Traditional Structure", "body": "Unlike many modern temples under government or trust board control, Vishwanagayakshi Temple operates under its traditional custodial system. This ensures continuity of authentic practices and prevents bureaucratic interference with sacred rituals." },
+      { "title": "Financial Transparency", "body": "All donations and offerings are properly accounted for and used exclusively for temple purposes—ritual materials, priest dakshina, maintenance, and Kavu preservation. Regular financial reviews ensure proper utilization of devotee contributions." },
+      { "title": "Advisory Council", "body": "While Thampuran holds final authority on ritual matters, an informal advisory council of respected community elders provides guidance on administrative decisions, ensuring the temple serves the broader community's spiritual needs." }
+    ]
+  },
+  "consultation": {
+    "title": "Personal Consultation with Thampuran",
+    "whenTitle": "When to Seek Personal Guidance",
+    "whenIntro": "While most poojas can be booked online or through the temple office, personal consultation with Ambotti Thampuran is recommended for:",
+    "whenList": ["Severe or complex spiritual problems requiring detailed assessment", "Uncertainty about which pooja or remedy is most appropriate", "Major life decisions requiring spiritual guidance", "Planning elaborate ceremonies like Kala Sarpa Bali", "Guidance on post-pooja practices and follow-through", "Questions about ancestral karma or generational issues"],
+    "howTitle": "How to Arrange Consultation",
+    "steps": [
+      { "title": "Call Temple Office", "body": "+91 9946373522 or +91 491 2552910", "note": "Available during temple hours: 5:30-10:30 AM, 5:30-7:30 PM" },
+      { "title": "Schedule Appointment", "body": "Consultations typically available on specific days (inquire when calling)", "note": "In-person preferred, but phone consultation possible for distant devotees" },
+      { "title": "Prepare Information", "body": "Bring or be ready to share: Your name, Nakshatra (if known), family background, specific problems/concerns, any previous remedies attempted" }
+    ],
+    "cta": "Book Appointment"
+  },
+  "quote": {
+    "bodyHtml": "Our duty is to preserve what the ancestors entrusted to us&#8212;not just the temple buildings or rituals, but the living spiritual power that flows through these sacred grounds. When a devotee comes seeking help, they are not just seeking a ceremony. They are seeking the grace of the Divine Nagas, the blessings of Kashyapa Maharshi, and the accumulated power of countless prayers offered here over centuries. This is what we protect, nurture, and pass forward.",
+    "cite": "Ambotti Thampuran, Temple Administrator"
+  }
+}

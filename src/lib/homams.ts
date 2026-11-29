@@ -14,5 +14,6 @@ export const HOMAM_TYPES = [
   'Panjastra Homam',
   'Griha Pravesham & Naga Avahanam',
   'On-Site Sarpa Pooja',
+  'Aavahanam Homam',
   'Other / Not Sure',
 ] as const;

@@ -1,0 +1,61 @@
+{
+  "hero": {
+    "badge": "As Needed",
+    "title": "Kala Sarpa Shanti Homam",
+    "tagline": "Sacred fire ritual to pacify Kala Sarpa Dosha and restore harmony to all planetary energies",
+    "freqLabel": "Frequency",
+    "freqValue": "As Needed",
+    "durationLabel": "Duration",
+    "durationValue": "3–4 hours",
+    "cta": "Enquire",
+    "learnMore": "Learn More"
+  },
+  "details": {
+    "heading": "What is Kala Sarpa Shanti Homam?",
+    "intro": "The Kala Sarpa Shanti Homam is a targeted fire ritual (homam) performed specifically to pacify the Kala Sarpa Dosha—the astrological condition where all seven planets are hemmed between the shadow planets Rahu and Ketu. Unlike the comprehensive annual Kala Sarpa Bali ceremony, this homam focuses on immediate pacification and creating a shield of protection for devotees who need ongoing relief from the effects of this powerful dosha. It is the recommended remedy for mild to moderate Kala Sarpa Dosha and serves as a regular maintenance practice for those undergoing the full Bali cycle.",
+    "compareHeading": "Kala Sarpa Shanti vs. Kala Sarpa Bali",
+    "compareIntro": "Understanding the difference helps you choose the right ritual:",
+    "compare": [
+      { "title": "Kala Sarpa Shanti Homam", "for": "Mild to moderate Kala Sarpa Dosha", "focus": "Pacification through fire offerings, faster to perform, can be done multiple times per year for ongoing relief", "duration": "3–4 hours" },
+      { "title": "Kala Sarpa Bali", "for": "Severe Kala Sarpa Dosha requiring full remediation", "focus": "Complete annual ceremony with full-day ritual, deeper karmic resolution", "duration": "Full day (sunrise to sunset)" }
+    ],
+    "factsHeading": "Quick Facts",
+    "facts": [
+      "Fire ritual for Kala Sarpa Dosha",
+      "Suitable for mild to moderate cases",
+      "Can be performed multiple times",
+      "Faster than the annual Bali",
+      "Conducted by Ambotti Thampuran"
+    ],
+    "bestForHeading": "Best For",
+    "bestFor": [
+      "Mild Kala Sarpa Dosha",
+      "Career & progress blockages",
+      "Rahu or Ketu Mahadasha",
+      "Ongoing planetary protection",
+      "Between annual Bali sessions",
+      "Financial obstacles"
+    ]
+  },
+  "tradition": {
+    "label": "Sacred Origins",
+    "heading": "The Shanti Tradition",
+    "fireHeading": "Fire as the Cosmic Pacifier",
+    "fireBody1": "In Vedic tradition, fire (Agni) is the primary medium through which offerings reach the deities. The Shanti (peace-bringing) Homam draws upon the Vedic principle that specific fire oblations, accompanied by precise mantras, can neutralize adverse planetary energies. For Kala Sarpa Dosha, the homam uses oblations associated with Rahu and Ketu—blue flowers, sesame seeds, and specific herbs—offered with the Rahu-Ketu Shanti mantras to cool and pacify the shadow planets.",
+    "fireBody2": "At Sree Pulikkal Vishwanagayakshi Temple, the Shanti Homam uniquely combines the Vedic fire ritual with Kerala's Naga Tantra tradition, invoking the Naga deities—who are the mystical bodies of Rahu and Ketu—to intercede with the shadow planets on the devotee's behalf. This dual approach makes the ritual significantly more potent than standard Rahu-Ketu Shanti performed at other temples.",
+    "quote": "Through the sacred fire, through the power of the Nagas, through the grace of the Goddess—may the serpent of time release its grip and allow destiny to flow freely.",
+    "quoteAttribution": "— Kerala Tantra Shastra, Naga Remedies Section",
+    "processHeading": "The Homam Process",
+    "tharpanamHeading": "Rahu-Ketu Tharpanam (Water Offerings)",
+    "tharpanamBody": "Before the fire ritual, the priest performs water offerings (tharpanam) to both Rahu and Ketu, acknowledging their cosmic role and seeking their cooperation. The devotee's name, along with the specific type of Kala Sarpa Dosha, is recited in the sankalpa.",
+    "shantiHeading": "The Shanti Fire Ritual",
+    "shantiBody": "A sacred fire pit (homa kunda) is prepared and consecrated. Specific oblations for Rahu (blue sesame, kusha grass, black lentils) and Ketu (multi-colored sesame, kusa grass, horse gram) are offered in precise proportions, with 108 to 1,008 repetitions of the Rahu-Ketu Shanti mantra. The ritual concludes with a Naga abhishekam and distribution of the blessed fire ash as protective prasadam."
+  },
+  "booking": {
+    "heading": "Enquire About Kala Sarpa Shanti Homam",
+    "line1": "Performed on auspicious days — contact us for available dates",
+    "line2": "Share your name and the type of Kala Sarpa Dosha to help us customize the ritual",
+    "cta": "Enquire Now",
+    "call": "Call: +91 9946373522"
+  }
+}

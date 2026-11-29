@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "badge": "Special Pooja",
+    "title": "Ashta Naga Pooja",
+    "tagline": "Complete worship of the eight divine serpents for total protection, prosperity, and liberation from all Naga Dosha",
+    "freqLabel": "Frequency",
+    "freqValue": "Annually / As Needed",
+    "durationLabel": "Duration",
+    "durationValue": "3–4 hours",
+    "cta": "Enquire",
+    "learnMore": "Learn More"
+  },
+  "details": {
+    "heading": "What is Ashta Naga Pooja?",
+    "intro": "Ashta Naga Pooja is the comprehensive worship of the eight principal Naga deities (Ashta = eight, Naga = divine serpent) who govern different realms of cosmic and earthly life. Each of the eight Nagas presides over a specific domain of blessings and carries the power to resolve specific forms of Sarpa Dosha. When all eight are worshipped together in a single ceremony, the total power of the Naga realm descends upon the devotee, dissolving all serpent-related afflictions and opening pathways of divine grace.",
+    "nagasHeading": "The Eight Sacred Nagas",
+    "nagas": [
+      { "title": "Ananta (Shesha Naga)", "body": "The infinite serpent who supports Lord Vishnu and sustains the universe. Worshipped for stability, longevity, and protection of the household." },
+      { "title": "Vasuki", "body": "The great Naga used to churn the cosmic ocean (Samudra Manthan). Worshipped for victory over adversities, spiritual merit, and auspiciousness." },
+      { "title": "Takshaka", "body": "The swift, powerful Naga of the forest. Invoked for protection from sudden calamities, accidents, and removal of deeply embedded karmic debts." },
+      { "title": "Karkotaka", "body": "Known for his potent poison that grants supernatural power. Worshipped for courage, overcoming enemies, and liberation from poison-related afflictions." },
+      { "title": "Padma", "body": "The lotus Naga associated with wealth and prosperity. Invoked for financial abundance, business success, and the blessings of Goddess Lakshmi." },
+      { "title": "Mahapadma", "body": "The great lotus Naga, guardian of immense treasures. Worshipped for wealth beyond measure and removal of extreme poverty and financial blockages." },
+      { "title": "Shankha", "body": "The conch-form Naga associated with divine sound and purity. Worshipped for spiritual progress, mental clarity, and purification of the household." },
+      { "title": "Kulika", "body": "The family-lineage Naga who guards ancestral memory and karmic inheritance. Invoked to resolve generational Sarpa Dosha and ancestral debts." }
+    ],
+    "factsHeading": "Quick Facts",
+    "facts": [
+      "Worship of all eight Naga deities",
+      "Comprehensive Naga Dosha remedy",
+      "Powerful for ancestral Sarpa karma",
+      "Performed by Ambotti Thampuran",
+      "Can be combined with Sarpa Bali"
+    ],
+    "bestForHeading": "Best For",
+    "bestFor": [
+      "All forms of Sarpa Dosha",
+      "Ancestral Naga karma",
+      "Wealth & prosperity blockages",
+      "Family protection",
+      "Spiritual advancement",
+      "Progeny blessings"
+    ]
+  },
+  "tradition": {
+    "label": "Sacred Origins",
+    "heading": "The Eight Cosmic Serpents",
+    "pantheonHeading": "The Naga Pantheon",
+    "pantheonBody1": "The Ashta Nagas are described in the Mahabharata, the Puranas, and the Atharva Veda as the foremost among the Naga tribe—divine serpent beings who inhabit the celestial realm of Patala and serve as guardians of the earth's sacred energies. They are not ordinary serpents but cosmic beings of immense spiritual power, each representing a different quality of divine protection.",
+    "pantheonBody2": "In Kerala's tantric tradition, the Ashta Naga Pooja is considered one of the most comprehensive remedies for all forms of Sarpa Dosha and Naga Shapa (serpent curse). At Sree Pulikkal Vishwanagayakshi Temple, this pooja is performed with individual shrines dedicated to each of the eight Nagas, ensuring that each deity receives complete and authentic worship.",
+    "quote": "Ananta, Vasuki, Shesha, Padmanabha, Kambala, Shankha-Pala, Dhritarashtra, Takshaka, Kaliya—May these Naga kings protect me always.",
+    "quoteAttribution": "— Naga Stotra, Mahabharata (Adi Parva)",
+    "unfoldHeading": "How the Ritual Unfolds",
+    "individualHeading": "Individual Worship of Each Naga",
+    "individualBody": "The priest performs individual abhishekam (sacred bathing), alankara (decoration), and naivedyam (food offering) for each of the eight Naga deities in sequence. Each Naga receives offerings specific to their nature—Ananta receives white flowers, Vasuki receives sandalwood, Takshaka receives red flowers, and so on—ensuring that each deity is fully honored and propitiated.",
+    "archanaHeading": "Ashta Naga Archana & Mantra Japa",
+    "archanaBody": "The ceremony includes the recitation of the Ashta Naga Ashtottara (108 names of each Naga deity), followed by specific mantra japa targeting the devotee's particular Sarpa Dosha. The ritual concludes with the Naga Mangalashtakam (eight auspicious verses for the Nagas) recited over the devotee to seal the blessings of all eight divine serpents."
+  },
+  "booking": {
+    "heading": "Enquire About Ashta Naga Pooja",
+    "prefix": "Best performed on",
+    "strong": "Ayilyam Nakshathra",
+    "suffix": "or Naga Panchami",
+    "line2": "Contact us to schedule your comprehensive Naga worship",
+    "cta": "Enquire Now",
+    "call": "Call: +91 9946373522"
+  }
+}

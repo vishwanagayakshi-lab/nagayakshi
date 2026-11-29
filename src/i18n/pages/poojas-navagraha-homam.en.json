@@ -1,0 +1,99 @@
+{
+  "hero": {
+    "badge": "Special Event",
+    "title": "Navagraha Homam",
+    "tagline": "Sacred fire ritual to pacify the nine planets and remove karmic obstacles",
+    "ctaCallOffice": "Call Temple Office",
+    "ctaLearnMore": "Learn More"
+  },
+  "specialEvent": {
+    "tag": "Rahu Peyarchi – Special Homam",
+    "heading": "Navagraha Homam — December 5, 2026",
+    "copy": "On <strong>December 5, 2026</strong>, Rahu transits from <strong>Kumbha Rasi (Aquarius)</strong> into <strong>Makara Rasi (Capricorn)</strong>, beginning a new planetary cycle (Rahu Peyarchi) that lasts about 18 months. In Vedic tradition, the exact day a graha changes rasi is considered an especially potent window to perform Navagraha Homam—settling the outgoing influence of Rahu in Kumbha and invoking auspicious grace as it enters Makara.",
+    "amountLabel": "Amount",
+    "amountValue": "₹10,000 – inclusive of all pooja items",
+    "reportingLabel": "Reporting Time",
+    "reportingValue": "9:30 AM",
+    "howToBookLabel": "How to Book",
+    "howToBookValue": "Pay by UPI/Netbanking and confirm on WhatsApp—see the booking guide below",
+    "note": "<strong>Travel advisory:</strong> This is an elaborate, full-day ritual performed one graha (planet) at a time. Please do not plan onward travel or book flight/train tickets before 7:00 PM that evening—arranging travel earlier causes stress during the proceedings and may prevent you from participating fully.",
+    "ctaBooking": "How to Book & Payment Details",
+    "ctaCall": "Call: +91 9946373522"
+  },
+  "details": {
+    "heading": "What is Navagraha Homam?",
+    "intro": "Navagraha Homam is a powerful Vedic fire ritual performed to appease the nine planetary deities—Surya, Chandra, Mangala, Budha, Brihaspati, Shukra, Shani, Rahu, and Ketu. The positions of these planets at the time of birth profoundly influence every aspect of life, and adverse placements create doshas that manifest as obstacles, health issues, and relationship difficulties.",
+    "variantsHeading": "The Nine Planets & Their Influence",
+    "variants": [
+      { "title": "Surya, Chandra & Mangala", "desc": "Sun governs authority, health, and vitality. Moon controls emotions and mental peace. Mars rules courage, energy, and property matters. Imbalances cause health deterioration, emotional instability, and land disputes." },
+      { "title": "Budha, Brihaspati & Shukra", "desc": "Mercury governs communication, business, and intellect. Jupiter rules wisdom, progeny, and spiritual growth. Venus controls marriage, relationships, and wealth. Weak placements affect these areas adversely." },
+      { "title": "Shani, Rahu & Ketu", "desc": "Saturn governs karma, discipline, and longevity. Rahu and Ketu are shadow planets creating Sarpa and Kala Sarpa doshas. These three are the most powerful sources of karmic obstacles and life disruptions." }
+    ]
+  },
+  "sidebar": {
+    "quickFactsHeading": "Quick Facts",
+    "quickFacts": [
+      "Performed on auspicious planetary periods",
+      "All 9 planets propitiated together",
+      "Specific mantras for each graha",
+      "Homam with nine sacred woods",
+      "Conducted by Ambotti Thampuran"
+    ],
+    "benefitsHeading": "Benefits",
+    "benefits": [
+      "Planetary dosha relief",
+      "Career advancement",
+      "Health improvement",
+      "Relationship harmony",
+      "Mental peace & clarity",
+      "Overall life balance"
+    ]
+  },
+  "tradition": {
+    "label": "Sacred Origins",
+    "heading": "The Vedic Basis",
+    "storyHeading": "Fire as the Divine Intermediary",
+    "storyPara1": "In Vedic tradition, Agni—the sacred fire—is considered the messenger between the human and divine realms. The Navagraha Homam channels offerings through Agni directly to the nine planetary deities, seeking their grace and pacification of malefic influences.",
+    "storyPara2": "The ritual uses nine specific sacred woods (samidha), nine types of grains, and nine varieties of flowers corresponding to each planet. Special mantras from the Rigveda and Yajurveda are chanted for each graha in sequence, systematically addressing all planetary imbalances in one comprehensive ceremony.",
+    "quote": "One who performs the Navagraha Homa with devotion shall be freed from all planetary afflictions, and the nine planets shall bestow their grace abundantly.",
+    "quoteAttribution": "— Brihat Parasara Hora Sastra",
+    "variantsHeading": "How the Ritual Addresses Specific Doshas",
+    "variants": [
+      { "heading": "Shani Dosha (Saturn Affliction)", "para": "Saturn's adverse placement causes prolonged delays, health issues, financial setbacks, and career obstacles. The Shani component of the homam involves sesame seeds, iron offerings, and specific Shani mantras to reduce the planet's malefic influence and invoke its disciplined blessings." },
+      { "heading": "Rahu–Ketu Dosha", "para": "Rahu and Ketu create the feared Kala Sarpa and Sarpa Doshas. Their afflictions manifest as sudden losses, inexplicable misfortunes, and spiritual disturbances. The Rahu-Ketu segment of the homam works in conjunction with the temple's primary Naga worship tradition, making this ceremony particularly potent here." }
+    ]
+  },
+  "gallery": {
+    "label": "Glimpses",
+    "heading": "The Ceremony in Progress"
+  },
+  "audience": {
+    "heading": "Who Should Perform Navagraha Homam?",
+    "intro": "Particularly beneficial for those experiencing these life situations",
+    "cards": [
+      { "title": "Career Obstacles", "desc": "Repeated job loss, promotions blocked, business failures despite sincere effort — often rooted in planetary afflictions." },
+      { "title": "Chronic Health Issues", "desc": "Long-standing unexplained health problems that do not respond fully to medical treatment often have planetary roots." },
+      { "title": "Delayed Marriage", "desc": "Venus and Jupiter afflictions are common causes of marriage delays. Navagraha Homam addresses both simultaneously." },
+      { "title": "Financial Instability", "desc": "Persistent debt, unexpected losses, inability to save despite earning — Mercury, Jupiter, and Saturn doshas are often responsible." },
+      { "title": "Sade Sati Period", "desc": "Those undergoing the 7.5-year Saturn transit (Sade Sati) or Ashtama Shani benefit greatly from regular homam during this period." },
+      { "title": "Progeny Seekers", "desc": "Jupiter rules children and progeny. Weak Jupiter combined with Rahu affliction is a common cause of childlessness." }
+    ]
+  },
+  "faq": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      { "q": "Do I need my horoscope / birth chart?", "a": "No, a horoscope or birth chart is not needed. The sankalpa is performed using your name. If you know your Nakshatra (birth star), you're welcome to share it, but it isn't required." },
+      { "q": "Can this be done remotely or must I attend in person?", "a": "The homam can be performed on your behalf at the temple even if you cannot attend in person. You will receive photos/videos during the ceremony and prasadam by post. In-person participation is always welcome and recommended if possible." },
+      { "q": "How often should Navagraha Homam be performed?", "a": "We perform it during auspicious planetary periods. For acute doshas (such as Sade Sati or Rahu–Ketu transit), performing this homam multiple times in a year is recommended. For general maintenance, once or twice a year is beneficial." },
+      { "q": "Is this different from Ayilyam Pooja?", "a": "Yes. Ayilyam Pooja specifically addresses Sarpa/Naga Dosha through serpent deity worship. Navagraha Homam addresses the full spectrum of planetary afflictions through fire offerings. Both complement each other, and many devotees combine them." },
+      { "q": "When is the next scheduled Navagraha Homam?", "a": "The next scheduled Navagraha Homam is on <strong>December 5, 2026</strong>, the day Rahu transits from Kumbha Rasi to Makara Rasi—a especially significant occasion for this homam. The amount is ₹10,000, inclusive of all pooja items. See our <a href=\"__BOOKING_LINK__\">step-by-step booking guide</a> for UPI/Netbanking payment details, or call the temple office at +91 9946373522 to register." }
+    ]
+  },
+  "booking": {
+    "heading": "Book the December 5, 2026 Navagraha Homam",
+    "line1": "Marking Rahu's transit from Kumbha Rasi to Makara Rasi.",
+    "line2": "₹10,000, inclusive of all pooja items.",
+    "ctaBooking": "How to Book & Payment Details",
+    "ctaCall": "Call: +91 9946373522"
+  }
+}

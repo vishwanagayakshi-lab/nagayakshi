@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "badge": "Special Event",
+    "title": "Maha Pratyangira Homam",
+    "tagline": "Sacred fire ritual invoking the supreme fierce Goddess Maha Pratyangira to destroy all negative forces and protect devotees",
+    "freqLabel": "Frequency",
+    "freqValue": "As Needed",
+    "durationLabel": "Duration",
+    "durationValue": "4–5 hours",
+    "ctaEnquire": "Enquire",
+    "ctaLearnMore": "Learn More"
+  },
+  "details": {
+    "heading": "What is Maha Pratyangira Homam?",
+    "introText": "Pratyangira Homam is an extraordinarily powerful fire ritual performed to invoke Goddess Pratyangira—the fierce, lion-faced form of Shakti who destroys all forms of negative energy, black magic, evil eye, and enemy afflictions. This homam is among the most potent protective rituals in the Tantric tradition, capable of reversing curses and neutralizing even the most deeply rooted negative influences.",
+    "dimensionsHeading": "Three Dimensions of Protection",
+    "dimensionsIntro": "The homam addresses three distinct sources of negative influence:",
+    "forLabel": "For",
+    "purposeLabel": "Purpose",
+    "variants": [
+      { "title": "1. Abhichara Nivarana", "for": "Black magic & tantric attacks", "purpose": "To neutralize spells, hexes, and dark tantric workings directed against the devotee or their family" },
+      { "title": "2. Drishti Dosha Removal", "for": "Evil eye & negative gaze", "purpose": "To cleanse the aura of harmful energies cast through jealousy, envy, or ill-will from others" },
+      { "title": "3. Shatru Nashana", "for": "Enemy afflictions & legal matters", "purpose": "To protect against enemies, false accusations, court cases, and those who seek to cause harm" }
+    ]
+  },
+  "sidebar": {
+    "quickFactsHeading": "Quick Facts",
+    "quickFacts": [
+      "One of the most powerful protective rituals",
+      "Performed on auspicious occasions",
+      "Requires strict purity observances",
+      "Conducted by Ambotti Thampuran"
+    ],
+    "bestForHeading": "Best For",
+    "bestFor": [
+      "Black magic & evil eye victims",
+      "Court case & legal trouble",
+      "Enemies causing harm",
+      "Unexplained chronic misfortune",
+      "Business failure & loss",
+      "Family under dark influence"
+    ]
+  },
+  "tradition": {
+    "label": "Sacred Origins",
+    "heading": "The Tradition of Maha Pratyangira",
+    "imageAlt": "Maha Pratyangira Homam priest performing ritual",
+    "storyHeading": "The Fierce Protector Goddess",
+    "storyBody1": "Goddess Maha Pratyangira is described in the Atharva Veda and Tantric scriptures as a form of supreme Shakti with a lion’s head and human body, blazing with thousand-armed radiance. She is said to have emerged when Lord Shiva took the form of Sharabha to subdue Narasimha, and Pratyangira arose from this cosmic encounter as the most powerful anti-dark force in creation.",
+    "storyBody2Pre": "At Sree Pulikkal Vishwanagayakshi Temple, the Pratyangira Homam is performed in the tradition of",
+    "storyBody2Strong": "Kerala Tantra Shastra",
+    "storyBody2Post": ", combining the power of the Naga deities with the fierce energy of Pratyangira for maximum protective efficacy. The combination makes this one of the most effective remedies available in this region.",
+    "quote": "She who is Pratyangira destroys all abhichara—all black arts directed against the devotee. There is no dark force that can withstand her lion’s roar.",
+    "quoteAttribution": "— Atharvana Veda, Tantric Commentary",
+    "processHeading": "The Homam Process",
+    "processSteps": [
+      { "title": "Sankalpa & Purification", "body": "The homam begins with a detailed sankalpa (sacred intention-setting) where the priest takes the devotee’s full name, nakshatra, gotra, and the specific affliction to be addressed. The ritual space is purified using sacred ash, turmeric water, and Naga mantras to create a protected ceremonial field." },
+      { "title": "The Sacred Fire Ritual", "body1": "The fire pit (kunda) is consecrated with 108 names of Pratyangira while specific oblations—including sesame, black mustard, turmeric, and sacred herbs—are offered into the fire with each mantra. The priest performs 1,008 to 10,008 ahutis (fire offerings) depending on the severity of the affliction, calling upon Pratyangira to absorb and destroy all negative forces.", "body2": "The ritual concludes with a protective kavacham (armor) being recited over the devotee, and sacred ash from the homam is given as prasadam for continued protection." }
+    ]
+  },
+  "audience": {
+    "heading": "Who Should Perform Pratyangira Homam?",
+    "intro": "This powerful ritual is especially beneficial for those facing these specific situations",
+    "cards": [
+      { "title": "Black Magic Victims", "body": "Those experiencing sudden, unexplained misfortune that began after conflicts with specific people or visits to certain places." },
+      { "title": "Evil Eye Afflicted", "body": "Individuals or families who feel they are subject to Drishti (evil eye) from envious people, causing health or prosperity issues." },
+      { "title": "Legal & Court Troubles", "body": "Those entangled in prolonged legal cases, false accusations, or disputes that seem to inexplicably drag on despite rightful cause." },
+      { "title": "Business Failure", "body": "Entrepreneurs experiencing repeated business collapses, broken partnerships, or financial disasters despite sincere efforts." },
+      { "title": "Family Under Dark Influence", "body": "Families where multiple members face simultaneous misfortunes—accidents, illness, relationship breakdowns—suggesting a household-level negative influence." },
+      { "title": "Psychic Disturbances", "body": "Individuals experiencing recurring nightmares, unexplained fears, disturbed sleep, or a sense of being followed or watched by negative presences." }
+    ]
+  },
+  "faq": {
+    "heading": "Frequently Asked Questions",
+    "items": [
+      { "q": "How do I know if I need Pratyangira Homam?", "aPre": "If you are experiencing sudden, unexplained misfortune; recurring nightmares or disturbed sleep; failing health despite medical treatment; business collapses; or if troubles started after a conflict with a specific person—these can be signs of negative influence. Rather than guessing, go through the", "aLinkText": "Muttu process", "aPost": ", where Ambotti Thampuran identifies the specific affliction and advises accordingly." },
+      { "q": "Can I perform this homam as a preventive measure?", "a": "Yes. Many devotees perform Pratyangira Homam once a year as a spiritual “cleanse” to remove accumulated negative energies and strengthen their protective aura, even without specific afflictions. It is accessible as a regular protective practice throughout the year." },
+      { "q": "Do I need to be present in person?", "a": "While physical presence is always preferred and more effective, the homam can be performed on your behalf with your name, nakshatra, and gotra. Sacred ash (vibhuti) and other prasadam will be dispatched to your address after the ritual." },
+      { "q": "How many sessions are needed?", "a": "This is entirely individual—there's no fixed number that applies to everyone. Devotees are advised to go through the Muttu process first, which reveals the specific nature and depth of the affliction and allows Ambotti Thampuran to recommend the right course accordingly." },
+      { "q": "What preparations should I make before attending?", "a": "Observe all temple protocols: no alcohol, no non-vegetarian food on the day, maintain purity guidelines. Wear traditional attire if attending in person. Bring details of your nakshatra and gotra. Arrive with a clear intention of what you wish to be protected from or resolved." }
+    ]
+  },
+  "gallery": {
+    "heading": "Ritual Gallery",
+    "intro": "Glimpses of Maha Pratyangira Homam at Sree Pulikkal Vishwanagayakshi Temple",
+    "alts": [
+      "Maha Pratyangira Homam ritual fire",
+      "Maha Pratyangira Homam sacred offerings",
+      "Maha Pratyangira Homam priest performing ritual",
+      "Maha Pratyangira Homam ceremony"
+    ]
+  },
+  "booking": {
+    "heading": "Enquire About Maha Pratyangira Homam",
+    "body1": "Contact us for the upcoming date",
+    "body2": "Reach out early to confirm your place",
+    "ctaEnquire": "Enquire Now",
+    "ctaCall": "Call: +91 9946373522"
+  }
+}

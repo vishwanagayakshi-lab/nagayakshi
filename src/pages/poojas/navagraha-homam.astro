@@ -1,5 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('poojas-navagraha-homam', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
+const bookingHref = href('poojas/navagraha-homam-booking');
+const lastFaqHtml = t.faq.items[4].a.replace('__BOOKING_LINK__', bookingHref);
 ---
 
 <Layout title="Navagraha Homam | Planetary Remedy | Nagayakshi Temple">
@@ -7,12 +15,12 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>
     <div class="pooja-hero-content">
-      <span class="pooja-badge">Special Event</span>
-      <h1>Navagraha Homam</h1>
-      <p class="pooja-tagline">Sacred fire ritual to pacify the nine planets and remove karmic obstacles</p>
+      <span class="pooja-badge">{t.hero.badge}</span>
+      <h1>{t.hero.title}</h1>
+      <p class="pooja-tagline">{t.hero.tagline}</p>
       <div class="hero-ctas">
-        <a href="tel:+919946373522" class="btn-primary-gold">Call Temple Office</a>
-        <a href="#details" class="btn-secondary-outline">Learn More</a>
+        <a href="tel:+919946373522" class="btn-primary-gold">{t.hero.ctaCallOffice}</a>
+        <a href="#details" class="btn-secondary-outline">{t.hero.ctaLearnMore}</a>
       </div>
     </div>
   </section>
@@ -20,31 +28,27 @@ import Layout from '../../layouts/Layout.astro';
   <section class="special-event-section">
     <div class="pooja-container">
       <div class="special-event-card">
-        <span class="special-event-tag">Rahu Peyarchi &#8211; Special Homam</span>
-        <h2>Navagraha Homam &#8212; December 5, 2026</h2>
-        <p class="special-event-copy">
-          On <strong>December 5, 2026</strong>, Rahu transits from <strong>Kumbha Rasi (Aquarius)</strong> into <strong>Makara Rasi (Capricorn)</strong>, beginning a new planetary cycle (Rahu Peyarchi) that lasts about 18 months. In Vedic tradition, the exact day a graha changes rasi is considered an especially potent window to perform Navagraha Homam&#8212;settling the outgoing influence of Rahu in Kumbha and invoking auspicious grace as it enters Makara.
-        </p>
+        <span class="special-event-tag">{t.specialEvent.tag}</span>
+        <h2>{t.specialEvent.heading}</h2>
+        <p class="special-event-copy" set:html={t.specialEvent.copy} />
         <div class="special-event-details">
           <div class="special-event-detail">
-            <span class="info-label">Amount</span>
-            <span class="info-value">&#8377;10,000 &#8211; inclusive of all pooja items</span>
+            <span class="info-label">{t.specialEvent.amountLabel}</span>
+            <span class="info-value">{t.specialEvent.amountValue}</span>
           </div>
           <div class="special-event-detail">
-            <span class="info-label">Reporting Time</span>
-            <span class="info-value">9:30 AM</span>
+            <span class="info-label">{t.specialEvent.reportingLabel}</span>
+            <span class="info-value">{t.specialEvent.reportingValue}</span>
           </div>
           <div class="special-event-detail">
-            <span class="info-label">How to Book</span>
-            <span class="info-value">Pay by UPI/Netbanking and confirm on WhatsApp&#8212;see the booking guide below</span>
+            <span class="info-label">{t.specialEvent.howToBookLabel}</span>
+            <span class="info-value">{t.specialEvent.howToBookValue}</span>
           </div>
         </div>
-        <p class="special-event-note">
-          <strong>Travel advisory:</strong> This is an elaborate, full-day ritual performed one graha (planet) at a time. Please do not plan onward travel or book flight/train tickets before 7:00 PM that evening&#8212;arranging travel earlier causes stress during the proceedings and may prevent you from participating fully.
-        </p>
+        <p class="special-event-note" set:html={t.specialEvent.note} />
         <div class="special-event-ctas">
-          <a href="/poojas/navagraha-homam-booking" class="btn-primary-gold">How to Book &amp; Payment Details</a>
-          <a href="tel:+919946373522" class="btn-secondary-outline-dark">Call: +91 9946373522</a>
+          <a href={bookingHref} class="btn-primary-gold">{t.specialEvent.ctaBooking}</a>
+          <a href="tel:+919946373522" class="btn-secondary-outline-dark">{t.specialEvent.ctaCall}</a>
         </div>
       </div>
     </div>
@@ -53,59 +57,40 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section" id="details">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>What is Navagraha Homam?</h2>
+        <h2>{t.details.heading}</h2>
       </div>
       <div class="content-grid">
         <div class="content-main">
           <p class="intro-text">
-            Navagraha Homam is a powerful Vedic fire ritual performed to appease the nine planetary
-            deities&#8212;Surya, Chandra, Mangala, Budha, Brihaspati, Shukra, Shani, Rahu, and Ketu.
-            The positions of these planets at the time of birth profoundly influence every aspect of
-            life, and adverse placements create doshas that manifest as obstacles, health issues,
-            and relationship difficulties.
+            {t.details.intro}
           </p>
-          <h3>The Nine Planets &amp; Their Influence</h3>
+          <h3>{t.details.variantsHeading}</h3>
           <div class="variant-cards">
             <div class="variant-card">
-              <h4>Surya, Chandra &amp; Mangala</h4>
-              <p>Sun governs authority, health, and vitality. Moon controls emotions and mental peace.
-              Mars rules courage, energy, and property matters. Imbalances cause health deterioration,
-              emotional instability, and land disputes.</p>
+              <h4>{t.details.variants[0].title}</h4>
+              <p>{t.details.variants[0].desc}</p>
             </div>
             <div class="variant-card">
-              <h4>Budha, Brihaspati &amp; Shukra</h4>
-              <p>Mercury governs communication, business, and intellect. Jupiter rules wisdom, progeny,
-              and spiritual growth. Venus controls marriage, relationships, and wealth. Weak placements
-              affect these areas adversely.</p>
+              <h4>{t.details.variants[1].title}</h4>
+              <p>{t.details.variants[1].desc}</p>
             </div>
             <div class="variant-card">
-              <h4>Shani, Rahu &amp; Ketu</h4>
-              <p>Saturn governs karma, discipline, and longevity. Rahu and Ketu are shadow planets
-              creating Sarpa and Kala Sarpa doshas. These three are the most powerful sources of
-              karmic obstacles and life disruptions.</p>
+              <h4>{t.details.variants[2].title}</h4>
+              <p>{t.details.variants[2].desc}</p>
             </div>
           </div>
         </div>
         <div class="content-sidebar">
           <div class="info-box">
-            <h4>Quick Facts</h4>
+            <h4>{t.sidebar.quickFactsHeading}</h4>
             <ul>
-              <li>Performed on auspicious planetary periods</li>
-              <li>All 9 planets propitiated together</li>
-              <li>Specific mantras for each graha</li>
-              <li>Homam with nine sacred woods</li>
-              <li>Conducted by Ambotti Thampuran</li>
+              {t.sidebar.quickFacts.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
           <div class="info-box highlight">
-            <h4>Benefits</h4>
+            <h4>{t.sidebar.benefitsHeading}</h4>
             <ul>
-              <li>Planetary dosha relief</li>
-              <li>Career advancement</li>
-              <li>Health improvement</li>
-              <li>Relationship harmony</li>
-              <li>Mental peace &amp; clarity</li>
-              <li>Overall life balance</li>
+              {t.sidebar.benefits.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
@@ -116,49 +101,38 @@ import Layout from '../../layouts/Layout.astro';
   <section class="tradition-section">
     <div class="pooja-container">
       <div class="section-header">
-        <span class="section-label">Sacred Origins</span>
-        <h2>The Vedic Basis</h2>
+        <span class="section-label">{t.tradition.label}</span>
+        <h2>{t.tradition.heading}</h2>
       </div>
       <div class="tradition-story">
         <div class="story-image">
           <img src="/images/navagraha-garlanded.jpg" alt="The nine Navagraha idols garlanded and prepared for homam">
         </div>
         <div class="story-content">
-          <h3>Fire as the Divine Intermediary</h3>
+          <h3>{t.tradition.storyHeading}</h3>
           <p>
-            In Vedic tradition, Agni&#8212;the sacred fire&#8212;is considered the messenger between
-            the human and divine realms. The Navagraha Homam channels offerings through Agni directly
-            to the nine planetary deities, seeking their grace and pacification of malefic influences.
+            {t.tradition.storyPara1}
           </p>
           <p>
-            The ritual uses nine specific sacred woods (samidha), nine types of grains, and nine
-            varieties of flowers corresponding to each planet. Special mantras from the Rigveda and
-            Yajurveda are chanted for each graha in sequence, systematically addressing all planetary
-            imbalances in one comprehensive ceremony.
+            {t.tradition.storyPara2}
           </p>
           <div class="scripture-quote">
             <p>
-              &#8220;One who performs the Navagraha Homa with devotion shall be freed from all
-              planetary afflictions, and the nine planets shall bestow their grace abundantly.&#8221;
+              &#8220;{t.tradition.quote}&#8221;
             </p>
-            <span class="quote-attribution">&#8212; Brihat Parasara Hora Sastra</span>
+            <span class="quote-attribution">{t.tradition.quoteAttribution}</span>
           </div>
         </div>
       </div>
       <div class="tradition-variants">
-        <h3>How the Ritual Addresses Specific Doshas</h3>
+        <h3>{t.tradition.variantsHeading}</h3>
         <div class="variant-detail">
-          <h4>Shani Dosha (Saturn Affliction)</h4>
-          <p>Saturn's adverse placement causes prolonged delays, health issues, financial setbacks,
-          and career obstacles. The Shani component of the homam involves sesame seeds, iron offerings,
-          and specific Shani mantras to reduce the planet's malefic influence and invoke its disciplined blessings.</p>
+          <h4>{t.tradition.variants[0].heading}</h4>
+          <p>{t.tradition.variants[0].para}</p>
         </div>
         <div class="variant-detail">
-          <h4>Rahu&#8211;Ketu Dosha</h4>
-          <p>Rahu and Ketu create the feared Kala Sarpa and Sarpa Doshas. Their afflictions manifest
-          as sudden losses, inexplicable misfortunes, and spiritual disturbances. The Rahu-Ketu segment
-          of the homam works in conjunction with the temple's primary Naga worship tradition,
-          making this ceremony particularly potent here.</p>
+          <h4>{t.tradition.variants[1].heading}</h4>
+          <p>{t.tradition.variants[1].para}</p>
         </div>
       </div>
     </div>
@@ -167,8 +141,8 @@ import Layout from '../../layouts/Layout.astro';
   <section class="gallery-section">
     <div class="pooja-container">
       <div class="section-header">
-        <span class="section-label">Glimpses</span>
-        <h2>The Ceremony in Progress</h2>
+        <span class="section-label">{t.gallery.label}</span>
+        <h2>{t.gallery.heading}</h2>
       </div>
       <div class="gallery-grid">
         <div class="gallery-image">
@@ -184,51 +158,51 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section audience-section">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>Who Should Perform Navagraha Homam?</h2>
-        <p class="section-intro">Particularly beneficial for those experiencing these life situations</p>
+        <h2>{t.audience.heading}</h2>
+        <p class="section-intro">{t.audience.intro}</p>
       </div>
       <div class="audience-grid">
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
           </div>
-          <h3>Career Obstacles</h3>
-          <p>Repeated job loss, promotions blocked, business failures despite sincere effort — often rooted in planetary afflictions.</p>
+          <h3>{t.audience.cards[0].title}</h3>
+          <p>{t.audience.cards[0].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
           </div>
-          <h3>Chronic Health Issues</h3>
-          <p>Long-standing unexplained health problems that do not respond fully to medical treatment often have planetary roots.</p>
+          <h3>{t.audience.cards[1].title}</h3>
+          <p>{t.audience.cards[1].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </div>
-          <h3>Delayed Marriage</h3>
-          <p>Venus and Jupiter afflictions are common causes of marriage delays. Navagraha Homam addresses both simultaneously.</p>
+          <h3>{t.audience.cards[2].title}</h3>
+          <p>{t.audience.cards[2].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           </div>
-          <h3>Financial Instability</h3>
-          <p>Persistent debt, unexpected losses, inability to save despite earning — Mercury, Jupiter, and Saturn doshas are often responsible.</p>
+          <h3>{t.audience.cards[3].title}</h3>
+          <p>{t.audience.cards[3].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           </div>
-          <h3>Sade Sati Period</h3>
-          <p>Those undergoing the 7.5-year Saturn transit (Sade Sati) or Ashtama Shani benefit greatly from regular homam during this period.</p>
+          <h3>{t.audience.cards[4].title}</h3>
+          <p>{t.audience.cards[4].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <h3>Progeny Seekers</h3>
-          <p>Jupiter rules children and progeny. Weak Jupiter combined with Rahu affliction is a common cause of childlessness.</p>
+          <h3>{t.audience.cards[5].title}</h3>
+          <p>{t.audience.cards[5].desc}</p>
         </div>
       </div>
     </div>
@@ -238,39 +212,28 @@ import Layout from '../../layouts/Layout.astro';
   <section class="faq-section">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>Frequently Asked Questions</h2>
+        <h2>{t.faq.heading}</h2>
       </div>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Do I need my horoscope / birth chart?</summary>
-          <p>No, a horoscope or birth chart is not needed. The sankalpa is performed using your name.
-          If you know your Nakshatra (birth star), you're welcome to share it, but it isn't required.</p>
+          <summary>{t.faq.items[0].q}</summary>
+          <p>{t.faq.items[0].a}</p>
         </details>
         <details class="faq-item">
-          <summary>Can this be done remotely or must I attend in person?</summary>
-          <p>The homam can be performed on your behalf at the temple even if you cannot attend in person.
-          You will receive photos/videos during the ceremony and prasadam by post.
-          In-person participation is always welcome and recommended if possible.</p>
+          <summary>{t.faq.items[1].q}</summary>
+          <p>{t.faq.items[1].a}</p>
         </details>
         <details class="faq-item">
-          <summary>How often should Navagraha Homam be performed?</summary>
-          <p>We perform it during auspicious planetary periods. For acute doshas (such as Sade
-          Sati or Rahu&#8211;Ketu transit), performing this homam multiple times in a year is recommended.
-          For general maintenance, once or twice a year is beneficial.</p>
+          <summary>{t.faq.items[2].q}</summary>
+          <p>{t.faq.items[2].a}</p>
         </details>
         <details class="faq-item">
-          <summary>Is this different from Ayilyam Pooja?</summary>
-          <p>Yes. Ayilyam Pooja specifically addresses Sarpa/Naga Dosha through serpent deity worship.
-          Navagraha Homam addresses the full spectrum of planetary afflictions through fire offerings.
-          Both complement each other, and many devotees combine them.</p>
+          <summary>{t.faq.items[3].q}</summary>
+          <p>{t.faq.items[3].a}</p>
         </details>
         <details class="faq-item">
-          <summary>When is the next scheduled Navagraha Homam?</summary>
-          <p>The next scheduled Navagraha Homam is on <strong>December 5, 2026</strong>, the day
-          Rahu transits from Kumbha Rasi to Makara Rasi&#8212;a especially significant occasion for
-          this homam. The amount is &#8377;10,000, inclusive of all pooja items. See our
-          <a href="/poojas/navagraha-homam-booking">step-by-step booking guide</a> for UPI/Netbanking
-          payment details, or call the temple office at +91 9946373522 to register.</p>
+          <summary>{t.faq.items[4].q}</summary>
+          <p set:html={lastFaqHtml} />
         </details>
       </div>
     </div>
@@ -278,12 +241,12 @@ import Layout from '../../layouts/Layout.astro';
 
   <section class="booking-cta-section" id="booking">
     <div class="booking-cta-container">
-      <h2>Book the December 5, 2026 Navagraha Homam</h2>
-      <p>Marking Rahu's transit from Kumbha Rasi to Makara Rasi.<br>
-      <strong>&#8377;10,000, inclusive of all pooja items.</strong></p>
+      <h2>{t.booking.heading}</h2>
+      <p>{t.booking.line1}<br>
+      <strong>{t.booking.line2}</strong></p>
       <div class="booking-cta-buttons">
-        <a href="/poojas/navagraha-homam-booking" class="btn-primary-gold btn-large">How to Book &amp; Payment Details</a>
-        <a href="tel:+919946373522" class="btn-secondary-outline">Call: +91 9946373522</a>
+        <a href={bookingHref} class="btn-primary-gold btn-large">{t.booking.ctaBooking}</a>
+        <a href="tel:+919946373522" class="btn-secondary-outline">{t.booking.ctaCall}</a>
       </div>
     </div>
   </section>

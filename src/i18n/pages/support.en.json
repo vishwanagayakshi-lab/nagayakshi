@@ -1,0 +1,11 @@
+{
+  "hero": {
+    "title": "Preserve the Sacred Kavus",
+    "subtitle": "Help protect and restore the seven ancient Sarpa groves for future generations"
+  },
+  "unavailable": {
+    "title": "Online Donations Temporarily Unavailable",
+    "body": "We're currently not accepting online donations through this page. If you'd like to support the temple or the Kavu preservation effort, please contact the temple office directly.",
+    "cta": "Call: +91 9946373522"
+  }
+}

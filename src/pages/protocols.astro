@@ -1,5 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('protocols', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Temple Protocols & Purity Guidelines | Sree Vishwanagayakshi Temple">
@@ -7,9 +13,9 @@ import Layout from '../layouts/Layout.astro';
   <!-- Hero -->
   <section class="proto-hero">
     <div class="proto-hero-content">
-      <div class="proto-eyebrow">Sree Pulikkal Vishwanagayakshi Temple</div>
-      <h1>Temple Protocols</h1>
-      <p>Sacred purity guidelines to be observed before visiting the temple</p>
+      <div class="proto-eyebrow">{t.hero.eyebrow}</div>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.subtitle}</p>
     </div>
   </section>
 
@@ -17,11 +23,7 @@ import Layout from '../layouts/Layout.astro';
   <section class="proto-intro">
     <div class="proto-container">
       <p class="intro-text">
-        The divine presence at Sree Pulikkal Vishwanagayakshi Temple is maintained through strict adherence
-        to traditional purity observances. These are not mere customs &#8212; they are sacred protocols
-        established by our ancestors to preserve the spiritual potency of the rituals and ensure that
-        devotees receive the full blessings of the Naga deities. Please read and follow these guidelines
-        before planning your visit or participating in any pooja.
+        {t.intro}
       </p>
     </div>
   </section>
@@ -41,12 +43,10 @@ import Layout from '../layouts/Layout.astro';
           </svg>
         </div>
         <div class="proto-content">
-          <h2>Alcohol &amp; Intoxicants</h2>
-          <p class="proto-rule">Do not consume alcohol or any intoxicating substance before visiting the temple.</p>
+          <h2>{t.cards[0].title}</h2>
+          <p class="proto-rule">{t.cards[0].rule}</p>
           <p class="proto-detail">
-            Entering the sacred premises under the influence of alcohol or intoxicants is strictly prohibited.
-            Such substances disturb the mind and body, making one spiritually impure and unfit for divine
-            darshan. Please ensure you are completely sober before entering the temple compound.
+            {t.cards[0].detail}
           </p>
         </div>
       </div>
@@ -59,13 +59,10 @@ import Layout from '../layouts/Layout.astro';
           </svg>
         </div>
         <div class="proto-content">
-          <h2>Menstrual Cycle</h2>
-          <p class="proto-rule">During the menstrual period and for 7 days thereafter, ladies should not visit the temple. From the 8th day, one may come.</p>
+          <h2>{t.cards[1].title}</h2>
+          <p class="proto-rule">{t.cards[1].rule}</p>
           <p class="proto-detail">
-            This observance is rooted in the traditional understanding of the body&#8217;s energy cycles.
-            The first 7 days of the cycle are considered a period of rest and internal purification.
-            From the 8th day onward, a lady is considered ritually pure and is welcome to visit the
-            temple and participate in all poojas.
+            {t.cards[1].detail}
           </p>
         </div>
       </div>
@@ -80,13 +77,10 @@ import Layout from '../layouts/Layout.astro';
           </svg>
         </div>
         <div class="proto-content">
-          <h2>Death in the Family</h2>
-          <p class="proto-rule">After a death in the family, do not visit the temple for 14 days.</p>
+          <h2>{t.cards[2].title}</h2>
+          <p class="proto-rule">{t.cards[2].rule}</p>
           <p class="proto-detail">
-            When a death occurs in the immediate family, the household observes a mourning period
-            of 14 days. During this time, family members are in a state of ritual impurity (ashaucha)
-            and should refrain from temple visits and participation in poojas. After the 14-day period
-            and the completion of prescribed mourning rites, one may return to the temple.
+            {t.cards[2].detail}
           </p>
         </div>
       </div>
@@ -98,13 +92,10 @@ import Layout from '../layouts/Layout.astro';
           </svg>
         </div>
         <div class="proto-content">
-          <h2>Non-Vegetarian Food</h2>
-          <p class="proto-rule">Do not visit the temple on the same day you have consumed non-vegetarian food.</p>
+          <h2>{t.cards[3].title}</h2>
+          <p class="proto-rule">{t.cards[3].rule}</p>
           <p class="proto-detail">
-            The consumption of meat, fish, or eggs creates a state of ritual impurity that is
-            incompatible with entering the sacred space of the Naga deities. On days you plan to
-            visit the temple or participate in a pooja, please observe a purely vegetarian diet.
-            This applies to the day of the visit.
+            {t.cards[3].detail}
           </p>
         </div>
       </div>
@@ -116,12 +107,9 @@ import Layout from '../layouts/Layout.astro';
   <section class="proto-notice">
     <div class="proto-container">
       <div class="notice-box">
-        <h3>A Note from Ambotti Thampuran</h3>
+        <h3>{t.notice.heading}</h3>
         <blockquote>
-          &#8220;These protocols are not meant to exclude anyone. They exist to protect the devotee&#8217;s
-          own spiritual experience and to preserve the sanctity of this sacred space. When we approach
-          the divine in a state of purity, the blessings flow freely and completely. We welcome every
-          devotee with open arms &#8212; at the right time and in the right state of readiness.&#8221;
+          &#8220;{t.notice.quote}&#8221;
         </blockquote>
       </div>
     </div>
@@ -130,11 +118,11 @@ import Layout from '../layouts/Layout.astro';
   <!-- CTA -->
   <section class="proto-cta">
     <div class="proto-container">
-      <h2>Ready to Visit?</h2>
-      <p>Plan your visit to Sree Pulikkal Vishwanagayakshi Temple</p>
+      <h2>{t.cta.title}</h2>
+      <p>{t.cta.subtitle}</p>
       <div class="cta-buttons">
-        <a href="/visit" class="btn btn-primary">Plan Your Visit</a>
-        <a href="/poojas" class="btn btn-primary">Book a Pooja</a>
+        <a href={href('visit')} class="btn btn-primary">{t.cta.visit}</a>
+        <a href={href('poojas')} class="btn btn-primary">{t.cta.book}</a>
       </div>
     </div>
   </section>

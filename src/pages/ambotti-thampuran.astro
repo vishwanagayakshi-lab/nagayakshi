@@ -1,15 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { tPage } from '../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('ambotti-thampuran', locale);
 ---
 
 <Layout title="Ambotti Thampuran | Temple Administrator | Nagayakshi Temple">
-  
+
   <!-- Hero -->
   <section class="thampuran-hero">
     <div class="thampuran-hero-overlay"></div>
     <div class="thampuran-hero-content">
-      <h1>Ambotti Thampuran</h1>
-      <p>Custodian &amp; Guardian of the Sacred Tradition</p>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.subtitle}</p>
     </div>
   </section>
 
@@ -19,22 +23,12 @@ import Layout from '../layouts/Layout.astro';
       <div class="intro-content">
         <div class="intro-image">
           <img src="/images/Ambotti.jpg" alt="Ambotti Thampuran" style="filter: sepia(0.2);">
-          <div class="image-caption">Ambotti Thampuran, Temple Administrator</div>
+          <div class="image-caption">{t.intro.imageCaption}</div>
         </div>
         <div class="intro-text">
-          <h2>Guardian of Ancient Tradition</h2>
-          <p class="intro-lead">
-            As the custodian of Sree Pulikkal Vishwanagayakshi Temple, Ambotti Thampuran carries
-            forward a sacred lineage spanning generations, ensuring the preservation of ancient rituals and the
-            protection of the seven sacred Sarpa Kavus.
-          </p>
-          <p>
-            Born into the noble Pulikkal Shankarodath Kovilakam family, he has dedicated his life to maintaining 
-            the sanctity of this ancient shrine and serving the countless devotees who seek blessings from the 
-            Divine Nagas. His deep knowledge of traditional rituals, combined with his compassionate approach 
-            to addressing devotees' spiritual needs, makes him a trusted guide for those seeking relief from 
-            Sarpa Dosha and other life obstacles.
-          </p>
+          <h2>{t.intro.title}</h2>
+          <p class="intro-lead">{t.intro.lead}</p>
+          <p>{t.intro.body}</p>
         </div>
       </div>
     </div>
@@ -44,48 +38,21 @@ import Layout from '../layouts/Layout.astro';
   <section class="lineage-section">
     <div class="thampuran-container">
       <div class="section-header">
-        <span class="section-label">Sacred Heritage</span>
-        <h2>The Pulikkal Shankarodath Lineage</h2>
+        <span class="section-label">{t.lineage.label}</span>
+        <h2>{t.lineage.title}</h2>
       </div>
-      
+
       <div class="lineage-content">
-        <p class="lineage-intro">
-          The Shankarodath Kovilakam is an ancient noble family entrusted with the sacred responsibility
-          of protecting and maintaining the Vishwanagayakshi Temple and its seven Sarpa Kavus. This sacred
-          duty has been passed down through generations, with each Thampuran dedicating their life to preserving
-          the ancient traditions established by Kashyapa Maharshi himself.
-        </p>
-        
+        <p class="lineage-intro">{t.lineage.intro}</p>
+
         <div class="tradition-grid">
-          <div class="tradition-card">
-            <div class="tradition-icon">📜</div>
-            <h3>Sacred Guardianship</h3>
-            <p>
-              The role of Thampuran is not administrative—it is a spiritual responsibility passed through
-              bloodline. Each generation receives the sacred knowledge of rituals, mantras, and temple protocols
-              directly from their predecessors, ensuring unbroken continuity of tradition dating back centuries.
-            </p>
-          </div>
-          
-          <div class="tradition-card">
-            <div class="tradition-icon">🕉️</div>
-            <h3>Ritual Authority</h3>
-            <p>
-              Ambotti Thampuran oversees all major ceremonies and poojas performed at the temple, ensuring strict 
-              adherence to Vedic protocols and traditional procedures. His presence and sanction are required for 
-              the most important rituals, particularly the annual Kala Sarpa Bali and major homams.
-            </p>
-          </div>
-          
-          <div class="tradition-card">
-            <div class="tradition-icon">🌳</div>
-            <h3>Kavu Protection</h3>
-            <p>
-              The seven sacred Sarpa Kavus are under his direct guardianship. He ensures their preservation,
-              maintains their sanctity, and prevents any disruption or harm of the sacred groves. Each Kavu requires
-              specific care and spiritual maintenance, which he personally oversees.
-            </p>
-          </div>
+          {t.lineage.cards.map((card: { icon: string; title: string; body: string }) => (
+            <div class="tradition-card">
+              <div class="tradition-icon">{card.icon}</div>
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -95,49 +62,17 @@ import Layout from '../layouts/Layout.astro';
   <section class="vision-section">
     <div class="thampuran-container">
       <div class="section-header">
-        <span class="section-label">Guiding Purpose</span>
-        <h2>Mission for Temple & Devotees</h2>
+        <span class="section-label">{t.vision.label}</span>
+        <h2>{t.vision.title}</h2>
       </div>
-      
+
       <div class="vision-grid">
-        <div class="vision-card primary">
-          <h3>Preserve Ancient Traditions</h3>
-          <p>
-            "Our first duty is to maintain the purity of rituals exactly as they have been performed for 
-            centuries. Every mantra, every offering, every procedure must remain authentic. This is not 
-            just about preserving history—it's about maintaining the spiritual power that makes these 
-            rituals effective for devotees."
-          </p>
-        </div>
-        
-        <div class="vision-card">
-          <h3>Restore Sacred Kavus</h3>
-          <p>
-            The seven Sarpa Kavus require ongoing protection and restoration. Natural degradation, encroachment, 
-            and modern development threaten these ancient groves. A major mission is to restore each Kavu to 
-            its original sanctity, replant native trees, and create protective boundaries ensuring their 
-            preservation for future generations.
-          </p>
-        </div>
-        
-        <div class="vision-card">
-          <h3>Serve Devotees with Compassion</h3>
-          <p>
-            Beyond ritual administration, the role involves genuine care for devotees' spiritual wellbeing. 
-            Many arrive with deep suffering—childlessness, financial ruin, health crises, marriage problems. 
-            Each person deserves patient guidance, proper ritual recommendations, and follow-up care to ensure 
-            they receive maximum benefit from their prayers.
-          </p>
-        </div>
-        
-        <div class="vision-card">
-          <h3>Educate & Guide</h3>
-          <p>
-            Modern devotees often lack understanding of traditional rituals and their significance. Education 
-            is crucial—explaining why certain poojas work, what spiritual principles are at play, and how 
-            devotees should prepare and follow through. This bridges ancient wisdom with contemporary understanding.
-          </p>
-        </div>
+        {t.vision.cards.map((card: { title: string; body: string; primary?: boolean }) => (
+          <div class:list={['vision-card', { primary: card.primary }]}>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -146,53 +81,18 @@ import Layout from '../layouts/Layout.astro';
   <section class="responsibilities-section">
     <div class="thampuran-container">
       <div class="section-header">
-        <h2>Sacred Duties & Responsibilities</h2>
+        <h2>{t.responsibilities.title}</h2>
       </div>
-      
+
       <div class="responsibilities-grid">
-        <div class="duty-card">
-          <h3>🌅 Daily Rituals</h3>
-          <ul>
-            <li>Supervise morning temple opening and purification</li>
-            <li>Oversee daily poojas and abhishekams</li>
-            <li>Ensure proper maintenance of deity idols</li>
-            <li>Personal prayers at each of the seven Kavus</li>
-            <li>Evening deeparadhana supervision</li>
-          </ul>
-        </div>
-        
-        <div class="duty-card">
-          <h3>🙏 Devotee Guidance</h3>
-          <ul>
-            <li>Personal consultation with devotees (by appointment)</li>
-            <li>Recommending appropriate poojas based on problems</li>
-            <li>Blessing devotees during major ceremonies</li>
-            <li>Providing spiritual counseling</li>
-            <li>Follow-up with devotees on remedy effectiveness</li>
-          </ul>
-        </div>
-        
-        <div class="duty-card">
-          <h3>🔥 Ritual Oversight</h3>
-          <ul>
-            <li>Leading major homams and special ceremonies</li>
-            <li>Training priests in traditional procedures</li>
-            <li>Quality control for ritual materials</li>
-            <li>Ensuring Vedic accuracy of mantras</li>
-            <li>Sanctioning modifications only when necessary</li>
-          </ul>
-        </div>
-        
-        <div class="duty-card">
-          <h3>🌳 Temple Maintenance</h3>
-          <ul>
-            <li>Kavu preservation and restoration projects</li>
-            <li>Temple infrastructure upkeep</li>
-            <li>Financial management and accounting</li>
-            <li>Coordination with government authorities</li>
-            <li>Planning for temple expansion and improvements</li>
-          </ul>
-        </div>
+        {t.responsibilities.cards.map((card: { title: string; list: string[] }) => (
+          <div class="duty-card">
+            <h3>{card.title}</h3>
+            <ul>
+              {card.list.map((item: string) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -201,44 +101,20 @@ import Layout from '../layouts/Layout.astro';
   <section class="preservation-section">
     <div class="thampuran-container">
       <div class="section-header">
-        <span class="section-label">Critical Mission</span>
-        <h2>The Kavu Preservation Project</h2>
+        <span class="section-label">{t.preservation.label}</span>
+        <h2>{t.preservation.title}</h2>
       </div>
-      
+
       <div class="preservation-content">
-        <p class="preservation-intro">
-          "The greatest challenge we face is protecting the seven sacred Sarpa Kavus from the pressures of 
-          modern development. These are not just tree groves—they are the very homes of the naga deities. 
-          Without these Kavus, the temple loses its spiritual foundation."
-        </p>
-        
+        <p class="preservation-intro">{t.preservation.intro}</p>
+
         <div class="preservation-grid">
-          <div class="preservation-item">
-            <h3>The Challenge</h3>
-            <p>
-              Over decades, natural degradation, lack of maintenance, and surrounding development have 
-              threatened the integrity of several Kavus. Some have lost native trees, others face 
-              encroachment, and a few require complete restoration to their original sacred status.
-            </p>
-          </div>
-          
-          <div class="preservation-item">
-            <h3>The Vision</h3>
-            <p>
-              Restore all seven Kavus to pristine condition—replanting native species, creating protective 
-              boundaries, conducting purification rituals, and establishing permanent maintenance systems. 
-              Each Kavu should be a thriving sacred grove where devotees can feel the presence of the nagas.
-            </p>
-          </div>
-          
-          <div class="preservation-item">
-            <h3>How You Can Help</h3>
-            <p>
-              The restoration requires significant resources—native saplings, boundary walls, ritual materials, 
-              and ongoing maintenance. Devotees can contribute through Kavu adoption programs, Gau-daanam
-              (sacred cow donation), or direct support for specific restoration projects.
-            </p>
-          </div>
+          {t.preservation.items.map((item: { title: string; body: string }) => (
+            <div class="preservation-item">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -248,43 +124,19 @@ import Layout from '../layouts/Layout.astro';
   <section class="trust-section">
     <div class="thampuran-container">
       <div class="section-header">
-        <h2>Temple Trust & Administration</h2>
+        <h2>{t.trust.title}</h2>
       </div>
-      
+
       <div class="trust-content">
-        <p class="trust-intro">
-          The temple operates under traditional custodial guardianship, with Ambotti Thampuran as the
-          principal authority. While maintaining ancient governance structures, the temple also ensures
-          transparency and accountability in all operations.
-        </p>
-        
+        <p class="trust-intro">{t.trust.intro}</p>
+
         <div class="trust-grid">
-          <div class="trust-card">
-            <h3>Traditional Structure</h3>
-            <p>
-              Unlike many modern temples under government or trust board control, Vishwanagayakshi Temple
-              operates under its traditional custodial system. This ensures continuity of authentic
-              practices and prevents bureaucratic interference with sacred rituals.
-            </p>
-          </div>
-          
-          <div class="trust-card">
-            <h3>Financial Transparency</h3>
-            <p>
-              All donations and offerings are properly accounted for and used exclusively for temple purposes—
-              ritual materials, priest dakshina, maintenance, and Kavu preservation. Regular financial reviews 
-              ensure proper utilization of devotee contributions.
-            </p>
-          </div>
-          
-          <div class="trust-card">
-            <h3>Advisory Council</h3>
-            <p>
-              While Thampuran holds final authority on ritual matters, an informal advisory council of 
-              respected community elders provides guidance on administrative decisions, ensuring the temple 
-              serves the broader community's spiritual needs.
-            </p>
-          </div>
+          {t.trust.cards.map((card: { title: string; body: string }) => (
+            <div class="trust-card">
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -294,57 +146,35 @@ import Layout from '../layouts/Layout.astro';
   <section class="consultation-section">
     <div class="thampuran-container">
       <div class="section-header">
-        <h2>Personal Consultation with Thampuran</h2>
+        <h2>{t.consultation.title}</h2>
       </div>
-      
+
       <div class="consultation-content">
         <div class="consultation-info">
-          <h3>When to Seek Personal Guidance</h3>
-          <p>While most poojas can be booked online or through the temple office, personal consultation 
-          with Ambotti Thampuran is recommended for:</p>
+          <h3>{t.consultation.whenTitle}</h3>
+          <p>{t.consultation.whenIntro}</p>
           <ul>
-            <li>Severe or complex spiritual problems requiring detailed assessment</li>
-            <li>Uncertainty about which pooja or remedy is most appropriate</li>
-            <li>Major life decisions requiring spiritual guidance</li>
-            <li>Planning elaborate ceremonies like Kala Sarpa Bali</li>
-            <li>Guidance on post-pooja practices and follow-through</li>
-            <li>Questions about ancestral karma or generational issues</li>
+            {t.consultation.whenList.map((item: string) => <li>{item}</li>)}
           </ul>
         </div>
-        
+
         <div class="consultation-booking">
-          <h3>How to Arrange Consultation</h3>
+          <h3>{t.consultation.howTitle}</h3>
           <div class="booking-steps">
-            <div class="step">
-              <span class="step-number">1</span>
-              <div class="step-content">
-                <h4>Call Temple Office</h4>
-                <p>+91 9946373522 or +91 491 2552910</p>
-                <p class="step-note">Available during temple hours: 5:30-10:30 AM, 5:30-7:30 PM</p>
+            {t.consultation.steps.map((step: { title: string; body: string; note?: string }, i: number) => (
+              <div class="step">
+                <span class="step-number">{i + 1}</span>
+                <div class="step-content">
+                  <h4>{step.title}</h4>
+                  <p>{step.body}</p>
+                  {step.note && <p class="step-note">{step.note}</p>}
+                </div>
               </div>
-            </div>
-            
-            <div class="step">
-              <span class="step-number">2</span>
-              <div class="step-content">
-                <h4>Schedule Appointment</h4>
-                <p>Consultations typically available on specific days (inquire when calling)</p>
-                <p class="step-note">In-person preferred, but phone consultation possible for distant devotees</p>
-              </div>
-            </div>
-            
-            <div class="step">
-              <span class="step-number">3</span>
-              <div class="step-content">
-                <h4>Prepare Information</h4>
-                <p>Bring or be ready to share: Your name, Nakshatra (if known), family background,
-                specific problems/concerns, any previous remedies attempted</p>
-              </div>
-            </div>
+            ))}
           </div>
-          
+
           <div class="consultation-cta">
-            <a href="https://www.bhavanisakthipeetam.org/en/prasna/" class="btn-consultation" target="_blank" rel="noopener">Book Appointment</a>
+            <a href="https://www.bhavanisakthipeetam.org/en/prasna/" class="btn-consultation" target="_blank" rel="noopener">{t.consultation.cta}</a>
           </div>
         </div>
       </div>
@@ -355,14 +185,8 @@ import Layout from '../layouts/Layout.astro';
   <section class="quote-section">
     <div class="quote-container">
       <div class="quote-mark">"</div>
-      <blockquote>
-        Our duty is to preserve what the ancestors entrusted to us—not just the temple buildings or 
-        rituals, but the living spiritual power that flows through these sacred grounds. When a devotee 
-        comes seeking help, they are not just seeking a ceremony. They are seeking the grace of the 
-        Divine Nagas, the blessings of Kashyapa Maharshi, and the accumulated power of countless 
-        prayers offered here over centuries. This is what we protect, nurture, and pass forward.
-      </blockquote>
-      <cite>— Ambotti Thampuran, Temple Administrator</cite>
+      <blockquote set:html={t.quote.bodyHtml} />
+      <cite>— {t.quote.cite}</cite>
     </div>
   </section>
 

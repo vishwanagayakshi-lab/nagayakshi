@@ -1,0 +1,134 @@
+{
+  "hero": { "title": "Plan Your Visit", "subtitle": "Everything you need to know before visiting the sacred Vishwanagayakshi Temple" },
+  "timings": {
+    "title": "Darshan Timings",
+    "note": "Open all days of the year",
+    "cards": [
+      { "icon": "🕉️", "title": "Temple Darshan", "slots": [{ "label": "Morning", "time": "5:30 AM - 10:30 AM" }, { "label": "Evening", "time": "5:30 PM - 7:30 PM" }], "note": "Main temple sanctum for deity darshan" },
+      { "icon": "🌳", "title": "Kavu (Grove) Access", "slots": [{ "label": "Throughout Day", "time": "5:30 AM - 6:00 PM" }], "note": "Visit all seven sacred Sarpa Kavus for prayers" }
+    ],
+    "importantTitle": "⚠️ Important Notes",
+    "importantList": [
+      "Timings may vary on special occasions and festival days",
+      "The inner sanctum is open on Ayilyam Nakshathra and Malayalam month 1st date every month",
+      "Temple may be closed temporarily for special ceremonies - call ahead if traveling from far"
+    ]
+  },
+  "directions": {
+    "label": "Getting Here",
+    "title": "How to Reach the Temple",
+    "addressTitle": "Temple Address",
+    "addressName": "Pulikkal Shankarodath Kovilakam",
+    "addressDetails": "Door No 13/444<br>Puduppariyaram Grama Panchayath<br>Thekkumpuram, Kavilpad, Olavakkode<br>Palakkad District - 678012<br>Kerala, India",
+    "mapCta": "📍 Open in Google Maps",
+    "callCta": "📞 Call for Directions",
+    "transport": [
+      {
+        "icon": "✈️", "title": "By Air",
+        "lines": ["<strong>Nearest Airport:</strong> Coimbatore International Airport (CJB)", "<strong>Distance:</strong> ~55 km (approx. 1.5 hours)", "<strong>Taxi Fare:</strong> ₹1,200-1,500"],
+        "stepsLabel": "<strong>How to reach from airport:</strong>",
+        "stepsType": "ol",
+        "steps": ["Exit Coimbatore Airport", "Take taxi/cab (pre-paid or app-based like Ola/Uber)", "Route: Coimbatore → Palakkad → Olavakkode", "Journey time: 1.5-2 hours depending on traffic"]
+      },
+      {
+        "icon": "🚂", "title": "By Train",
+        "lines": ["<strong>Nearest Station:</strong> Palakkad Junction (PGT)", "<strong>Distance:</strong> ~8 km (approx. 20 minutes)", "<strong>Auto/Taxi Fare:</strong> ₹150-250"],
+        "stepsLabel": "<strong>Major trains to Palakkad:</strong>",
+        "stepsType": "ul",
+        "steps": ["From Chennai: Chennai-Alappuzha Express, Trivandrum Mail", "From Bangalore: Kochuveli Express, Island Express", "From Mumbai: Netravati Express", "From Delhi: Kerala Sampark Kranti Express"],
+        "afterNote": "<strong>From station to temple:</strong> Auto-rickshaw or taxi available outside station"
+      },
+      {
+        "icon": "🚗", "title": "By Road",
+        "lines": ["Temple is well-connected by road from major cities"],
+        "stepsLabel": "<strong>Driving distances:</strong>",
+        "stepsType": "ul",
+        "steps": ["<strong>Coimbatore:</strong> 55 km (1.5 hours) via NH544", "<strong>Thrissur:</strong> 85 km (2 hours) via NH544", "<strong>Cochin:</strong> 130 km (3 hours) via NH544", "<strong>Bangalore:</strong> 350 km (6 hours) via NH275", "<strong>Calicut:</strong> 110 km (2.5 hours) via NH966"],
+        "afterNote": "<strong>Google Maps:</strong> Search \"Pulikkal Shankarodath Kovilakam\" for turn-by-turn directions"
+      },
+      {
+        "icon": "🚌", "title": "By Bus",
+        "lines": ["<strong>Nearest Bus Stand:</strong> Palakkad KSRTC Bus Stand", "<strong>Distance:</strong> ~7 km from temple"],
+        "stepsLabel": "<strong>Regular bus services from:</strong>",
+        "stepsType": "ul",
+        "steps": ["Coimbatore (every 30 mins)", "Thrissur (every hour)", "Cochin (multiple daily)", "Bangalore (overnight buses)"],
+        "afterNote": "<strong>From bus stand:</strong> Local buses to Olavakkode or auto-rickshaw (₹100-150)"
+      }
+    ]
+  },
+  "accommodation": {
+    "label": "Where to Stay",
+    "title": "Accommodation Near Temple",
+    "intro": "Options for all budgets within 5-10 km of the temple",
+    "categories": [
+      {
+        "title": "Budget Options (₹500-1,500/night)",
+        "hotels": [
+          { "name": "Lodge/Guest Houses in Olavakkode", "desc": "Simple, clean rooms near temple area", "distance": "📍 2-3 km from temple" },
+          { "name": "KSRTC Yatri Nivas", "desc": "Government-run lodge in Palakkad town", "distance": "📍 7 km from temple" }
+        ]
+      },
+      {
+        "title": "Mid-Range Options (₹1,500-3,500/night)",
+        "hotels": [
+          { "name": "Hotels in Palakkad Town", "desc": "Comfortable hotels with AC rooms and dining", "distance": "📍 7-10 km from temple", "examples": "Examples: Hotel Fort Palace, Hotel Indraprastha" },
+          { "name": "Budget Resorts near Malampuzha", "desc": "Scenic locations with garden views", "distance": "📍 15 km from temple" }
+        ]
+      },
+      {
+        "title": "Premium Options (₹3,500+/night)",
+        "hotels": [
+          { "name": "Kairali Heritage, Palakkad", "desc": "Premium hotel with traditional Kerala architecture", "distance": "📍 10 km from temple" },
+          { "name": "Resorts in Coimbatore", "desc": "Luxury resorts (if combining with other travel)", "distance": "📍 55 km from temple" }
+        ]
+      }
+    ],
+    "tipsTitle": "💡 Booking Tips",
+    "tipsList": [
+      "Book in advance during festival seasons (especially October-November for Kala Sarpa Bali)",
+      "Contact temple for accommodation recommendations: +91 9946373522",
+      "Many devotees prefer staying in Palakkad town (more options) and traveling to temple",
+      "For budget stays near temple, call ahead - not all are listed online"
+    ]
+  },
+  "guide": {
+    "label": "First Time Visiting?",
+    "title": "What to Expect",
+    "cards": [
+      { "title": "Arrival & Parking", "list": ["Limited parking available near temple premises", "Auto-rickshaws can drop you at the entrance", "Remove footwear before entering temple compound", "Footwear stand available (free)"] },
+      { "title": "Temple Entry", "list": ["Enter with clean body and pure mind", "Men: Dhoti or traditional wear preferred (pants acceptable)", "Women: Saree or traditional Kerala dress preferred (salwar also fine)", "Photography inside sanctum is NOT allowed", "Mobile phones on silent mode"] },
+      { "title": "Darshan Process", "list": ["Proceed to main sanctum for deity darshan", "Offer your prayers silently", "You can offer flowers, coconut (available at temple counter)", "Priest will perform archana and give you prasadam", "Take prasadam with both hands, consume a small portion"] },
+      { "title": "Visiting the Seven Kavus", "list": ["After main temple darshan, visit the seven sacred Kavus", "Each Kavu has specific spiritual powers", "Offer prayers at each grove", "Respect the natural sanctity - do not pluck leaves or flowers", "The complete Kavu circuit takes 30-45 minutes"] },
+      { "title": "Making Offerings", "list": ["Offerings available at temple counter: coconuts, flowers, oil for lamps", "You can sponsor daily poojas or special abhishekam", "Donation box available for temple maintenance", "For booking specific poojas, contact the temple office"] },
+      { "title": "Temple Etiquette", "list": ["Maintain silence in sanctum area", "Don't touch the deity idols", "Follow priest's instructions during rituals", "Do not litter temple premises", "Show respect to other devotees"] }
+    ]
+  },
+  "restrictions": {
+    "label": "Before You Enter",
+    "title": "Temple Entry Restrictions",
+    "note": "Please observe these rules to maintain the sanctity of the temple",
+    "cards": [
+      { "icon": "🙏", "title": "Death in Family", "body": "Those who have experienced a death in the immediate family must observe a 14-day period of mourning before entering the temple premises." },
+      { "icon": "🌸", "title": "Menstruating Women", "body": "Women observing their menstrual cycle are requested to refrain from entering the temple for 7 days. Entry is permitted from the 8th day onward." },
+      { "icon": "🍖", "title": "After Non-Vegetarian Food", "body": "Devotees who have consumed non-vegetarian food should not visit the temple on the same day. Please plan your visit accordingly." },
+      { "icon": "🚫", "title": "After Consuming Alcohol", "body": "Entry to the temple is strictly prohibited for anyone who has consumed alcohol. This applies on the same day of consumption." },
+      { "icon": "👡", "title": "No Footwear on Premises", "body": "Footwear (chappals, shoes, sandals) must not be brought inside the temple — this includes footwear kept inside bags. Please leave all footwear at the designated area outside." },
+      { "icon": "🤫", "title": "No Other Spiritual Practices", "body": "Other spiritual practices are not permitted inside the temple. This includes loud chanting, recitation, or any practice that produces sound and may disturb the sanctity of worship." }
+    ]
+  },
+  "facilities": {
+    "title": "Temple Facilities",
+    "available": { "title": "Available", "list": ["Parking space", "Footwear stand", "Drinking water", "Washrooms", "Pooja materials counter", "Prasadam distribution"] },
+    "notAvailable": { "title": "Not Available", "list": ["Food/Meals (bring your own or eat before/after)", "Accommodation at temple", "ATM nearby (use in Palakkad town)", "Wi-Fi"] }
+  },
+  "contact": {
+    "title": "Need Help Planning Your Visit?",
+    "cards": [
+      { "title": "Call Us", "lines": ["+91 9946373522", "+91 491 2552910"], "note": "Available during temple hours" },
+      { "title": "Email Us", "lines": ["pulikkalvishwanagayakshitemple@gmail.com"], "note": "Response within 24 hours" },
+      { "title": "WhatsApp", "lines": ["+91 9946373522"], "note": "For quick queries and directions" }
+    ],
+    "cta1": "Read Temple Protocols Before Visiting",
+    "cta2": "Book a Pooja Online"
+  }
+}

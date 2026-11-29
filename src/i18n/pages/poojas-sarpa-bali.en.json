@@ -1,0 +1,84 @@
+{
+  "hero": {
+    "badge": "Special Pooja",
+    "title": "Sarpa Bali Pooja",
+    "tagline": "Sacred offerings to propitiate the Naga deities and dissolve Sarpa Dosha afflictions",
+    "frequencyLabel": "Frequency",
+    "frequencyValue": "As Needed",
+    "durationLabel": "Duration",
+    "durationValue": "2–3 hours",
+    "ctaEnquire": "Enquire",
+    "ctaLearnMore": "Learn More"
+  },
+  "details": {
+    "heading": "What is Sarpa Bali Pooja?",
+    "intro": "Sarpa Bali Pooja is a traditional serpent-deity propitiation ritual rooted in the ancient Naga worship traditions of Kerala. \"Bali\" in Sanskrit means a sacred offering or sacrifice made to divine beings, and this ritual involves a sequence of prescribed offerings—including rice, milk, turmeric, flowers, and symbolic items—placed before the Naga deity to pacify Sarpa Dosha, seek ancestral forgiveness, and invoke the blessings of the Naga devatas for health, prosperity, and progeny.",
+    "variantsHeading": "When is Sarpa Bali Performed?",
+    "variantsIntro": "This ritual is especially prescribed for:",
+    "variants": [
+      {
+        "title": "1. Sarpa Dosha Shanti",
+        "for": "Sarpa Dosha in the horoscope",
+        "purpose": "Pacification of the serpent affliction caused by planetary positions or ancestral karma related to Naga worship"
+      },
+      {
+        "title": "2. Pitru Sarpa Dosha",
+        "for": "Ancestral serpent karmic debts",
+        "purpose": "Seeking forgiveness from ancestors who may have harmed serpents or neglected Naga worship, causing generational suffering"
+      },
+      {
+        "title": "3. Progeny & Marriage Blessings",
+        "for": "Childlessness and delayed marriage",
+        "purpose": "Naga deities are believed to bestow the blessings of progeny and auspicious marriage when properly propitiated"
+      }
+    ],
+    "forLabel": "For:",
+    "purposeLabel": "Purpose:"
+  },
+  "sidebar": {
+    "quickFactsHeading": "Quick Facts",
+    "quickFacts": [
+      "Ancient Kerala Naga worship tradition",
+      "Suitable for any Sarpa Dosha",
+      "Can be performed multiple times",
+      "Simpler than Kala Sarpa Bali",
+      "Conducted by Ambotti Thampuran"
+    ],
+    "bestForHeading": "Best For",
+    "bestFor": [
+      "Sarpa Dosha removal",
+      "Childlessness & progeny wishes",
+      "Delayed marriage",
+      "Skin diseases & chronic illness",
+      "Ancestral karma resolution",
+      "Naga devotees"
+    ]
+  },
+  "tradition": {
+    "label": "Sacred Origins",
+    "heading": "The Tradition of Sarpa Bali",
+    "storyHeading": "Naga Worship in Kerala",
+    "storyPara1": "The Sarpa Bali tradition in Kerala is among the oldest continuous forms of deity worship in South India, predating the Vedic period itself. Kerala’s sacred groves (Kavu) have served as sanctuaries for Naga worship for millennia, where serpent deities are honoured as guardians of the land, water, and ancestral lineage.",
+    "storyPara2": "The word \"Bali\" comes from the Sanskrit root meaning an offering given with complete surrender. In the Sarpa Bali context, the devotee approaches the Naga deity with humility, acknowledging any karmic transgressions against serpents—deliberate or unknowing—by oneself or one’s ancestors, and offering prescribed items as atonement and reverence.",
+    "quote": "The Nagas are guardians of the earth’s hidden treasures and the keepers of ancestral memory. To offer Bali to the Nagas is to reconcile with the earth itself.",
+    "quoteAttribution": "— Kerala Tantra Oral Tradition",
+    "variantsHeading": "How the Ritual Unfolds",
+    "variants": [
+      {
+        "heading": "Preparation & Sankalpa",
+        "para": "The priest prepares the ritual space at the Naga sanctuary of the temple, drawing the Naga Mandala and arranging the prescribed offerings. The devotee’s name, nakshatra, and gotra are taken for the sankalpa, which clearly states the intention and seeks forgiveness for all past transgressions."
+      },
+      {
+        "heading": "The Bali Offerings",
+        "para": "Offerings include Noorum Paalum (rice and milk), turmeric paste serpent images, flowers, fruits, and sacred lamps. Each offering is accompanied by specific Naga mantras from the Atharva Veda. The ritual concludes with a circumambulation of the Naga shrine and the application of sacred ash and turmeric as blessings."
+      }
+    ]
+  },
+  "booking": {
+    "heading": "Enquire About Sarpa Bali Pooja",
+    "line1": "Schedule on an auspicious Naga Nakshathra date",
+    "line2": "Contact us to confirm availability and set your intention",
+    "ctaEnquire": "Enquire Now",
+    "ctaCall": "Call: +91 9946373522"
+  }
+}

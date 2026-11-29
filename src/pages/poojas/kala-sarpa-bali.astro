@@ -1,5 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('poojas-kala-sarpa-bali', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Kala Sarpa Bali | Annual Rahu-Ketu Ritual | Nagayakshi Temple">
@@ -7,22 +13,22 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>
     <div class="pooja-hero-content">
-      <span class="pooja-badge">Annual Ceremony</span>
-      <h1>Kala Sarpa Bali</h1>
-      <p class="pooja-tagline">The most powerful annual ritual to pacify the Kala Sarpa Dosha and unlock your destiny</p>
+      <span class="pooja-badge">{t.hero.badge}</span>
+      <h1>{t.hero.title}</h1>
+      <p class="pooja-tagline">{t.hero.tagline}</p>
       <div class="pooja-quick-info">
         <div class="quick-info-item">
-          <span class="info-label">Frequency</span>
-          <span class="info-value">Annual</span>
+          <span class="info-label">{t.hero.frequencyLabel}</span>
+          <span class="info-value">{t.hero.frequencyValue}</span>
         </div>
         <div class="quick-info-item">
-          <span class="info-label">Duration</span>
-          <span class="info-value">Full Day</span>
+          <span class="info-label">{t.hero.durationLabel}</span>
+          <span class="info-value">{t.hero.durationValue}</span>
         </div>
       </div>
       <div class="hero-ctas">
-        <a href="/support/pooja-request?homam=Kala%20Sarpa%20Bali" class="btn-primary-gold">Enquire</a>
-        <a href="#details" class="btn-secondary-outline">Learn More</a>
+        <a href={href('support/pooja-request?homam=Kala%20Sarpa%20Bali')} class="btn-primary-gold">{t.hero.ctaEnquire}</a>
+        <a href="#details" class="btn-secondary-outline">{t.hero.ctaLearnMore}</a>
       </div>
     </div>
   </section>
@@ -31,66 +37,47 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section" id="details">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>What is Kala Sarpa Bali?</h2>
+        <h2>{t.details.heading}</h2>
       </div>
       <div class="content-grid">
         <div class="content-main">
           <p class="intro-text">
-            Kala Sarpa Bali is the most intensive and comprehensive annual ritual offered at
-            Sree Pulikkal Vishwanagayakshi Temple. Performed for those with Kala Sarpa Dosha
-            in their horoscope&#8212;where all seven planets are hemmed between Rahu and Ketu&#8212;
-            this full-day ceremony combines fire oblations, serpent worship, ancestral appeasement,
-            and Naga deity blessings to break the cosmic cycle of karmic delays and unlock the
-            devotee&#8217;s blocked destiny.
+            {t.details.intro}
           </p>
-          <h3>The Three-Phase Ceremony</h3>
-          <p>Kala Sarpa Bali unfolds in three sequential ritual phases across a full day:</p>
+          <h3>{t.details.variantsHeading}</h3>
+          <p>{t.details.variantsIntro}</p>
           <div class="variant-cards">
             <div class="variant-card">
-              <h4>1. Rahu-Ketu Tharpanam</h4>
+              <h4>{t.details.variants[0].title}</h4>
               <p>
-                <strong>Morning phase:</strong> Ancestral water offerings and mantra japa to
-                Rahu and Ketu, individually addressing each planet&#8217;s placement in the
-                horoscope and pacifying their karmic demands
+                <strong>{t.details.variants[0].phase}</strong> {t.details.variants[0].desc}
               </p>
             </div>
             <div class="variant-card">
-              <h4>2. Sarpa Bali Homam</h4>
+              <h4>{t.details.variants[1].title}</h4>
               <p>
-                <strong>Midday phase:</strong> The central fire ritual with 1,008 ahutis
-                (offerings) into a consecrated fire, accompanied by the chanting of the
-                Sarpa Sukta and Naga Stotra for comprehensive dosha removal
+                <strong>{t.details.variants[1].phase}</strong> {t.details.variants[1].desc}
               </p>
             </div>
             <div class="variant-card">
-              <h4>3. Navagraha Naga Pooja</h4>
+              <h4>{t.details.variants[2].title}</h4>
               <p>
-                <strong>Evening phase:</strong> Individual worship of the nine planetary serpent
-                deities, closing the ritual by establishing harmony between all planets and
-                releasing the Kala Sarpa blockage
+                <strong>{t.details.variants[2].phase}</strong> {t.details.variants[2].desc}
               </p>
             </div>
           </div>
         </div>
         <div class="content-sidebar">
           <div class="info-box">
-            <h4>Quick Facts</h4>
+            <h4>{t.sidebar.quickFactsHeading}</h4>
             <ul>
-              <li>Once-a-year intensive ceremony</li>
-              <li>Full day from sunrise to sunset</li>
-              <li>Led by Ambotti Thampuran</li>
-              <li>Most powerful dosha remedy at this temple</li>
+              {t.sidebar.quickFacts.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
           <div class="info-box highlight">
-            <h4>Best For</h4>
+            <h4>{t.sidebar.bestForHeading}</h4>
             <ul>
-              <li>Confirmed Kala Sarpa Dosha</li>
-              <li>Repeated life setbacks</li>
-              <li>Blocked career &amp; progress</li>
-              <li>Chronic health issues</li>
-              <li>Delayed marriage &amp; progeny</li>
-              <li>Ancestral karmic burdens</li>
+              {t.sidebar.bestFor.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
@@ -102,69 +89,42 @@ import Layout from '../../layouts/Layout.astro';
   <section class="tradition-section">
     <div class="pooja-container">
       <div class="section-header">
-        <span class="section-label">Sacred Origins</span>
-        <h2>The Tradition of Kala Sarpa Bali</h2>
+        <span class="section-label">{t.tradition.label}</span>
+        <h2>{t.tradition.heading}</h2>
       </div>
       <div class="tradition-story">
         <div class="story-image">
           <img src="/images/Noorum%20Paalum.jpeg" alt="Kala Sarpa Bali ritual">
         </div>
         <div class="story-content">
-          <h3>The Cosmic Serpent Cycle</h3>
+          <h3>{t.tradition.storyHeading}</h3>
           <p>
-            Kala Sarpa Dosha arises when all seven planets&#8212;Sun, Moon, Mars, Mercury,
-            Jupiter, Venus, and Saturn&#8212;are positioned between Rahu and Ketu in the
-            birth horoscope. In Vedic Jyotish, this configuration is considered one of the
-            most significant karmic indicators, signaling that the soul carries unresolved
-            debts from past lives related to serpents, ancestors, or broken vows.
+            {t.tradition.storyPara1}
           </p>
-          <p>
-            The Kala Sarpa Bali at this temple draws its authority from the <strong>Parashurama
-            tradition</strong> of Kerala, where the pacification of Rahu and Ketu is performed
-            through the intermediary of the Naga deities who are believed to govern these
-            shadow planets. This direct channel to the serpent powers makes the ritual
-            uniquely effective for breaking the Kala Sarpa cycle.
-          </p>
+          <p set:html={t.tradition.storyPara2} />
           <div class="scripture-quote">
             <p>
-              &#8220;Where all the planets between Rahu and Ketu are contained, the native
-              faces great obstacles. But through the propitiation of the Nagas&#8212;who are
-              the very body of Rahu and Ketu&#8212;these obstacles are dissolved and destiny
-              is restored.&#8221;
+              &#8220;{t.tradition.quote}&#8221;
             </p>
-            <span class="quote-attribution">&#8212; Parasara Hora Sastra, Chapter on Naga Remedies</span>
+            <span class="quote-attribution">{t.tradition.quoteAttribution}</span>
           </div>
         </div>
       </div>
 
       <div class="tradition-variants">
-        <h3>The Twelve Types of Kala Sarpa Dosha</h3>
+        <h3>{t.tradition.variantsHeading}</h3>
         <div class="variant-detail">
-          <h4>Ananta, Kulika, Vasuki &amp; Others</h4>
+          <h4>{t.tradition.variants[0].heading}</h4>
           <p>
-            There are twelve recognized forms of Kala Sarpa Dosha, each named after a
-            different cosmic serpent (Ananta, Kulika, Vasuki, Shankhapala, Padma, Mahapadma,
-            Takshaka, Karkotaka, Shankhanaada, Ghatak, Vishakta, and Sheshanaag), depending
-            on which house Rahu occupies. Each form has slightly different effects and
-            requires specific modifications to the standard Bali ritual.
+            {t.tradition.variants[0].para1}
           </p>
           <p>
-            Ambotti Thampuran identifies the specific type of Kala Sarpa Dosha during
-            the ceremony and tailors the ritual accordingly, using the devotee&#8217;s
-            name in the sankalpa, ensuring that the correct serpent deity is invoked
-            for maximum remedial effect.
+            {t.tradition.variants[0].para2}
           </p>
         </div>
         <div class="variant-detail">
-          <h4>Why Annual Repetition Matters</h4>
-          <p>
-            Kala Sarpa Dosha is a karmic pattern that spans many lifetimes. A single Bali
-            ceremony creates significant relief and opens blocked pathways, but the full
-            dissolution of the dosha typically requires the ceremony to be performed annually
-            for <strong>3, 7, or 12 consecutive years</strong>, depending on the severity
-            of the placement. Each annual ceremony deepens the remedial effect and accelerates
-            the karmic resolution.
-          </p>
+          <h4>{t.tradition.variants[1].heading}</h4>
+          <p set:html={t.tradition.variants[1].para1} />
         </div>
       </div>
     </div>
@@ -174,65 +134,65 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section audience-section">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>Who Should Perform Kala Sarpa Bali?</h2>
-        <p class="section-intro">This most powerful annual ceremony is especially beneficial for those in these situations</p>
+        <h2>{t.audience.heading}</h2>
+        <p class="section-intro">{t.audience.intro}</p>
       </div>
       <div class="audience-grid">
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           </div>
-          <h3>Kala Sarpa Dosha Confirmed</h3>
-          <p>Individuals whose horoscope has been verified by a Jyotish expert to contain one of the twelve forms of Kala Sarpa Dosha.</p>
+          <h3>{t.audience.cards[0].title}</h3>
+          <p>{t.audience.cards[0].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           </div>
-          <h3>Persistent Financial Blocks</h3>
-          <p>Those who work diligently but cannot sustain financial growth, with wealth earned quickly dissipating without explanation.</p>
+          <h3>{t.audience.cards[1].title}</h3>
+          <p>{t.audience.cards[1].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </div>
-          <h3>Delayed Marriage</h3>
-          <p>Individuals past typical marriage age facing unexplained rejections or broken engagements despite being suitable in all respects.</p>
+          <h3>{t.audience.cards[2].title}</h3>
+          <p>{t.audience.cards[2].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <h3>Progeny Difficulties</h3>
-          <p>Couples facing infertility, repeated miscarriages, or inability to conceive despite medical clearance on both sides.</p>
+          <h3>{t.audience.cards[3].title}</h3>
+          <p>{t.audience.cards[3].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
           </div>
-          <h3>Sade Sati &amp; Rahu Dasha</h3>
-          <p>Those currently running Rahu Mahadasha, Ketu Dasha, or Saturn&#8217;s Sade Sati who face extreme turbulence and setbacks.</p>
+          <h3>{t.audience.cards[4].title}</h3>
+          <p>{t.audience.cards[4].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           </div>
-          <h3>Ancestral Karmic Debt</h3>
-          <p>Those from families where serpent worship was practiced historically but discontinued, causing generational patterns of suffering.</p>
+          <h3>{t.audience.cards[5].title}</h3>
+          <p>{t.audience.cards[5].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22v-6M12 8v8M7 13s1.5-2 5-2 5 2 5 2M7 18s1.5-2 5-2 5 2 5 2M12 8c-2.5 0-4-2.5-4-5 0-2 1.5-3 4-3s4 1 4 3c0 2.5-1.5 5-4 5z"/></svg>
           </div>
-          <h3>Career Plateau</h3>
-          <p>Talented professionals whose careers inexplicably stall just before major breakthroughs, with opportunities repeatedly falling through at the final stage.</p>
+          <h3>{t.audience.cards[6].title}</h3>
+          <p>{t.audience.cards[6].desc}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg>
           </div>
-          <h3>Recurring Nightmares</h3>
-          <p>Individuals plagued by recurring nightmares involving serpents, water, or ancestors&#8212;a classical sign of unresolved Naga and Rahu-Ketu karma.</p>
+          <h3>{t.audience.cards[7].title}</h3>
+          <p>{t.audience.cards[7].desc}</p>
         </div>
       </div>
     </div>
@@ -243,60 +203,17 @@ import Layout from '../../layouts/Layout.astro';
   <section class="faq-section">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>Frequently Asked Questions</h2>
+        <h2>{t.faq.heading}</h2>
       </div>
       <div class="faq-list">
-        <details class="faq-item">
-          <summary>How do I confirm if I have Kala Sarpa Dosha?</summary>
-          <p>
-            Kala Sarpa Dosha refers to a configuration where all seven planets (Sun, Moon, Mars,
-            Mercury, Jupiter, Venus, Saturn) are positioned between Rahu and Ketu. You don't need
-            to bring a horoscope or birth chart&#8212;contact us with your name and situation, and
-            Ambotti Thampuran can advise.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>How many times should I perform Kala Sarpa Bali?</summary>
-          <p>
-            Depending on the severity of the dosha: mild cases show significant improvement
-            after 1&#8211;3 annual ceremonies. Moderate to severe Kala Sarpa Dosha
-            typically requires 7 annual repetitions for full resolution. The most deeply
-            rooted karmic forms may require 12 consecutive years of annual ceremony.
-            Ambotti Thampuran can recommend the appropriate course after understanding your
-            situation.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>Can I attend if I cannot be present in person?</summary>
-          <p>
-            Yes. Your participation can be registered by proxy&#8212;the priest takes your
-            name, nakshatra, gotra, and intention into the sankalpa and performs the full
-            ritual on your behalf. Prasadam (sacred ash, turmeric from the ritual, and
-            blessed items) will be dispatched to you after the ceremony. In-person attendance
-            is always more powerful, but the proxy method is fully accepted in this tradition.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>What is the difference between Kala Sarpa Bali and Navagraha Homam?</summary>
-          <p>
-            Navagraha Homam addresses all nine planets generally and provides broad planetary
-            harmony. Kala Sarpa Bali is specifically and exclusively for those with the
-            Kala Sarpa Dosha configuration and works directly through the Naga deities who
-            govern Rahu and Ketu. Many devotees with Kala Sarpa Dosha perform both&#8212;
-            quarterly Navagraha Homam for ongoing planetary balance and the annual Kala Sarpa
-            Bali for the core dosha remedy.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>When is the annual ceremony typically held?</summary>
-          <p>
-            The annual Kala Sarpa Bali is scheduled on the most auspicious Naga Nakshathra
-            date of the year&#8212;typically on or around Ayilyam in the month of Karkidakam
-            (July&#8211;August), considered the most potent time for serpent deity worship.
-            Contact us for the confirmed date of the upcoming ceremony and to register your
-            slot before the 25-participant limit is reached.
-          </p>
-        </details>
+        {t.faq.items.map((item: { q: string; a: string }) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>
+              {item.a}
+            </p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
@@ -305,8 +222,8 @@ import Layout from '../../layouts/Layout.astro';
   <section class="gallery-section">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>Ritual Gallery</h2>
-        <p class="section-intro">Glimpses of Kala Sarpa Bali at Sree Pulikkal Vishwanagayakshi Temple</p>
+        <h2>{t.gallery.heading}</h2>
+        <p class="section-intro">{t.gallery.intro}</p>
       </div>
       <div class="gallery-grid">
         <div class="gallery-item">
@@ -325,13 +242,13 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Booking CTA -->
   <section class="booking-cta-section" id="booking">
     <div class="booking-cta-container">
-      <h2>Enquire About Kala Sarpa Bali</h2>
+      <h2>{t.booking.heading}</h2>
       <p>
-        Contact us to confirm the date and secure your place in the annual ceremony
+        {t.booking.line}
       </p>
       <div class="booking-cta-buttons">
-        <a href="/support/pooja-request?homam=Kala%20Sarpa%20Bali" class="btn-primary-gold btn-large">Enquire Now</a>
-        <a href="tel:+919946373522" class="btn-secondary-outline">Call: +91 9946373522</a>
+        <a href={href('support/pooja-request?homam=Kala%20Sarpa%20Bali')} class="btn-primary-gold btn-large">{t.booking.ctaEnquire}</a>
+        <a href="tel:+919946373522" class="btn-secondary-outline">{t.booking.ctaCall}</a>
       </div>
     </div>
   </section>

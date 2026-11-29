@@ -1,15 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('visit', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Plan Your Visit | Sree Pulikkal Vishwanagayakshi Temple">
-  
+
   <!-- Hero -->
   <section class="visit-hero">
     <div class="visit-hero-overlay"></div>
     <div class="visit-hero-content">
-      <h1>Plan Your Visit</h1>
-      <p>Everything you need to know before visiting the sacred Vishwanagayakshi Temple</p>
+      <h1>{t.hero.title}</h1>
+      <p>{t.hero.subtitle}</p>
     </div>
   </section>
 
@@ -17,46 +23,32 @@ import Layout from '../layouts/Layout.astro';
   <section class="timings-section">
     <div class="visit-container">
       <div class="section-header">
-        <h2>Darshan Timings</h2>
-        <p class="section-note">Open all days of the year</p>
+        <h2>{t.timings.title}</h2>
+        <p class="section-note">{t.timings.note}</p>
       </div>
-      
+
       <div class="timings-grid">
-        <div class="timing-card temple">
-          <div class="timing-icon">🕉️</div>
-          <h3>Temple Darshan</h3>
-          <div class="timing-slots">
-            <div class="slot">
-              <span class="slot-label">Morning</span>
-              <span class="slot-time">5:30 AM - 10:30 AM</span>
+        {t.timings.cards.map((card: any, i: number) => (
+          <div class:list={['timing-card', i === 1 ? 'kavu' : 'temple']}>
+            <div class="timing-icon">{card.icon}</div>
+            <h3>{card.title}</h3>
+            <div class="timing-slots">
+              {card.slots.map((slot: any) => (
+                <div class="slot">
+                  <span class="slot-label">{slot.label}</span>
+                  <span class="slot-time">{slot.time}</span>
+                </div>
+              ))}
             </div>
-            <div class="slot">
-              <span class="slot-label">Evening</span>
-              <span class="slot-time">5:30 PM - 7:30 PM</span>
-            </div>
+            <p class="timing-note">{card.note}</p>
           </div>
-          <p class="timing-note">Main temple sanctum for deity darshan</p>
-        </div>
-        
-        <div class="timing-card kavu">
-          <div class="timing-icon">🌳</div>
-          <h3>Kavu (Grove) Access</h3>
-          <div class="timing-slots">
-            <div class="slot">
-              <span class="slot-label">Throughout Day</span>
-              <span class="slot-time">5:30 AM - 6:00 PM</span>
-            </div>
-          </div>
-          <p class="timing-note">Visit all seven sacred Sarpa Kavus for prayers</p>
-        </div>
+        ))}
       </div>
-      
+
       <div class="timing-important">
-        <h4>⚠️ Important Notes</h4>
+        <h4>{t.timings.importantTitle}</h4>
         <ul>
-          <li>Timings may vary on special occasions and festival days</li>
-<li>The inner sanctum is open on Ayilyam Nakshathra and Malayalam month 1st date every month</li>
-          <li>Temple may be closed temporarily for special ceremonies - call ahead if traveling from far</li>
+          {t.timings.importantList.map((item: string) => <li>{item}</li>)}
         </ul>
       </div>
     </div>
@@ -66,109 +58,49 @@ import Layout from '../layouts/Layout.astro';
   <section class="directions-section">
     <div class="visit-container">
       <div class="section-header">
-        <span class="section-label">Getting Here</span>
-        <h2>How to Reach the Temple</h2>
+        <span class="section-label">{t.directions.label}</span>
+        <h2>{t.directions.title}</h2>
       </div>
-      
+
       <div class="address-card">
-        <h3>Temple Address</h3>
+        <h3>{t.directions.addressTitle}</h3>
         <div class="address-content">
-          <p class="address-name">Pulikkal Shankarodath Kovilakam</p>
-          <p class="address-details">
-            Door No 13/444<br>
-            Puduppariyaram Grama Panchayath<br>
-            Thekkumpuram, Kavilpad, Olavakkode<br>
-            Palakkad District - 678012<br>
-            Kerala, India
-          </p>
+          <p class="address-name">{t.directions.addressName}</p>
+          <p class="address-details" set:html={t.directions.addressDetails} />
           <div class="address-actions">
             <a href="https://maps.google.com/?q=Pulikkal+Shankarodath+Kovilakam+Palakkad" target="_blank" class="btn-map">
-              📍 Open in Google Maps
+              {t.directions.mapCta}
             </a>
             <a href="tel:+919946373522" class="btn-call">
-              📞 Call for Directions
+              {t.directions.callCta}
             </a>
           </div>
         </div>
       </div>
-      
+
       <div class="transport-grid">
-        <div class="transport-card">
-          <div class="transport-icon">✈️</div>
-          <h3>By Air</h3>
-          <div class="transport-details">
-            <p><strong>Nearest Airport:</strong> Coimbatore International Airport (CJB)</p>
-            <p><strong>Distance:</strong> ~55 km (approx. 1.5 hours)</p>
-            <p><strong>Taxi Fare:</strong> ₹1,200-1,500</p>
-            <div class="transport-steps">
-              <p><strong>How to reach from airport:</strong></p>
-              <ol>
-                <li>Exit Coimbatore Airport</li>
-                <li>Take taxi/cab (pre-paid or app-based like Ola/Uber)</li>
-                <li>Route: Coimbatore → Palakkad → Olavakkode</li>
-                <li>Journey time: 1.5-2 hours depending on traffic</li>
-              </ol>
+        {t.directions.transport.map((mode: any) => (
+          <div class="transport-card">
+            <div class="transport-icon">{mode.icon}</div>
+            <h3>{mode.title}</h3>
+            <div class="transport-details">
+              {mode.lines.map((line: string) => <p set:html={line} />)}
+              <div class="transport-steps">
+                <p set:html={mode.stepsLabel} />
+                {mode.stepsType === 'ol' ? (
+                  <ol>
+                    {mode.steps.map((step: string) => <li set:html={step} />)}
+                  </ol>
+                ) : (
+                  <ul>
+                    {mode.steps.map((step: string) => <li set:html={step} />)}
+                  </ul>
+                )}
+                {mode.afterNote && <p set:html={mode.afterNote} />}
+              </div>
             </div>
           </div>
-        </div>
-        
-        <div class="transport-card">
-          <div class="transport-icon">🚂</div>
-          <h3>By Train</h3>
-          <div class="transport-details">
-            <p><strong>Nearest Station:</strong> Palakkad Junction (PGT)</p>
-            <p><strong>Distance:</strong> ~8 km (approx. 20 minutes)</p>
-            <p><strong>Auto/Taxi Fare:</strong> ₹150-250</p>
-            <div class="transport-steps">
-              <p><strong>Major trains to Palakkad:</strong></p>
-              <ul>
-                <li>From Chennai: Chennai-Alappuzha Express, Trivandrum Mail</li>
-                <li>From Bangalore: Kochuveli Express, Island Express</li>
-                <li>From Mumbai: Netravati Express</li>
-                <li>From Delhi: Kerala Sampark Kranti Express</li>
-              </ul>
-              <p><strong>From station to temple:</strong> Auto-rickshaw or taxi available outside station</p>
-            </div>
-          </div>
-        </div>
-        
-        <div class="transport-card">
-          <div class="transport-icon">🚗</div>
-          <h3>By Road</h3>
-          <div class="transport-details">
-            <p>Temple is well-connected by road from major cities</p>
-            <div class="transport-steps">
-              <p><strong>Driving distances:</strong></p>
-              <ul>
-                <li><strong>Coimbatore:</strong> 55 km (1.5 hours) via NH544</li>
-                <li><strong>Thrissur:</strong> 85 km (2 hours) via NH544</li>
-                <li><strong>Cochin:</strong> 130 km (3 hours) via NH544</li>
-                <li><strong>Bangalore:</strong> 350 km (6 hours) via NH275</li>
-                <li><strong>Calicut:</strong> 110 km (2.5 hours) via NH966</li>
-              </ul>
-              <p><strong>Google Maps:</strong> Search "Pulikkal Shankarodath Kovilakam" for turn-by-turn directions</p>
-            </div>
-          </div>
-        </div>
-        
-        <div class="transport-card">
-          <div class="transport-icon">🚌</div>
-          <h3>By Bus</h3>
-          <div class="transport-details">
-            <p><strong>Nearest Bus Stand:</strong> Palakkad KSRTC Bus Stand</p>
-            <p><strong>Distance:</strong> ~7 km from temple</p>
-            <div class="transport-steps">
-              <p><strong>Regular bus services from:</strong></p>
-              <ul>
-                <li>Coimbatore (every 30 mins)</li>
-                <li>Thrissur (every hour)</li>
-                <li>Cochin (multiple daily)</li>
-                <li>Bangalore (overnight buses)</li>
-              </ul>
-              <p><strong>From bus stand:</strong> Local buses to Olavakkode or auto-rickshaw (₹100-150)</p>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   </section>
@@ -177,69 +109,33 @@ import Layout from '../layouts/Layout.astro';
   <section class="accommodation-section">
     <div class="visit-container">
       <div class="section-header">
-        <span class="section-label">Where to Stay</span>
-        <h2>Accommodation Near Temple</h2>
-        <p class="section-intro">Options for all budgets within 5-10 km of the temple</p>
+        <span class="section-label">{t.accommodation.label}</span>
+        <h2>{t.accommodation.title}</h2>
+        <p class="section-intro">{t.accommodation.intro}</p>
       </div>
-      
+
       <div class="accommodation-grid">
-        <div class="accommodation-category">
-          <h3>Budget Options (₹500-1,500/night)</h3>
-          <div class="hotel-list">
-            <div class="hotel-item">
-              <h4>Lodge/Guest Houses in Olavakkode</h4>
-              <p>Simple, clean rooms near temple area</p>
-              <p class="hotel-distance">📍 2-3 km from temple</p>
-            </div>
-            <div class="hotel-item">
-              <h4>KSRTC Yatri Nivas</h4>
-              <p>Government-run lodge in Palakkad town</p>
-              <p class="hotel-distance">📍 7 km from temple</p>
-            </div>
-          </div>
-        </div>
-        
-        <div class="accommodation-category">
-          <h3>Mid-Range Options (₹1,500-3,500/night)</h3>
-          <div class="hotel-list">
-            <div class="hotel-item">
-              <h4>Hotels in Palakkad Town</h4>
-              <p>Comfortable hotels with AC rooms and dining</p>
-              <p class="hotel-distance">📍 7-10 km from temple</p>
-              <p class="hotel-examples">Examples: Hotel Fort Palace, Hotel Indraprastha</p>
-            </div>
-            <div class="hotel-item">
-              <h4>Budget Resorts near Malampuzha</h4>
-              <p>Scenic locations with garden views</p>
-              <p class="hotel-distance">📍 15 km from temple</p>
+        {t.accommodation.categories.map((cat: any) => (
+          <div class="accommodation-category">
+            <h3>{cat.title}</h3>
+            <div class="hotel-list">
+              {cat.hotels.map((hotel: any) => (
+                <div class="hotel-item">
+                  <h4>{hotel.name}</h4>
+                  <p>{hotel.desc}</p>
+                  <p class="hotel-distance">{hotel.distance}</p>
+                  {hotel.examples && <p class="hotel-examples">{hotel.examples}</p>}
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-        
-        <div class="accommodation-category">
-          <h3>Premium Options (₹3,500+/night)</h3>
-          <div class="hotel-list">
-            <div class="hotel-item">
-              <h4>Kairali Heritage, Palakkad</h4>
-              <p>Premium hotel with traditional Kerala architecture</p>
-              <p class="hotel-distance">📍 10 km from temple</p>
-            </div>
-            <div class="hotel-item">
-              <h4>Resorts in Coimbatore</h4>
-              <p>Luxury resorts (if combining with other travel)</p>
-              <p class="hotel-distance">📍 55 km from temple</p>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
-      
+
       <div class="accommodation-note">
-        <h4>💡 Booking Tips</h4>
+        <h4>{t.accommodation.tipsTitle}</h4>
         <ul>
-          <li>Book in advance during festival seasons (especially October-November for Kala Sarpa Bali)</li>
-          <li>Contact temple for accommodation recommendations: +91 9946373522</li>
-          <li>Many devotees prefer staying in Palakkad town (more options) and traveling to temple</li>
-          <li>For budget stays near temple, call ahead - not all are listed online</li>
+          {t.accommodation.tipsList.map((item: string) => <li>{item}</li>)}
         </ul>
       </div>
     </div>
@@ -249,80 +145,20 @@ import Layout from '../layouts/Layout.astro';
   <section class="visitor-guide-section">
     <div class="visit-container">
       <div class="section-header">
-        <span class="section-label">First Time Visiting?</span>
-        <h2>What to Expect</h2>
+        <span class="section-label">{t.guide.label}</span>
+        <h2>{t.guide.title}</h2>
       </div>
-      
+
       <div class="guide-grid">
-        <div class="guide-card">
-          <div class="guide-number">1</div>
-          <h3>Arrival & Parking</h3>
-          <ul>
-            <li>Limited parking available near temple premises</li>
-            <li>Auto-rickshaws can drop you at the entrance</li>
-            <li>Remove footwear before entering temple compound</li>
-            <li>Footwear stand available (free)</li>
-          </ul>
-        </div>
-        
-        <div class="guide-card">
-          <div class="guide-number">2</div>
-          <h3>Temple Entry</h3>
-          <ul>
-            <li>Enter with clean body and pure mind</li>
-            <li>Men: Dhoti or traditional wear preferred (pants acceptable)</li>
-            <li>Women: Saree or traditional Kerala dress preferred (salwar also fine)</li>
-            <li>Photography inside sanctum is NOT allowed</li>
-            <li>Mobile phones on silent mode</li>
-          </ul>
-        </div>
-        
-        <div class="guide-card">
-          <div class="guide-number">3</div>
-          <h3>Darshan Process</h3>
-          <ul>
-            <li>Proceed to main sanctum for deity darshan</li>
-            <li>Offer your prayers silently</li>
-            <li>You can offer flowers, coconut (available at temple counter)</li>
-            <li>Priest will perform archana and give you prasadam</li>
-            <li>Take prasadam with both hands, consume a small portion</li>
-          </ul>
-        </div>
-        
-        <div class="guide-card">
-          <div class="guide-number">4</div>
-          <h3>Visiting the Seven Kavus</h3>
-          <ul>
-            <li>After main temple darshan, visit the seven sacred Kavus</li>
-            <li>Each Kavu has specific spiritual powers</li>
-            <li>Offer prayers at each grove</li>
-            <li>Respect the natural sanctity - do not pluck leaves or flowers</li>
-            <li>The complete Kavu circuit takes 30-45 minutes</li>
-          </ul>
-        </div>
-        
-        <div class="guide-card">
-          <div class="guide-number">5</div>
-          <h3>Making Offerings</h3>
-          <ul>
-            <li>Offerings available at temple counter: coconuts, flowers, oil for lamps</li>
-            <li>You can sponsor daily poojas or special abhishekam</li>
-            <li>Donation box available for temple maintenance</li>
-            <li>For booking specific poojas, contact the temple office</li>
-          </ul>
-        </div>
-        
-        <div class="guide-card">
-          <div class="guide-number">6</div>
-          <h3>Temple Etiquette</h3>
-          <ul>
-            <li>Maintain silence in sanctum area</li>
-            <li>Don't touch the deity idols</li>
-            <li>Follow priest's instructions during rituals</li>
-            <li>Do not litter temple premises</li>
-            <li>Show respect to other devotees</li>
-          </ul>
-        </div>
+        {t.guide.cards.map((card: any, i: number) => (
+          <div class="guide-card">
+            <div class="guide-number">{i + 1}</div>
+            <h3>{card.title}</h3>
+            <ul>
+              {card.list.map((item: string) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -331,42 +167,19 @@ import Layout from '../layouts/Layout.astro';
   <section class="restrictions-section">
     <div class="visit-container">
       <div class="section-header">
-        <span class="section-label">Before You Enter</span>
-        <h2>Temple Entry Restrictions</h2>
-        <p class="section-note">Please observe these rules to maintain the sanctity of the temple</p>
+        <span class="section-label">{t.restrictions.label}</span>
+        <h2>{t.restrictions.title}</h2>
+        <p class="section-note">{t.restrictions.note}</p>
       </div>
 
       <div class="restrictions-grid">
-        <div class="restriction-card">
-          <div class="restriction-icon">🙏</div>
-          <h3>Death in Family</h3>
-          <p>Those who have experienced a death in the immediate family must observe a 14-day period of mourning before entering the temple premises.</p>
-        </div>
-        <div class="restriction-card">
-          <div class="restriction-icon">🌸</div>
-          <h3>Menstruating Women</h3>
-          <p>Women observing their menstrual cycle are requested to refrain from entering the temple for 7 days. Entry is permitted from the 8th day onward.</p>
-        </div>
-        <div class="restriction-card">
-          <div class="restriction-icon">🍖</div>
-          <h3>After Non-Vegetarian Food</h3>
-          <p>Devotees who have consumed non-vegetarian food should not visit the temple on the same day. Please plan your visit accordingly.</p>
-        </div>
-        <div class="restriction-card">
-          <div class="restriction-icon">🚫</div>
-          <h3>After Consuming Alcohol</h3>
-          <p>Entry to the temple is strictly prohibited for anyone who has consumed alcohol. This applies on the same day of consumption.</p>
-        </div>
-        <div class="restriction-card">
-          <div class="restriction-icon">👡</div>
-          <h3>No Footwear on Premises</h3>
-          <p>Footwear (chappals, shoes, sandals) must not be brought inside the temple — this includes footwear kept inside bags. Please leave all footwear at the designated area outside.</p>
-        </div>
-        <div class="restriction-card">
-          <div class="restriction-icon">🤫</div>
-          <h3>No Other Spiritual Practices</h3>
-          <p>Other spiritual practices are not permitted inside the temple. This includes loud chanting, recitation, or any practice that produces sound and may disturb the sanctity of worship.</p>
-        </div>
+        {t.restrictions.cards.map((card: any) => (
+          <div class="restriction-card">
+            <div class="restriction-icon">{card.icon}</div>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -375,31 +188,23 @@ import Layout from '../layouts/Layout.astro';
   <section class="facilities-section">
     <div class="visit-container">
       <div class="section-header">
-        <h2>Temple Facilities</h2>
+        <h2>{t.facilities.title}</h2>
       </div>
-      
+
       <div class="facilities-grid">
         <div class="facility-item">
           <div class="facility-icon">✅</div>
-          <h4>Available</h4>
+          <h4>{t.facilities.available.title}</h4>
           <ul>
-            <li>Parking space</li>
-            <li>Footwear stand</li>
-            <li>Drinking water</li>
-            <li>Washrooms</li>
-            <li>Pooja materials counter</li>
-            <li>Prasadam distribution</li>
+            {t.facilities.available.list.map((item: string) => <li>{item}</li>)}
           </ul>
         </div>
-        
+
         <div class="facility-item">
           <div class="facility-icon">❌</div>
-          <h4>Not Available</h4>
+          <h4>{t.facilities.notAvailable.title}</h4>
           <ul>
-            <li>Food/Meals (bring your own or eat before/after)</li>
-            <li>Accommodation at temple</li>
-            <li>ATM nearby (use in Palakkad town)</li>
-            <li>Wi-Fi</li>
+            {t.facilities.notAvailable.list.map((item: string) => <li>{item}</li>)}
           </ul>
         </div>
       </div>
@@ -410,36 +215,35 @@ import Layout from '../layouts/Layout.astro';
   <section class="visit-contact-section">
     <div class="visit-container">
       <div class="section-header">
-        <h2>Need Help Planning Your Visit?</h2>
+        <h2>{t.contact.title}</h2>
       </div>
-      
+
       <div class="contact-grid">
         <div class="contact-card">
           <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <h3>Call Us</h3>
-          <p class="contact-detail">+91 9946373522</p>
-          <p class="contact-detail">+91 491 2552910</p>
-          <p class="contact-note">Available during temple hours</p>
+          <h3>{t.contact.cards[0].title}</h3>
+          {t.contact.cards[0].lines.map((line: string) => <p class="contact-detail">{line}</p>)}
+          <p class="contact-note">{t.contact.cards[0].note}</p>
         </div>
 
         <div class="contact-card">
           <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <h3>Email Us</h3>
-          <p class="contact-detail" style="font-size:1rem;">pulikkalvishwanagayakshitemple@gmail.com</p>
-          <p class="contact-note">Response within 24 hours</p>
+          <h3>{t.contact.cards[1].title}</h3>
+          {t.contact.cards[1].lines.map((line: string) => <p class="contact-detail" style="font-size:1rem;">{line}</p>)}
+          <p class="contact-note">{t.contact.cards[1].note}</p>
         </div>
 
         <div class="contact-card">
           <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          <h3>WhatsApp</h3>
-          <p class="contact-detail">+91 9946373522</p>
-          <p class="contact-note">For quick queries and directions</p>
+          <h3>{t.contact.cards[2].title}</h3>
+          {t.contact.cards[2].lines.map((line: string) => <p class="contact-detail">{line}</p>)}
+          <p class="contact-note">{t.contact.cards[2].note}</p>
         </div>
       </div>
-      
+
       <div class="visit-cta">
-        <a href="/protocols" class="btn btn-primary">Read Temple Protocols Before Visiting</a>
-        <a href="/poojas" class="btn btn-primary">Book a Pooja Online</a>
+        <a href={href('protocols')} class="btn btn-primary">{t.contact.cta1}</a>
+        <a href={href('poojas')} class="btn btn-primary">{t.contact.cta2}</a>
       </div>
     </div>
   </section>
@@ -454,7 +258,7 @@ import Layout from '../layouts/Layout.astro';
   display: flex;
   align-items: center;
   justify-content: center;
-  background: 
+  background:
     linear-gradient(rgba(82, 14, 9, 0.85), rgba(82, 14, 9, 0.85)),
     url('/images/temple.jpg') center/cover;
   padding: 8rem 2rem 4rem;
@@ -1097,11 +901,11 @@ import Layout from '../layouts/Layout.astro';
   .visit-hero h1 {
     font-size: 3rem;
   }
-  
+
   .section-header h2 {
     font-size: 2.5rem;
   }
-  
+
   .timings-grid,
   .transport-grid,
   .accommodation-grid,
@@ -1110,17 +914,17 @@ import Layout from '../layouts/Layout.astro';
   .contact-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .address-actions {
     flex-direction: column;
   }
-  
+
   .btn-map,
   .btn-call {
     width: 100%;
     text-align: center;
   }
-  
+
   .visit-cta {
     flex-direction: column;
     align-items: stretch;

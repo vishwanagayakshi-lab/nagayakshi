@@ -1,5 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('poojas-sarva-karya-siddhi-puja', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Sarvaishwarya Karyasiddhi Puja | Complete Success Ritual | Nagayakshi Temple">
@@ -7,22 +13,22 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>
     <div class="pooja-hero-content">
-      <span class="pooja-badge">Universal Success Ritual</span>
-      <h1>Sarvaishwarya Karyasiddhi Puja</h1>
-      <p class="pooja-tagline">The comprehensive Vedic ceremony for accomplishing all tasks, removing obstacles, and achieving complete success in every sphere of life</p>
+      <span class="pooja-badge">{t.hero.badge}</span>
+      <h1>{t.hero.title}</h1>
+      <p class="pooja-tagline">{t.hero.tagline}</p>
       <div class="pooja-quick-info">
         <div class="quick-info-item">
-          <span class="info-label">Frequency</span>
-          <span class="info-value">As Needed</span>
+          <span class="info-label">{t.hero.freqLabel}</span>
+          <span class="info-value">{t.hero.freqValue}</span>
         </div>
         <div class="quick-info-item">
-          <span class="info-label">Duration</span>
-          <span class="info-value">Half Day</span>
+          <span class="info-label">{t.hero.durationLabel}</span>
+          <span class="info-value">{t.hero.durationValue}</span>
         </div>
       </div>
       <div class="hero-ctas">
-        <a href="/support/pooja-request?homam=Sarvaishwarya%20Karyasiddhi%20Puja" class="btn-primary-gold">Enquire</a>
-        <a href="#details" class="btn-secondary-outline">Learn More</a>
+        <a href={href('support/pooja-request?homam=Sarvaishwarya%20Karyasiddhi%20Puja')} class="btn-primary-gold">{t.hero.ctaEnquire}</a>
+        <a href="#details" class="btn-secondary-outline">{t.hero.ctaLearnMore}</a>
       </div>
     </div>
   </section>
@@ -30,63 +36,40 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section" id="details">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>What is Sarvaishwarya Karyasiddhi Puja?</h2>
+        <h2>{t.details.heading}</h2>
       </div>
       <div class="content-grid">
         <div class="content-main">
           <p class="intro-text">
-            Sarvaishwarya Karyasiddhi Puja—the "Ritual for the Accomplishment of All Tasks"—is one of the most powerful and comprehensive ceremonies in Vedic tradition. This multi-deity puja invokes the combined blessings of Lord Ganesha, Goddess Lakshmi, Lord Vishnu, Goddess Durga, Lord Hanuman, and the Navagrahas (nine planets) to create an unstoppable force of divine support for the devotee's endeavors. Whether facing business challenges, career obstacles, relationship difficulties, or health concerns, this puja addresses all blockages simultaneously and opens the pathway to complete success.
+            {t.details.introText}
           </p>
-          <h3>The Seven Divine Powers Invoked</h3>
+          <h3>{t.details.powersHeading}</h3>
           <p>
-            The genius of Sarvaishwarya Karyasiddhi Puja lies in its comprehensive approach to success. Each deity governs a specific aspect of achievement: Ganesha removes all obstacles and grants auspicious beginnings, Lakshmi bestows wealth and material prosperity, Vishnu provides sustenance and protection of gains, Durga grants courage and victory over adversaries, Hanuman removes fear and grants physical and mental strength, while the Navagrahas are pacified to ensure favorable cosmic timing. Together, these seven divine forces create perfect conditions for the manifestation of all desires.
+            {t.details.powersBody}
           </p>
           <div class="variant-cards">
-            <div class="variant-card">
-              <h4>1. Standard Sarvaishwarya Karyasiddhi Puja</h4>
-              <p>
-                <strong>For:</strong> General success in all endeavors<br>
-                <strong>Includes:</strong> Complete puja to all seven deity groups, 1,008 mantra repetitions for each deity, yantra worship, and homam with sacred offerings
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>2. Business &amp; Career Focused Variant</h4>
-              <p>
-                <strong>For:</strong> Professional success and wealth accumulation<br>
-                <strong>Includes:</strong> Extended Lakshmi and Ganesha worship, specialized mantras for business growth, and offerings specifically chosen for financial prosperity
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>3. Comprehensive Life Transformation</h4>
-              <p>
-                <strong>For:</strong> Major life changes and holistic success<br>
-                <strong>Includes:</strong> Three-day extended ceremony with 21,000 mantra repetitions per deity, fire homam each day, and consecration of protective yantras
-              </p>
-            </div>
+            {t.details.variants.map((v: { title: string; for: string; includes: string }) => (
+              <div class="variant-card">
+                <h4>{v.title}</h4>
+                <p>
+                  <strong>{t.details.forLabel}:</strong> {v.for}<br>
+                  <strong>{t.details.includesLabel}:</strong> {v.includes}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
         <div class="content-sidebar">
           <div class="info-box">
-            <h4>Quick Facts</h4>
+            <h4>{t.sidebar.quickFactsHeading}</h4>
             <ul>
-              <li>Invokes seven deity groups</li>
-              <li>Addresses all life obstacles</li>
-              <li>Can be performed any auspicious day</li>
-              <li>Suitable for individuals and families</li>
-              <li>Highly customizable to specific goals</li>
+              {t.sidebar.quickFacts.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
           <div class="info-box highlight">
-            <h4>Best For</h4>
+            <h4>{t.sidebar.bestForHeading}</h4>
             <ul>
-              <li>Starting new ventures</li>
-              <li>Breaking career plateaus</li>
-              <li>Financial difficulties</li>
-              <li>Repeated failures</li>
-              <li>Legal &amp; court matters</li>
-              <li>Exam &amp; interview success</li>
-              <li>Marriage proposals</li>
-              <li>Property acquisition</li>
+              {t.sidebar.bestFor.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
@@ -97,70 +80,54 @@ import Layout from '../../layouts/Layout.astro';
   <section class="tradition-section">
     <div class="pooja-container">
       <div class="section-header">
-        <span class="section-label">Ancient Wisdom</span>
-        <h2>The Vedic Science of Universal Success</h2>
+        <span class="section-label">{t.tradition.label}</span>
+        <h2>{t.tradition.heading}</h2>
       </div>
       <div class="tradition-story">
         <div class="story-image">
-          <img src="/images/Noorum%20Paalum.jpeg" alt="Sarvaishwarya Karyasiddhi Puja ceremony">
+          <img src="/images/Noorum%20Paalum.jpeg" alt={t.tradition.imageAlt}>
         </div>
         <div class="story-content">
-          <h3>The Philosophy of Comprehensive Divine Support</h3>
+          <h3>{t.tradition.storyHeading}</h3>
           <p>
-            Vedic wisdom teaches that success in any endeavor requires the alignment of multiple cosmic forces. A business may fail not only due to lack of resources (Lakshmi's domain) but also due to poor timing (Navagrahas), hidden obstacles (Ganesha's realm), or lack of courage to execute (Hanuman and Durga's sphere). The Sarvaishwarya Karyasiddhi Puja recognizes this multidimensional nature of success and systematically addresses each requirement through targeted deity worship.
+            {t.tradition.storyBody1}
           </p>
           <p>
-            The ancient Tantric texts describe this puja as creating a "divine council" on behalf of the devotee. Just as a successful king surrounds himself with expert ministers handling different portfolios, the devotee who performs this puja assembles a celestial team of divine forces, each contributing their unique power to ensure the devotee's complete success. The synergy created by these combined blessings far exceeds the sum of individual deity worship.
+            {t.tradition.storyBody2}
           </p>
           <div class="scripture-quote">
             <p>
-              &#8220;When all deities are worshipped together with proper devotion and offerings, their combined grace becomes an irresistible force that sweeps away all obstacles like a mighty river in flood. No task becomes impossible for such a devotee.&#8221;
+              &#8220;{t.tradition.quote}&#8221;
             </p>
-            <span class="quote-attribution">&#8212; Mantra Shastra, Chapter on Combined Deity Worship</span>
+            <span class="quote-attribution">{t.tradition.quoteAttribution}</span>
           </div>
         </div>
       </div>
 
       <div class="tradition-variants">
-        <h3>Understanding the Seven Divine Forces</h3>
-        <div class="variant-detail">
-          <h4>Lord Ganesha: The Obstacle Remover</h4>
-          <p>
-            As Vighnaharta, Lord Ganesha is always worshipped first to clear the path of all impediments. His worship in Sarvaishwarya Karyasiddhi Puja ensures that no hidden obstacles sabotage the devotee's efforts. Whether internal blocks (fear, doubt, procrastination) or external barriers (bureaucratic delays, unexpected problems), Ganesha's grace systematically eliminates all hindrances to success.
-          </p>
-        </div>
-        <div class="variant-detail">
-          <h4>Goddess Lakshmi &amp; Lord Vishnu: Wealth and Preservation</h4>
-          <p>
-            Lakshmi brings wealth, prosperity, and material resources needed for any endeavor. But wealth without protection is fleeting—hence Lord Vishnu, her consort, is worshipped to preserve and multiply gains. Together they ensure not just temporary success but sustainable, growing prosperity that benefits the devotee and their family for generations.
-          </p>
-        </div>
-        <div class="variant-detail">
-          <h4>Goddess Durga &amp; Lord Hanuman: Victory and Strength</h4>
-          <p>
-            Durga, the warrior goddess, grants the courage to face challenges and the power to overcome adversaries—whether human competitors, negative forces, or one's own limiting beliefs. Hanuman complements this by providing unwavering mental strength, physical vitality, and the devotion needed to persist through difficulties. Their combined blessings make the devotee invincible in pursuit of their goals.
-          </p>
-        </div>
-        <div class="variant-detail">
-          <h4>Navagrahas: Cosmic Timing and Favorable Destiny</h4>
-          <p>
-            Even with all divine support, success requires proper timing. The Navagraha puja within this ceremony pacifies malefic planetary influences and strengthens beneficial planets in the devotee's horoscope. This ensures that cosmic timing aligns with the devotee's efforts, turning even challenging planetary periods into opportunities for growth and achievement.
-          </p>
-        </div>
+        <h3>{t.tradition.variantsHeading}</h3>
+        {t.tradition.variantDetails.map((detail: { title: string; body: string }) => (
+          <div class="variant-detail">
+            <h4>{detail.title}</h4>
+            <p>
+              {detail.body}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="booking-cta-section" id="booking">
     <div class="booking-cta-container">
-      <h2>Book Sarvaishwarya Karyasiddhi Puja</h2>
+      <h2>{t.booking.heading}</h2>
       <p>
-        Performed on auspicious tithis for maximum effectiveness<br>
-        Customizable to your specific goals and requirements
+        {t.booking.body1}<br>
+        {t.booking.body2}
       </p>
       <div class="booking-cta-buttons">
-        <a href="/support/pooja-request?homam=Sarvaishwarya%20Karyasiddhi%20Puja" class="btn-primary-gold btn-large">Enquire Now</a>
-        <a href="tel:+919946373522" class="btn-secondary-outline">Call: +91 9946373522</a>
+        <a href={href('support/pooja-request?homam=Sarvaishwarya%20Karyasiddhi%20Puja')} class="btn-primary-gold btn-large">{t.booking.ctaEnquire}</a>
+        <a href="tel:+919946373522" class="btn-secondary-outline">{t.booking.ctaCall}</a>
       </div>
     </div>
   </section>

@@ -1,0 +1,21 @@
+{
+  "hero": {
+    "label": "Divine Offerings",
+    "title": "Request a Pooja",
+    "subtitle": "Submit your pooja request and the temple will get back to you with all the details"
+  },
+  "strip": {
+    "item1": "Fill the form below with your details",
+    "item2": "The temple will get back to you with all details"
+  },
+  "form": {
+    "title": "Fill Your Details",
+    "intro": "Every request is received with devotion and attended to with care by the temple."
+  },
+  "fallback": {
+    "title": "Prefer to Contact Directly?",
+    "body": "Reach out to us via phone or WhatsApp for immediate assistance with your pooja request.",
+    "call": "Call: +91 9946373522",
+    "whatsapp": "WhatsApp Us"
+  }
+}

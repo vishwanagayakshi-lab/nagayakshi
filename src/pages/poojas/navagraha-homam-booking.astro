@@ -1,14 +1,20 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('poojas-navagraha-homam-booking', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="How to Book Navagraha Homam | Nagayakshi Temple">
 
   <section class="booking-hero">
     <div class="booking-hero-content">
-      <span class="booking-badge">Rahu Peyarchi &#8211; Special Homam</span>
-      <h1>How to Book Navagraha Homam</h1>
-      <p class="booking-tagline">December 5, 2026 &#8211; four simple steps to reserve your place</p>
+      <span class="booking-badge">{t.hero.badge}</span>
+      <h1>{t.hero.title}</h1>
+      <p class="booking-tagline">{t.hero.tagline}</p>
     </div>
   </section>
 
@@ -18,26 +24,26 @@ import Layout from '../../layouts/Layout.astro';
       <div class="step">
         <span class="step-number">1</span>
         <div class="step-content">
-          <h4>Make Your Payment &#8211; &#8377;10,000</h4>
-          <p>Pay using either UPI or Netbanking.</p>
+          <h4>{t.steps[0].heading}</h4>
+          <p>{t.steps[0].body}</p>
           <div class="payment-options">
             <div class="payment-card">
-              <h5>UPI</h5>
+              <h5>{t.steps[0].upi.title}</h5>
               <ul class="payment-detail-list">
-                <li><span>UPI Number</span><strong>+91 88915 46004</strong></li>
-                <li><span>Name</span><strong>SHANKARODATH KOVILAKAM</strong></li>
-                <li><span>Banking Name</span><strong>Manavendravarma Yoga</strong></li>
-                <li><span>Amount</span><strong>&#8377;10,000</strong></li>
+                <li><span>{t.steps[0].upi.number}</span><strong>+91 88915 46004</strong></li>
+                <li><span>{t.steps[0].upi.name}</span><strong>SHANKARODATH KOVILAKAM</strong></li>
+                <li><span>{t.steps[0].upi.bankingName}</span><strong>Manavendravarma Yoga</strong></li>
+                <li><span>{t.steps[0].upi.amount}</span><strong>&#8377;10,000</strong></li>
               </ul>
             </div>
             <div class="payment-card">
-              <h5>Netbanking</h5>
+              <h5>{t.steps[0].netbanking.title}</h5>
               <ul class="payment-detail-list">
-                <li><span>Account No.</span><strong>110122231114</strong></li>
-                <li><span>Bank</span><strong>Canara Bank</strong></li>
-                <li><span>Branch</span><strong>Puthur Branch</strong></li>
-                <li><span>IFSC Code</span><strong>CNRB0014460</strong></li>
-                <li><span>Amount</span><strong>&#8377;10,000</strong></li>
+                <li><span>{t.steps[0].netbanking.account}</span><strong>110122231114</strong></li>
+                <li><span>{t.steps[0].netbanking.bank}</span><strong>Canara Bank</strong></li>
+                <li><span>{t.steps[0].netbanking.branch}</span><strong>Puthur Branch</strong></li>
+                <li><span>{t.steps[0].netbanking.ifsc}</span><strong>CNRB0014460</strong></li>
+                <li><span>{t.steps[0].netbanking.amount}</span><strong>&#8377;10,000</strong></li>
               </ul>
             </div>
           </div>
@@ -47,43 +53,41 @@ import Layout from '../../layouts/Layout.astro';
       <div class="step">
         <span class="step-number">2</span>
         <div class="step-content">
-          <h4>Send Your Payment Screenshot on WhatsApp</h4>
-          <p>Message the temple&#8217;s WhatsApp number at <strong>+91 99463 73522</strong> with a screenshot of your payment, along with:</p>
+          <h4>{t.steps[1].heading}</h4>
+          <p set:html={t.steps[1].body} />
           <ul class="info-list">
-            <li>Your Name</li>
-            <li>Nakshatra</li>
-            <li>Pooja Name: <strong>Navagraha Homam</strong></li>
+            {t.steps[1].list.map((item: string) => <li>{item}</li>)}
           </ul>
-          <a href="https://wa.me/919946373522" target="_blank" rel="noopener" class="btn-whatsapp">Message on WhatsApp</a>
+          <a href="https://wa.me/919946373522" target="_blank" rel="noopener" class="btn-whatsapp">{t.steps[1].cta}</a>
         </div>
       </div>
 
       <div class="step">
         <span class="step-number">3</span>
         <div class="step-content">
-          <h4>Receive Your Receipt</h4>
-          <p>The temple will send you a receipt on the same WhatsApp number, confirming your booking.</p>
-          <p class="step-note">All pooja items are included in the &#8377;10,000&#8212;there&#8217;s no need to buy anything extra.</p>
+          <h4>{t.steps[2].heading}</h4>
+          <p>{t.steps[2].body1}</p>
+          <p class="step-note">{t.steps[2].note}</p>
         </div>
       </div>
 
       <div class="step">
         <span class="step-number">4</span>
         <div class="step-content">
-          <h4>On the Day &#8212; December 5, 2026</h4>
-          <p>Please arrive by <strong>9:30 AM</strong>. Show the soft copy of your receipt at the temple office when you arrive, and collect your original receipt there.</p>
-          <p>Navagraha Homam is performed one graha (planet) at a time, so the ceremony runs through the day. Please plan to stay until around <strong>7:00 PM</strong>, and avoid booking onward travel or flight tickets before then.</p>
+          <h4>{t.steps[3].heading}</h4>
+          <p set:html={t.steps[3].body1} />
+          <p set:html={t.steps[3].body2} />
         </div>
       </div>
 
       <div class="booking-help">
-        <h3>Need Help?</h3>
-        <p>Call or message the temple office directly for any questions about your booking.</p>
+        <h3>{t.help.title}</h3>
+        <p>{t.help.body}</p>
         <div class="booking-help-buttons">
-          <a href="tel:+919946373522" class="btn-primary-gold">Call: +91 9946373522</a>
-          <a href="https://wa.me/919946373522" target="_blank" rel="noopener" class="btn-whatsapp">WhatsApp</a>
+          <a href="tel:+919946373522" class="btn-primary-gold">{t.help.call}</a>
+          <a href="https://wa.me/919946373522" target="_blank" rel="noopener" class="btn-whatsapp">{t.help.whatsapp}</a>
         </div>
-        <a href="/poojas/navagraha-homam" class="back-link">&larr; Back to Navagraha Homam</a>
+        <a href={href('poojas/navagraha-homam')} class="back-link">{t.help.backLink}</a>
       </div>
 
     </div>

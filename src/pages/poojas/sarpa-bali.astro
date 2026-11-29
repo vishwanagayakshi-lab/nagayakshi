@@ -1,5 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('poojas-sarpa-bali', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Sarpa Bali Pooja | Serpent Deity Offering | Nagayakshi Temple">
@@ -7,22 +13,22 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>
     <div class="pooja-hero-content">
-      <span class="pooja-badge">Special Pooja</span>
-      <h1>Sarpa Bali Pooja</h1>
-      <p class="pooja-tagline">Sacred offerings to propitiate the Naga deities and dissolve Sarpa Dosha afflictions</p>
+      <span class="pooja-badge">{t.hero.badge}</span>
+      <h1>{t.hero.title}</h1>
+      <p class="pooja-tagline">{t.hero.tagline}</p>
       <div class="pooja-quick-info">
         <div class="quick-info-item">
-          <span class="info-label">Frequency</span>
-          <span class="info-value">As Needed</span>
+          <span class="info-label">{t.hero.frequencyLabel}</span>
+          <span class="info-value">{t.hero.frequencyValue}</span>
         </div>
         <div class="quick-info-item">
-          <span class="info-label">Duration</span>
-          <span class="info-value">2&#8211;3 hours</span>
+          <span class="info-label">{t.hero.durationLabel}</span>
+          <span class="info-value">{t.hero.durationValue}</span>
         </div>
       </div>
       <div class="hero-ctas">
-        <a href="/support/pooja-request?homam=Sarpa%20Bali%20Pooja" class="btn-primary-gold">Enquire</a>
-        <a href="#details" class="btn-secondary-outline">Learn More</a>
+        <a href={href('support/pooja-request?homam=Sarpa%20Bali%20Pooja')} class="btn-primary-gold">{t.hero.ctaEnquire}</a>
+        <a href="#details" class="btn-secondary-outline">{t.hero.ctaLearnMore}</a>
       </div>
     </div>
   </section>
@@ -30,67 +36,50 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section" id="details">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>What is Sarpa Bali Pooja?</h2>
+        <h2>{t.details.heading}</h2>
       </div>
       <div class="content-grid">
         <div class="content-main">
           <p class="intro-text">
-            Sarpa Bali Pooja is a traditional serpent-deity propitiation ritual rooted in the
-            ancient Naga worship traditions of Kerala. "Bali" in Sanskrit means a sacred offering
-            or sacrifice made to divine beings, and this ritual involves a sequence of prescribed
-            offerings&#8212;including rice, milk, turmeric, flowers, and symbolic items&#8212;placed
-            before the Naga deity to pacify Sarpa Dosha, seek ancestral forgiveness, and invoke
-            the blessings of the Naga devatas for health, prosperity, and progeny.
+            {t.details.intro}
           </p>
-          <h3>When is Sarpa Bali Performed?</h3>
-          <p>This ritual is especially prescribed for:</p>
+          <h3>{t.details.variantsHeading}</h3>
+          <p>{t.details.variantsIntro}</p>
           <div class="variant-cards">
             <div class="variant-card">
-              <h4>1. Sarpa Dosha Shanti</h4>
+              <h4>{t.details.variants[0].title}</h4>
               <p>
-                <strong>For:</strong> Sarpa Dosha in the horoscope<br>
-                <strong>Purpose:</strong> Pacification of the serpent affliction caused by planetary
-                positions or ancestral karma related to Naga worship
+                <strong>{t.details.forLabel ?? "For:"}</strong> {t.details.variants[0].for}<br>
+                <strong>{t.details.purposeLabel ?? "Purpose:"}</strong> {t.details.variants[0].purpose}
               </p>
             </div>
             <div class="variant-card">
-              <h4>2. Pitru Sarpa Dosha</h4>
+              <h4>{t.details.variants[1].title}</h4>
               <p>
-                <strong>For:</strong> Ancestral serpent karmic debts<br>
-                <strong>Purpose:</strong> Seeking forgiveness from ancestors who may have harmed
-                serpents or neglected Naga worship, causing generational suffering
+                <strong>{t.details.forLabel ?? "For:"}</strong> {t.details.variants[1].for}<br>
+                <strong>{t.details.purposeLabel ?? "Purpose:"}</strong> {t.details.variants[1].purpose}
               </p>
             </div>
             <div class="variant-card">
-              <h4>3. Progeny &amp; Marriage Blessings</h4>
+              <h4>{t.details.variants[2].title}</h4>
               <p>
-                <strong>For:</strong> Childlessness and delayed marriage<br>
-                <strong>Purpose:</strong> Naga deities are believed to bestow the blessings of
-                progeny and auspicious marriage when properly propitiated
+                <strong>{t.details.forLabel ?? "For:"}</strong> {t.details.variants[2].for}<br>
+                <strong>{t.details.purposeLabel ?? "Purpose:"}</strong> {t.details.variants[2].purpose}
               </p>
             </div>
           </div>
         </div>
         <div class="content-sidebar">
           <div class="info-box">
-            <h4>Quick Facts</h4>
+            <h4>{t.sidebar.quickFactsHeading}</h4>
             <ul>
-              <li>Ancient Kerala Naga worship tradition</li>
-              <li>Suitable for any Sarpa Dosha</li>
-              <li>Can be performed multiple times</li>
-              <li>Simpler than Kala Sarpa Bali</li>
-              <li>Conducted by Ambotti Thampuran</li>
+              {t.sidebar.quickFacts.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
           <div class="info-box highlight">
-            <h4>Best For</h4>
+            <h4>{t.sidebar.bestForHeading}</h4>
             <ul>
-              <li>Sarpa Dosha removal</li>
-              <li>Childlessness &amp; progeny wishes</li>
-              <li>Delayed marriage</li>
-              <li>Skin diseases &amp; chronic illness</li>
-              <li>Ancestral karma resolution</li>
-              <li>Naga devotees</li>
+              {t.sidebar.bestFor.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
@@ -101,57 +90,42 @@ import Layout from '../../layouts/Layout.astro';
   <section class="tradition-section">
     <div class="pooja-container">
       <div class="section-header">
-        <span class="section-label">Sacred Origins</span>
-        <h2>The Tradition of Sarpa Bali</h2>
+        <span class="section-label">{t.tradition.label}</span>
+        <h2>{t.tradition.heading}</h2>
       </div>
       <div class="tradition-story">
         <div class="story-image">
           <img src="/images/Sarppabali%20pooja.jpeg" alt="Sarpa Bali Pooja ritual">
         </div>
         <div class="story-content">
-          <h3>Naga Worship in Kerala</h3>
+          <h3>{t.tradition.storyHeading}</h3>
           <p>
-            The Sarpa Bali tradition in Kerala is among the oldest continuous forms of deity
-            worship in South India, predating the Vedic period itself. Kerala&#8217;s sacred
-            groves (Kavu) have served as sanctuaries for Naga worship for millennia, where
-            serpent deities are honoured as guardians of the land, water, and ancestral lineage.
+            {t.tradition.storyPara1}
           </p>
           <p>
-            The word "Bali" comes from the Sanskrit root meaning an offering given with complete
-            surrender. In the Sarpa Bali context, the devotee approaches the Naga deity with
-            humility, acknowledging any karmic transgressions against serpents&#8212;deliberate
-            or unknowing&#8212;by oneself or one&#8217;s ancestors, and offering prescribed
-            items as atonement and reverence.
+            {t.tradition.storyPara2}
           </p>
           <div class="scripture-quote">
             <p>
-              &#8220;The Nagas are guardians of the earth&#8217;s hidden treasures and the
-              keepers of ancestral memory. To offer Bali to the Nagas is to reconcile with
-              the earth itself.&#8221;
+              &#8220;{t.tradition.quote}&#8221;
             </p>
-            <span class="quote-attribution">&#8212; Kerala Tantra Oral Tradition</span>
+            <span class="quote-attribution">{t.tradition.quoteAttribution}</span>
           </div>
         </div>
       </div>
 
       <div class="tradition-variants">
-        <h3>How the Ritual Unfolds</h3>
+        <h3>{t.tradition.variantsHeading}</h3>
         <div class="variant-detail">
-          <h4>Preparation &amp; Sankalpa</h4>
+          <h4>{t.tradition.variants[0].heading}</h4>
           <p>
-            The priest prepares the ritual space at the Naga sanctuary of the temple, drawing
-            the Naga Mandala and arranging the prescribed offerings. The devotee&#8217;s name,
-            nakshatra, and gotra are taken for the sankalpa, which clearly states the intention
-            and seeks forgiveness for all past transgressions.
+            {t.tradition.variants[0].para}
           </p>
         </div>
         <div class="variant-detail">
-          <h4>The Bali Offerings</h4>
+          <h4>{t.tradition.variants[1].heading}</h4>
           <p>
-            Offerings include Noorum Paalum (rice and milk), turmeric paste serpent images,
-            flowers, fruits, and sacred lamps. Each offering is accompanied by specific Naga
-            mantras from the Atharva Veda. The ritual concludes with a circumambulation of
-            the Naga shrine and the application of sacred ash and turmeric as blessings.
+            {t.tradition.variants[1].para}
           </p>
         </div>
       </div>
@@ -160,14 +134,14 @@ import Layout from '../../layouts/Layout.astro';
 
   <section class="booking-cta-section" id="booking">
     <div class="booking-cta-container">
-      <h2>Enquire About Sarpa Bali Pooja</h2>
+      <h2>{t.booking.heading}</h2>
       <p>
-        Schedule on an auspicious Naga Nakshathra date<br>
-        Contact us to confirm availability and set your intention
+        {t.booking.line1}<br>
+        {t.booking.line2}
       </p>
       <div class="booking-cta-buttons">
-        <a href="/support/pooja-request?homam=Sarpa%20Bali%20Pooja" class="btn-primary-gold btn-large">Enquire Now</a>
-        <a href="tel:+919946373522" class="btn-secondary-outline">Call: +91 9946373522</a>
+        <a href={href('support/pooja-request?homam=Sarpa%20Bali%20Pooja')} class="btn-primary-gold btn-large">{t.booking.ctaEnquire}</a>
+        <a href="tel:+919946373522" class="btn-secondary-outline">{t.booking.ctaCall}</a>
       </div>
     </div>
   </section>

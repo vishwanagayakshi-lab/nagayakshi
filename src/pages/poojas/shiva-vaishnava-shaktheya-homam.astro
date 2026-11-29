@@ -1,5 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('poojas-shiva-vaishnava-shaktheya-homam', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Shaiva Vaishnava Shaktheya Homam | Holistic Tri-Tradition Fire Ritual | Nagayakshi Temple">
@@ -7,22 +13,22 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>
     <div class="pooja-hero-content">
-      <span class="pooja-badge">Supreme Ritual</span>
-      <h1>Shaiva Vaishnava Shaktheya Homam</h1>
-      <p class="pooja-tagline">A grand fire ritual uniting the three great traditions of Hinduism — Shaivism, Vaishnavism, and Shaktism — acknowledging them as different facets of a single supreme reality</p>
+      <span class="pooja-badge">{t.hero.badge}</span>
+      <h1>{t.hero.title}</h1>
+      <p class="pooja-tagline">{t.hero.tagline}</p>
       <div class="pooja-quick-info">
         <div class="quick-info-item">
-          <span class="info-label">Frequency</span>
-          <span class="info-value">Annual / Special Occasions</span>
+          <span class="info-label">{t.hero.freqLabel}</span>
+          <span class="info-value">{t.hero.freqValue}</span>
         </div>
         <div class="quick-info-item">
-          <span class="info-label">Duration</span>
-          <span class="info-value">Full Day Ritual</span>
+          <span class="info-label">{t.hero.durationLabel}</span>
+          <span class="info-value">{t.hero.durationValue}</span>
         </div>
       </div>
       <div class="hero-ctas">
-        <a href="/support/pooja-request?homam=Shaiva%20Vaishnava%20Shaktheya%20Homam" class="btn-primary-gold">Enquire</a>
-        <a href="#details" class="btn-secondary-outline">Learn More</a>
+        <a href={href('support/pooja-request?homam=Shaiva%20Vaishnava%20Shaktheya%20Homam')} class="btn-primary-gold">{t.hero.ctaEnquire}</a>
+        <a href="#details" class="btn-secondary-outline">{t.hero.ctaLearnMore}</a>
       </div>
     </div>
   </section>
@@ -30,62 +36,40 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section" id="details">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>What is Shaiva Vaishnava Shaktheya Homam?</h2>
+        <h2>{t.details.heading}</h2>
       </div>
       <div class="content-grid">
         <div class="content-main">
           <p class="intro-text">
-            The Shaiva Vaishnava Shaktheya Homam is a holistic fire ritual that brings together the three primary paths of Hinduism — Shaivism, Vaishnavism, and Shaktism — in a single, unified ceremony. It recognises Sadashiva (Shiva), Maha Vishnu, and Devi (Sakthi) not as separate deities but as different facets of one supreme reality. Performed for collective welfare and personal transformation, it combines three principal homams: Mahaganapathi Homam, Maha Rudra Homa, and Lalitha Parameswari Homa.
+            {t.details.introText}
           </p>
-          <h3>The Three Core Homams</h3>
+          <h3>{t.details.coreHeading}</h3>
           <p>
-            Each homam within this combined ritual addresses a specific divine principle. Together they create an unbroken chain of sacred fire — opening with obstacle removal, moving through purification, and culminating in the invocation of cosmic maternal energy — to bring complete divine grace to the devotee.
+            {t.details.coreBody}
           </p>
           <div class="variant-cards">
-            <div class="variant-card">
-              <h4>1. Mahaganapathi Homam</h4>
-              <p>
-                <strong>Purpose:</strong> Removing obstacles and invoking auspicious beginnings<br>
-                <strong>Tradition:</strong> Performed at the outset of all major rituals; Lord Ganapati is propitiated first to ensure the entire ceremony proceeds without interruption or impediment
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>2. Maha Rudra Homa</h4>
-              <p>
-                <strong>Purpose:</strong> Purification, spiritual liberation, and Shiva's transformative grace<br>
-                <strong>Tradition:</strong> Shaiva path; invokes Sadashiva through Sri Rudram, Namakam-Chamakam, and Maha Mrityunjaya japa for the removal of karmic afflictions and all doshas
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>3. Lalitha Parameswari Homa</h4>
-              <p>
-                <strong>Purpose:</strong> Invoking cosmic mother power, Sakthi's dynamic energy for manifestation<br>
-                <strong>Tradition:</strong> Shakta path; worships Devi as Lalitha Tripura Sundari through Lalitha Sahasranama and Durga Saptashati for courage, victory, prosperity, and cosmic balance
-              </p>
-            </div>
+            {t.details.variants.map((v: { title: string; purpose: string; tradition: string }) => (
+              <div class="variant-card">
+                <h4>{v.title}</h4>
+                <p>
+                  <strong>{t.details.purposeLabel}:</strong> {v.purpose}<br>
+                  <strong>{t.details.traditionLabel}:</strong> {v.tradition}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
         <div class="content-sidebar">
           <div class="info-box">
-            <h4>Quick Facts</h4>
+            <h4>{t.sidebar.quickFactsHeading}</h4>
             <ul>
-              <li>Unites Shaivism, Vaishnavism &amp; Shaktism</li>
-              <li>Three homams in one ceremony</li>
-              <li>Performed for collective welfare</li>
-              <li>Requires experienced Vedic priests</li>
-              <li>Performed on major auspicious occasions</li>
+              {t.sidebar.quickFacts.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
           <div class="info-box highlight">
-            <h4>Best For</h4>
+            <h4>{t.sidebar.bestForHeading}</h4>
             <ul>
-              <li>Complete life transformation</li>
-              <li>Severe planetary afflictions</li>
-              <li>Major business ventures</li>
-              <li>Marriage &amp; family harmony</li>
-              <li>Health crises &amp; recovery</li>
-              <li>Spiritual advancement</li>
-              <li>Cosmic balance &amp; welfare</li>
+              {t.sidebar.bestFor.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
@@ -96,64 +80,54 @@ import Layout from '../../layouts/Layout.astro';
   <section class="tradition-section">
     <div class="pooja-container">
       <div class="section-header">
-        <span class="section-label">Vedic Foundations</span>
-        <h2>The Philosophy of Unified Worship</h2>
+        <span class="section-label">{t.tradition.label}</span>
+        <h2>{t.tradition.heading}</h2>
       </div>
       <div class="tradition-story">
         <div class="story-image">
-          <img src="/images/Noorum%20Paalum.jpeg" alt="Shaiva Vaishnava Shaktheya Homam ritual">
+          <img src="/images/Noorum%20Paalum.jpeg" alt={t.tradition.imageAlt}>
         </div>
         <div class="story-content">
-          <h3>Three Paths, One Supreme Reality</h3>
+          <h3>{t.tradition.storyHeading}</h3>
           <p>
-            The deepest teaching behind this homam is that Shaivism, Vaishnavism, and Shaktism are not competing traditions but three roads leading to the same summit. Sadashiva represents the unchanging transcendent absolute; Maha Vishnu embodies the sustaining, preserving principle that upholds dharma; and Devi Sakthi is the living dynamic energy through which all creation moves. None is higher or lower — they are inseparable aspects of a single, ultimate reality.
+            {t.tradition.storyBody1}
           </p>
           <p>
-            By performing all three homams together, the ritual dismantles the boundaries between traditions. Devotees of any sampradaya find their chosen deity honoured within the ceremony, making this one of the most inclusive and universally beneficial fire rituals in the Vedic tradition. It is performed primarily for collective welfare — the well-being of families, communities, and the world at large.
+            {t.tradition.storyBody2}
           </p>
           <div class="scripture-quote">
             <p>
-              &#8220;He who sees Shiva in Vishnu, Vishnu in Shakti, and Shakti in Shiva — such a devotee alone transcends the cycle of birth and death. For the wise know that the three are but one supreme reality.&#8221;
+              &#8220;{t.tradition.quote}&#8221;
             </p>
-            <span class="quote-attribution">&#8212; Skanda Purana, Teachings on Divine Unity</span>
+            <span class="quote-attribution">{t.tradition.quoteAttribution}</span>
           </div>
         </div>
       </div>
 
       <div class="tradition-variants">
-        <h3>The Complete Ritual Structure</h3>
-        <div class="variant-detail">
-          <h4>Opening: Mahaganapathi Homam</h4>
-          <p>
-            The ceremony begins with the Mahaganapathi Homam to invoke Lord Ganapati's blessings and clear all obstacles before the principal rituals commence. The sacred fire is established with proper Vedic rites, and Navagraha puja is performed to harmonise planetary energies for all participants.
-          </p>
-        </div>
-        <div class="variant-detail">
-          <h4>Central Phase: Maha Rudra Homa</h4>
-          <p>
-            The Shaiva tradition is honoured through the Maha Rudra Homa — one of the most powerful purificatory rituals in the Vedic canon. Sri Rudram, Namakam and Chamakam are chanted continuously as sacred offerings of ghee, sesame, and medicinal herbs are made into the fire. This phase invokes Sadashiva's transformative grace for the removal of karmic bondages and all forms of dosha.
-          </p>
-        </div>
-        <div class="variant-detail">
-          <h4>Culmination: Lalitha Parameswari Homa</h4>
-          <p>
-            The ceremony reaches its height with the Lalitha Parameswari Homa, invoking Devi as Lalitha Tripura Sundari — the cosmic mother who is the source of all power and manifestation. Lalitha Sahasranama and Durga Saptashati are recited as offerings are made for prosperity, victory, courage, and cosmic balance. Final aarti honours all three divine aspects simultaneously, and prasadam is distributed for collective blessings.
-          </p>
-        </div>
+        <h3>{t.tradition.structureHeading}</h3>
+        {t.tradition.structureSteps.map((step: { title: string; body: string }) => (
+          <div class="variant-detail">
+            <h4>{step.title}</h4>
+            <p>
+              {step.body}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="booking-cta-section" id="booking">
     <div class="booking-cta-container">
-      <h2>Enquire About Shaiva Vaishnava Shaktheya Homam</h2>
+      <h2>{t.booking.heading}</h2>
       <p>
-        Performed on auspicious occasions for complete divine transformation<br>
-        Requires advance planning for proper ritual preparation
+        {t.booking.body1}<br>
+        {t.booking.body2}
       </p>
       <div class="booking-cta-buttons">
-        <a href="/support/pooja-request?homam=Shaiva%20Vaishnava%20Shaktheya%20Homam" class="btn-primary-gold btn-large">Enquire Now</a>
-        <a href="tel:+919946373522" class="btn-secondary-outline">Call: +91 9946373522</a>
+        <a href={href('support/pooja-request?homam=Shaiva%20Vaishnava%20Shaktheya%20Homam')} class="btn-primary-gold btn-large">{t.booking.ctaEnquire}</a>
+        <a href="tel:+919946373522" class="btn-secondary-outline">{t.booking.ctaCall}</a>
       </div>
     </div>
   </section>

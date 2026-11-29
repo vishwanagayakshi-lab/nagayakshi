@@ -1,0 +1,62 @@
+{
+  "hero": {
+    "title": "Sacred Rituals & Poojas",
+    "subtitle": "Traditional remedies performed with Vedic authenticity for spiritual wellbeing"
+  },
+  "filters": {
+    "all": "All Poojas",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "special": "Special Events",
+    "onsite": "On-Site Services"
+  },
+  "cards": [
+    { "badge": "Monthly", "title": "Ayilyam Pooja", "deity": "For Nagaraja, Nagayakshi & Sarpayakshiamma", "desc": "The most powerful monthly remedy for Sarpa Dosha, performed on Ayilyam Nakshathra. Includes Noorum Paalum, Payasabali, and Saparivara variants.", "cta": "Enquire" },
+    { "badge": "Monthly", "title": "Noorum Paalum", "deity": "For Naga Deities", "desc": "Kerala's most sacred Naga offering — rice flour and milk presented to the divine serpents for Sarpa Dosha relief, progeny blessings, and household protection.", "cta": "Enquire" },
+    { "badge": "Annual Event", "title": "Kala Sarpa Bali", "deity": "For Rahu, Ketu & Kala Sarpa Deities", "desc": "The most intensive annual remedy for severe Kala Sarpa Dosha. Full-day ceremony for comprehensive karmic healing.", "cta": "Enquire", "tag": "Most Powerful" },
+    { "badge": "Annual Event", "title": "Maha Guruthi Pooja", "deity": "For Goddess Bhadrakali", "desc": "Powerful offering ceremony to Goddess Bhadrakali for protection, enemy destruction, and fulfillment of specific wishes.", "cta": "Enquire" },
+    { "badge": "Special Event", "title": "Navagraha Homam", "deity": "For the Nine Planetary Deities", "desc": "Powerful fire ritual to pacify malefic planetary positions and strengthen beneficial planets. Balances planetary energies in your horoscope.", "cta": "Enquire" },
+    { "badge": "Special Event", "title": "Maha Pratyangira Homam", "deity": "For Goddess Maha Pratyangira", "desc": "Intense protective ritual for removing black magic, evil eye, and negative energies. Invokes fierce protective powers against all forms of harm.", "cta": "Enquire" },
+    { "badge": "Special Event", "title": "Ganapathi Homam", "deity": "For Lord Ganapati", "desc": "Traditional fire ritual to Lord Ganesha for removing obstacles in life, business, and education. Brings auspicious beginnings and smooth progress.", "cta": "Enquire" },
+    { "badge": "Special Event", "title": "Kala Sarpa Shanti Homam", "deity": "For Rahu & Ketu", "desc": "Fire ritual for mild to moderate Kala Sarpa Dosha. Less intensive than the annual Bali but highly effective for ongoing relief and protection.", "cta": "Enquire" },
+    { "badge": "Special Event", "title": "Sarpa Bali Pooja", "deity": "For Naga Deities", "desc": "Sacred offerings to propitiate the Naga deities and dissolve Sarpa Dosha afflictions affecting health, progeny, and family welfare.", "cta": "Enquire" },
+    { "badge": "Special Event", "title": "Ashta Naga Pooja", "deity": "For the Eight Divine Serpents", "desc": "Complete worship of all eight Naga deities for total protection, prosperity, and liberation from all forms of Sarpa Dosha and ancestral serpent karma.", "cta": "Enquire" },
+    { "badge": "Annual Event", "title": "Shaiva Vaishnava Shaktheya Homam", "deity": "For Lord Shiva, Vishnu & Goddess Shakti", "desc": "The most powerful tri-unity fire ritual invoking the combined cosmic energies of Shiva, Vishnu, and Shakti for complete divine protection and blessings.", "cta": "Enquire", "tag": "Supreme Ritual" },
+    { "badge": "Special Event", "title": "Sarvaishwarya Karyasiddhi Puja", "deity": "For Ganesha, Lakshmi, Vishnu, Durga & Navagrahas", "desc": "Comprehensive Vedic ceremony invoking seven divine powers for accomplishing all tasks, removing obstacles, and achieving complete success in every sphere of life.", "cta": "Enquire" },
+    { "badge": "Special Event", "title": "Panjastra Homam", "deity": "For Lord Vishnu's Five Divine Weapons", "desc": "Sacred fire ceremony invoking Lord Vishnu's five divine weapons — Sudarshana Chakra, Panchajanya, Kaumodaki, Nandaka, and Saranga — for complete protection from all dangers.", "cta": "Enquire" },
+    { "badge": "On-Site Service", "title": "Griha Pravesham & Naga Avahanam", "deity": "House Blessing & Sarpa Protection Installation", "desc": "Complete house warming combined with Sarpa protection installation. Priests travel to your location with all ritual materials.", "cta": "Enquire", "note": "Host arranges: Travel for 6 people, accommodation, local transport" },
+    { "badge": "On-Site Service", "title": "On-Site Sarpa Pooja", "deity": "At Your Location", "desc": "Any of our temple poojas performed at your home, office, or property. Ideal for those who cannot travel to Kerala.", "cta": "Enquire" }
+  ],
+  "guidance": {
+    "title": "Not Sure Which Pooja to Choose?",
+    "intro": "Different life situations require different spiritual remedies. Let us help you choose the right pooja.",
+    "call": { "heading": "📞 Call for Guidance", "body": "Speak with our temple staff or Ambotti Thampuran for personalized recommendation", "cta": "Call: +91 9946373522" },
+    "guide": { "heading": "📋 Use Our Guide", "body": "Check our detailed protocols page to understand which ritual is appropriate for your situation", "cta": "View Protocols Guide" },
+    "whatsapp": { "heading": "💬 WhatsApp Us", "body": "Send your name and situation description for personalized guidance", "cta": "WhatsApp Now" }
+  },
+  "info": {
+    "enquire": { "title": "How to Enquire", "steps": [
+      "Click \"Enquire\" on any pooja",
+      "Fill out the enquiry form with your details",
+      "We will contact you to confirm the date & details",
+      "Receive preparation guidelines before the ritual",
+      "Prasadam couriered to your address after the pooja"
+    ]},
+    "receive": { "title": "What You'll Receive", "items": [
+      "Confirmation with exact date & time",
+      "Pre-pooja preparation guidelines",
+      "WhatsApp updates during ceremony",
+      "Photos/videos of your ritual",
+      "Prasadam couriered to your address",
+      "Post-pooja instructions & follow-up"
+    ]},
+    "notes": { "title": "Important Notes", "items": [
+      "All poojas performed by trained Vedic priests",
+      "Sankalpa (intention) uses your name; Nakshatra can be included if known",
+      "In-person participation always welcome",
+      "Advance booking required for annual events",
+      "Custom timings available on request",
+      "Group bookings get special coordination"
+    ]}
+  }
+}

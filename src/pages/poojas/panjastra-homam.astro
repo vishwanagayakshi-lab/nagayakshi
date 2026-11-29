@@ -1,5 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('poojas-panjastra-homam', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Panjastra Homam | Five Divine Weapons Ritual | Nagayakshi Temple">
@@ -7,22 +13,22 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>
     <div class="pooja-hero-content">
-      <span class="pooja-badge">Divine Protection Ritual</span>
-      <h1>Panjastra Homam</h1>
-      <p class="pooja-tagline">Sacred fire ceremony invoking Lord Vishnu's five divine weapons for complete protection from all dangers, enemies, and negative forces</p>
+      <span class="pooja-badge">{t.hero.badge}</span>
+      <h1>{t.hero.title}</h1>
+      <p class="pooja-tagline">{t.hero.tagline}</p>
       <div class="pooja-quick-info">
         <div class="quick-info-item">
-          <span class="info-label">Frequency</span>
-          <span class="info-value">Monthly / As Required</span>
+          <span class="info-label">{t.hero.freqLabel}</span>
+          <span class="info-value">{t.hero.freqValue}</span>
         </div>
         <div class="quick-info-item">
-          <span class="info-label">Duration</span>
-          <span class="info-value">3–4 Hours</span>
+          <span class="info-label">{t.hero.durationLabel}</span>
+          <span class="info-value">{t.hero.durationValue}</span>
         </div>
       </div>
       <div class="hero-ctas">
-        <a href="/support/pooja-request?homam=Panjastra%20Homam" class="btn-primary-gold">Enquire</a>
-        <a href="#details" class="btn-secondary-outline">Learn More</a>
+        <a href={href('support/pooja-request?homam=Panjastra%20Homam')} class="btn-primary-gold">{t.hero.ctaEnquire}</a>
+        <a href="#details" class="btn-secondary-outline">{t.hero.ctaLearnMore}</a>
       </div>
     </div>
   </section>
@@ -30,63 +36,40 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section" id="details">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>What is Panjastra Homam?</h2>
+        <h2>{t.details.heading}</h2>
       </div>
       <div class="content-grid">
         <div class="content-main">
           <p class="intro-text">
-            The Panjastra Homam is a powerful protective fire ceremony dedicated to the five celestial weapons of Lord Vishnu—Sudarshana Chakra (the divine discus), Panchajanya Shankha (the sacred conch), Kaumodaki Gada (the mighty mace), Nandaka Khadga (the invincible sword), and Saranga Dhanush (the cosmic bow). Each weapon represents a distinct aspect of divine protection and is worshipped as a living consciousness that serves Lord Vishnu. This homam creates an impenetrable shield of divine energy around the devotee, offering protection from all forms of danger—physical threats, legal troubles, black magic, enemies, accidents, and negative planetary influences.
+            {t.details.introText}
           </p>
-          <h3>The Five Divine Weapons Explained</h3>
+          <h3>{t.details.weaponsHeading}</h3>
           <p>
-            According to Vishnu Purana and other sacred texts, these five weapons are not mere objects but enlightened beings who have taken the form of instruments to serve the Lord. The Sudarshana Chakra cuts through all obstacles and destroys enemies with the brilliance of a million suns. Panchajanya announces victory and dispels fear with its divine sound. Kaumodaki crushes the pride of demons and negative forces. Nandaka severs internal and external enemies with its sharp edge. Saranga maintains dharma and ensures cosmic balance. When invoked together through this homam, they form an all-encompassing protective force field that no adversity can penetrate.
+            {t.details.weaponsBody}
           </p>
           <div class="variant-cards">
-            <div class="variant-card">
-              <h4>1. Standard Panjastra Homam</h4>
-              <p>
-                <strong>For:</strong> General protection and fear removal<br>
-                <strong>Includes:</strong> Fire offerings to all five weapons, recitation of Panchayudha Stotram 108 times, and protective prasadam blessing
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>2. Enemy Removal Variant</h4>
-              <p>
-                <strong>For:</strong> Protection from known enemies and adversaries<br>
-                <strong>Includes:</strong> Extended Sudarshana and Nandaka worship with special mantras for destroying opposition and ensuring victory in conflicts
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>3. Complete Protection Package</h4>
-              <p>
-                <strong>For:</strong> Comprehensive life protection and removal of all fears<br>
-                <strong>Includes:</strong> Three-day homam with 1,008 mantra repetitions per weapon per day, consecration of protective amulets, and ongoing divine armor
-              </p>
-            </div>
+            {t.details.variants.map((v: { title: string; for: string; includes: string }) => (
+              <div class="variant-card">
+                <h4>{v.title}</h4>
+                <p>
+                  <strong>{t.details.forLabel}:</strong> {v.for}<br>
+                  <strong>{t.details.includesLabel}:</strong> {v.includes}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
         <div class="content-sidebar">
           <div class="info-box">
-            <h4>Quick Facts</h4>
+            <h4>{t.sidebar.quickFactsHeading}</h4>
             <ul>
-              <li>Ancient Vishnu protection ritual</li>
-              <li>Mentioned in Vedic scriptures</li>
-              <li>Creates divine protective shield</li>
-              <li>Removes all types of fear</li>
-              <li>Can be performed any day</li>
+              {t.sidebar.quickFacts.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
           <div class="info-box highlight">
-            <h4>Best For</h4>
+            <h4>{t.sidebar.bestForHeading}</h4>
             <ul>
-              <li>Enemy troubles &amp; opposition</li>
-              <li>Legal cases &amp; court matters</li>
-              <li>Black magic &amp; evil eye</li>
-              <li>Nightmares &amp; paranormal issues</li>
-              <li>Accident-prone situations</li>
-              <li>Travel safety</li>
-              <li>Physical threats</li>
-              <li>Phobias &amp; chronic fear</li>
+              {t.sidebar.bestFor.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
@@ -97,70 +80,54 @@ import Layout from '../../layouts/Layout.astro';
   <section class="tradition-section">
     <div class="pooja-container">
       <div class="section-header">
-        <span class="section-label">Divine Arsenal</span>
-        <h2>The Sacred Weapons of Lord Vishnu</h2>
+        <span class="section-label">{t.tradition.label}</span>
+        <h2>{t.tradition.heading}</h2>
       </div>
       <div class="tradition-story">
         <div class="story-image">
-          <img src="/images/Noorum%20Paalum.jpeg" alt="Panjastra Homam fire ritual">
+          <img src="/images/Noorum%20Paalum.jpeg" alt={t.tradition.imageAlt}>
         </div>
         <div class="story-content">
-          <h3>The Living Consciousness of Divine Weapons</h3>
+          <h3>{t.tradition.storyHeading}</h3>
           <p>
-            In Vedic cosmology, Lord Vishnu's weapons are not inanimate objects but highly evolved spiritual entities who have chosen to serve the Lord in this form. The Sudarshana Chakra is described in texts as having been crafted by Vishwakarma from the radiance of the Sun itself, containing the power of twelve million suns. The Panchajanya conch was obtained after Lord Krishna defeated the demon Panchajana who had taken refuge inside it. Each weapon has its own consciousness, mantra, and specific domain of protection.
+            {t.tradition.storyBody1}
           </p>
           <p>
-            The Panchayudha Stotram, an ancient hymn that forms the core of this homam, addresses each weapon as a great sage (mahatma) in service to Vishnu. By invoking these weapons through fire offerings and mantra recitation, the devotee essentially requests these divine beings to extend their protection to them. The weapons respond by creating an energetic shield around the devotee that repels negative forces just as Lord Vishnu's weapons protected him during his incarnations on Earth.
+            {t.tradition.storyBody2}
           </p>
           <div class="scripture-quote">
             <p>
-              &#8220;Those who daily recite this prayer to the five weapons of Lord Vishnu in the morning hours shall be rid of all sorrows and fears. Their sins shall be destroyed and pleasures established. In forest, in war, among enemies, or surrounded by water or fire—if the worried person reads this prayer with unwavering mind, they shall be happy, for this provides all-round protection.&#8221;
+              &#8220;{t.tradition.quote}&#8221;
             </p>
-            <span class="quote-attribution">&#8212; Panchayudha Stotram, Phala Shruti (Benefits Section)</span>
+            <span class="quote-attribution">{t.tradition.quoteAttribution}</span>
           </div>
         </div>
       </div>
 
       <div class="tradition-variants">
-        <h3>Understanding Each Divine Weapon</h3>
-        <div class="variant-detail">
-          <h4>Sudarshana Chakra: The Discus of Cosmic Order</h4>
-          <p>
-            The Sudarshana Chakra is the most powerful of all weapons, with its thousand sharp edges representing the thousand vents through which divine light destroys ignorance and evil. It spins eternally, creating a field of protection that no negative force can penetrate. When invoked in the homam, Sudarshana removes obstacles from all directions, cuts karmic knots, and destroys enemies visible and invisible. It is particularly effective against black magic, curses, and malevolent entities.
-          </p>
-        </div>
-        <div class="variant-detail">
-          <h4>Panchajanya Shankha: The Conch of Victory</h4>
-          <p>
-            The divine conch Panchajanya produces a sound that fills the hearts of devotees with courage while instilling terror in the hearts of enemies and demons. Its pure white radiance, compared to the brilliance of a million moons, represents purity and divine proclamation. When worshipped in the homam, Panchajanya removes all fear, announces the devotee's victories before they occur, and ensures that the devotee's voice is heard and respected in all matters.
-          </p>
-        </div>
-        <div class="variant-detail">
-          <h4>Kaumodaki Gada: The Mace of Strength</h4>
-          <p>
-            Kaumodaki, the golden mace the size of Mount Meru, represents pure concentrated force that crushes all opposition. Made from the bones of the demon Gadha, it symbolizes the transformation of negative energy into divine power. When invoked through fire offerings, Kaumodaki grants physical strength, mental fortitude, and the ability to overcome any opposition. It is especially beneficial for those facing powerful adversaries or seemingly insurmountable challenges.
-          </p>
-        </div>
-        <div class="variant-detail">
-          <h4>Nandaka Sword &amp; Saranga Bow: Precision and Dharma</h4>
-          <p>
-            The sword Nandaka cuts with precision, severing both external enemies and internal negative tendencies like doubt, fear, and attachment. The bow Saranga maintains cosmic balance by releasing arrows that never miss their target. Together in the homam, they ensure that the devotee's actions are both effective and righteous, aligned with dharma. They remove obstacles to success while ensuring the path followed is the correct one.
-          </p>
-        </div>
+        <h3>{t.tradition.variantsHeading}</h3>
+        {t.tradition.variantDetails.map((detail: { title: string; body: string }) => (
+          <div class="variant-detail">
+            <h4>{detail.title}</h4>
+            <p>
+              {detail.body}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="booking-cta-section" id="booking">
     <div class="booking-cta-container">
-      <h2>Book Panjastra Homam</h2>
+      <h2>{t.booking.heading}</h2>
       <p>
-        Ideal for those seeking divine protection from all dangers<br>
-        Can be performed on any day—especially powerful on Ekadashi
+        {t.booking.body1}<br>
+        {t.booking.body2}
       </p>
       <div class="booking-cta-buttons">
-        <a href="/support/pooja-request?homam=Panjastra%20Homam" class="btn-primary-gold btn-large">Enquire Now</a>
-        <a href="tel:+919946373522" class="btn-secondary-outline">Call: +91 9946373522</a>
+        <a href={href('support/pooja-request?homam=Panjastra%20Homam')} class="btn-primary-gold btn-large">{t.booking.ctaEnquire}</a>
+        <a href="tel:+919946373522" class="btn-secondary-outline">{t.booking.ctaCall}</a>
       </div>
     </div>
   </section>

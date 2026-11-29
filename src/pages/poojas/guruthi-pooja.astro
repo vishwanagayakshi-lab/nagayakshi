@@ -1,5 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('poojas-guruthi-pooja', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Maha Guruthi Pooja | Bhadrakali Offering | Nagayakshi Temple">
@@ -7,22 +13,22 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>
     <div class="pooja-hero-content">
-      <span class="pooja-badge">Special Ritual</span>
-      <h1>Maha Guruthi Pooja</h1>
-      <p class="pooja-tagline">Sacred blood-substitute offering to appease Bhadrakali and invoke her supreme fierce protection</p>
+      <span class="pooja-badge">{t.hero.badge}</span>
+      <h1>{t.hero.title}</h1>
+      <p class="pooja-tagline">{t.hero.tagline}</p>
       <div class="pooja-quick-info">
         <div class="quick-info-item">
-          <span class="info-label">Frequency</span>
-          <span class="info-value">On Request</span>
+          <span class="info-label">{t.hero.freqLabel}</span>
+          <span class="info-value">{t.hero.freqValue}</span>
         </div>
         <div class="quick-info-item">
-          <span class="info-label">Duration</span>
-          <span class="info-value">3&#8211;4 hours</span>
+          <span class="info-label">{t.hero.durationLabel}</span>
+          <span class="info-value">{t.hero.durationValue}</span>
         </div>
       </div>
       <div class="hero-ctas">
-        <a href="/support/pooja-request?homam=Maha%20Guruthi%20Pooja" class="btn-primary-gold">Enquire</a>
-        <a href="#details" class="btn-secondary-outline">Learn More</a>
+        <a href={href('support/pooja-request?homam=Maha%20Guruthi%20Pooja')} class="btn-primary-gold">{t.hero.cta}</a>
+        <a href="#details" class="btn-secondary-outline">{t.hero.learnMore}</a>
       </div>
     </div>
   </section>
@@ -31,67 +37,38 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section" id="details">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>What is Maha Guruthi Pooja?</h2>
+        <h2>{t.details.heading}</h2>
       </div>
       <div class="content-grid">
         <div class="content-main">
           <p class="intro-text">
-            Guruthi Pooja is a powerful tantric offering performed primarily for Goddess
-            Bhadrakali&#8212;the fierce, war-ready form of Shakti who protects devotees from
-            evil forces, fulfills fierce wishes, and grants victory over enemies. The ritual
-            uses a sacred red preparation of turmeric and lime as a symbolic blood substitute
-            (guruthi), preserving the spiritual potency of the ancient blood offering while
-            maintaining the compassionate non-violent tradition of this temple.
+            {t.details.intro}
           </p>
-          <h3>The Three Sacred Offerings</h3>
-          <p>Guruthi Pooja encompasses three interlinked forms of worship:</p>
+          <h3>{t.details.threeHeading}</h3>
+          <p>{t.details.threeIntro}</p>
           <div class="variant-cards">
-            <div class="variant-card">
-              <h4>1. Guruthi Tharpanam</h4>
-              <p>
-                <strong>For:</strong> Bhadrakali Preethi (pleasing the fierce Goddess)<br>
-                <strong>Purpose:</strong> Primary red-liquid offering poured into the sacred fire,
-                invoking Kali&#8217;s acceptance and blessings
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>2. Valicha Pattu</h4>
-              <p>
-                <strong>For:</strong> Sung invocation of the Goddess<br>
-                <strong>Purpose:</strong> Traditional ballad recitations that narrate Bhadrakali&#8217;s
-                victories, used to invite her fierce energy into the ritual space
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>3. Kalam Pattu</h4>
-              <p>
-                <strong>For:</strong> Yantra worship of Bhadrakali<br>
-                <strong>Purpose:</strong> Worship of the sacred floor diagram (kalam) drawn in
-                colored powders, through which the deity is invoked in visible form
-              </p>
-            </div>
+            {t.details.offerings.map((o: { title: string; for: string; purpose: string }) => (
+              <div class="variant-card">
+                <h4>{o.title}</h4>
+                <p>
+                  <strong>For:</strong> {o.for}<br>
+                  <strong>Purpose:</strong> {o.purpose}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
         <div class="content-sidebar">
           <div class="info-box">
-            <h4>Quick Facts</h4>
+            <h4>{t.details.factsHeading}</h4>
             <ul>
-              <li>Kerala&#8217;s oldest Tantric offering tradition</li>
-              <li>Performed by Ambotti Thampuran</li>
-              <li>Non-violent blood substitute used</li>
-              <li>Highly effective for protection</li>
-              <li>Can be performed for specific wishes</li>
+              {t.details.facts.map((fact: string) => <li>{fact}</li>)}
             </ul>
           </div>
           <div class="info-box highlight">
-            <h4>Best For</h4>
+            <h4>{t.details.bestForHeading}</h4>
             <ul>
-              <li>Protection from enemies</li>
-              <li>Warding off evil forces</li>
-              <li>Victory in disputes</li>
-              <li>Fierce wish fulfillment</li>
-              <li>Breaking stubborn obstacles</li>
-              <li>Bhadrakali devotees</li>
+              {t.details.bestFor.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
@@ -103,63 +80,45 @@ import Layout from '../../layouts/Layout.astro';
   <section class="tradition-section">
     <div class="pooja-container">
       <div class="section-header">
-        <span class="section-label">Sacred Origins</span>
-        <h2>The Tradition of Maha Guruthi</h2>
+        <span class="section-label">{t.tradition.label}</span>
+        <h2>{t.tradition.heading}</h2>
       </div>
       <div class="tradition-story">
         <div class="story-image">
           <img src="/images/Divine%20connection.jpg" alt="Guruthi ritual preparation">
         </div>
         <div class="story-content">
-          <h3>Bhadrakali&#8217;s Sacred Drink</h3>
+          <h3>{t.tradition.drinkHeading}</h3>
           <p>
-            According to Kerala Tantric tradition, after Bhadrakali slew the demon Darika,
-            she drank his blood to cool her fierce, battle-aroused state. To honor this
-            victory and to invoke the same fierce protective power, devotees have offered
-            blood or its ritual substitute&#8212;the Guruthi&#8212;to the Goddess for centuries.
+            {t.tradition.drinkBody1}
           </p>
           <p>
-            At Sree Pulikkal Vishwanagayakshi Temple, the Guruthi is prepared from a sacred
-            mixture of <strong>turmeric, lime juice, and sacred water</strong>, which turns
-            a vivid red when combined&#8212;symbolizing the blood offering while maintaining
-            the temple&#8217;s commitment to ahimsa (non-violence). This substitute carries
-            the full spiritual potency of the original offering.
+            {t.tradition.drinkBody2}
           </p>
           <div class="scripture-quote">
             <p>
-              &#8220;Bhadrakali, who drank the blood of Darika, accepts the devotee&#8217;s
-              Guruthi as the highest form of surrender. Through this offering, she becomes
-              the protector of the devotee&#8217;s household.&#8221;
+              &#8220;{t.tradition.quote}&#8221;
             </p>
-            <span class="quote-attribution">&#8212; Kerala Tantric Oral Tradition</span>
+            <span class="quote-attribution">{t.tradition.quoteAttribution}</span>
           </div>
         </div>
       </div>
 
       <div class="tradition-variants">
-        <h3>How the Ritual Unfolds</h3>
+        <h3>{t.tradition.unfoldHeading}</h3>
         <div class="variant-detail">
-          <h4>Preparation of the Kalam</h4>
+          <h4>{t.tradition.kalamHeading}</h4>
           <p>
-            The priest begins by drawing the sacred Bhadrakali Kalam&#8212;a detailed floor
-            diagram in colored powders (rice powder, turmeric, charcoal, and vermilion) depicting
-            the Goddess in her fierce form. This kalam becomes the living residence of Bhadrakali
-            during the ritual. Its creation alone takes 1&#8211;2 hours and is accompanied by
-            continuous mantra recitation.
+            {t.tradition.kalamBody}
           </p>
         </div>
         <div class="variant-detail">
-          <h4>The Guruthi Offering</h4>
+          <h4>{t.tradition.offeringHeading}</h4>
           <p>
-            Once the kalam is complete and the Goddess has been invoked through Valicha Pattu
-            (devotional songs), the Guruthi preparation is offered in a large vessel placed
-            before the kalam. The offering is poured ceremonially, with specific mantras, as
-            the priest channels the devotee&#8217;s sankalpa (intention) into the offering.
+            {t.tradition.offeringBody1}
           </p>
           <p>
-            After the offering is accepted, the kalam is dissolved in a specific ritual manner,
-            and the sacred powders are distributed as prasadam. The ritual space is then cleansed
-            and the Goddess is ceremonially bid farewell.
+            {t.tradition.offeringBody2}
           </p>
         </div>
       </div>
@@ -170,51 +129,51 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section audience-section">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>Who Should Perform Guruthi Pooja?</h2>
-        <p class="section-intro">This fierce ritual is especially beneficial for those facing these specific challenges</p>
+        <h2>{t.audience.heading}</h2>
+        <p class="section-intro">{t.audience.intro}</p>
       </div>
       <div class="audience-grid">
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
-          <h3>Protection Seekers</h3>
-          <p>Those who feel under constant attack from enemies, ill-wishers, or negative forces and need a powerful shield of protection.</p>
+          <h3>{t.audience.cards[0].title}</h3>
+          <p>{t.audience.cards[0].body}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <h3>Bhadrakali Devotees</h3>
-          <p>Dedicated devotees of Goddess Bhadrakali seeking to deepen their connection through this most direct and powerful form of offering.</p>
+          <h3>{t.audience.cards[1].title}</h3>
+          <p>{t.audience.cards[1].body}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M9 3v18M15 3v18"/></svg>
           </div>
-          <h3>Victory in Disputes</h3>
-          <p>Those engaged in conflicts, property disputes, or ongoing battles where they seek the Goddess&#8217;s fierce support for a righteous victory.</p>
+          <h3>{t.audience.cards[2].title}</h3>
+          <p>{t.audience.cards[2].body}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </div>
-          <h3>Obstacle Removal</h3>
-          <p>Individuals facing a persistent, seemingly immovable obstacle in life&#8212;career, relationship, or spiritual progress&#8212;that gentler rituals have not resolved.</p>
+          <h3>{t.audience.cards[3].title}</h3>
+          <p>{t.audience.cards[3].body}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
           </div>
-          <h3>Vow Fulfillment</h3>
-          <p>Devotees fulfilling a vow (vrata) made to Bhadrakali during a time of crisis, offering Guruthi as promised in gratitude for prayers answered.</p>
+          <h3>{t.audience.cards[4].title}</h3>
+          <p>{t.audience.cards[4].body}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           </div>
-          <h3>Household Protection</h3>
-          <p>Families seeking to establish Bhadrakali&#8217;s fierce protection over their household, property, and lineage against all forms of harm.</p>
+          <h3>{t.audience.cards[5].title}</h3>
+          <p>{t.audience.cards[5].body}</p>
         </div>
       </div>
     </div>
@@ -225,55 +184,17 @@ import Layout from '../../layouts/Layout.astro';
   <section class="faq-section">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>Frequently Asked Questions</h2>
+        <h2>{t.faq.heading}</h2>
       </div>
       <div class="faq-list">
-        <details class="faq-item">
-          <summary>Is actual blood used in Guruthi Pooja?</summary>
-          <p>
-            No. At Sree Pulikkal Vishwanagayakshi Temple, we follow the ahimsa (non-violent)
-            tradition. The Guruthi is a sacred preparation of turmeric and lime juice which
-            turns red&#8212;symbolizing the blood offering while maintaining complete non-violence.
-            This substitute carries the same spiritual potency as the original offering.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>What is the difference between Guruthi Pooja and Pratyangira Homam?</summary>
-          <p>
-            Guruthi Pooja is specifically for Goddess Bhadrakali and works through the power
-            of her fierce, warrior energy. Pratyangira Homam involves a fire ritual invoking
-            the lion-faced Goddess Pratyangira. Both offer protection, but Guruthi is more
-            suited for devotees of Bhadrakali and for fulfilling specific vows, while
-            Pratyangira Homam is specifically targeted at black magic and enemy afflictions.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>Can women perform Guruthi Pooja?</summary>
-          <p>
-            Yes, women can participate in and benefit from Guruthi Pooja, subject to the
-            standard temple purity protocols. Women should not attend during the menstrual
-            period and for 7 days thereafter. From the 8th day onward, attendance is fully
-            permitted.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>How long does it take to see results?</summary>
-          <p>
-            Many devotees report a sense of immediate relief and mental peace following the
-            ritual. For protection from enemies and dispute resolution, changes typically
-            become visible within 40&#8211;90 days. For severe cases with a specific vow,
-            a follow-up offering may be required if the wish is fulfilled.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>Can I book this for a specific wish or intention?</summary>
-          <p>
-            Yes. Guruthi Pooja is particularly powerful when performed for a specific, clearly
-            stated sankalpa (intention). When booking, share your intention with Ambotti Thampuran
-            so the ritual can be customized with the appropriate mantras and offerings for your
-            specific purpose.
-          </p>
-        </details>
+        {t.faq.items.map((item: { q: string; a: string }) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>
+              {item.a}
+            </p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
@@ -282,8 +203,8 @@ import Layout from '../../layouts/Layout.astro';
   <section class="gallery-section">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>Ritual Gallery</h2>
-        <p class="section-intro">Glimpses of Maha Guruthi Pooja at Sree Pulikkal Vishwanagayakshi Temple</p>
+        <h2>{t.gallery.heading}</h2>
+        <p class="section-intro">{t.gallery.intro}</p>
       </div>
       <div class="gallery-grid">
         <div class="gallery-item">
@@ -302,14 +223,14 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Booking CTA -->
   <section class="booking-cta-section" id="booking">
     <div class="booking-cta-container">
-      <h2>Enquire About Maha Guruthi Pooja</h2>
+      <h2>{t.booking.heading}</h2>
       <p>
-        Schedule on an auspicious date determined by <strong>Ambotti Thampuran</strong><br>
-        Contact us to discuss your intention and confirm the date
+        {t.booking.prefix} <strong>{t.booking.strong}</strong><br>
+        {t.booking.line2}
       </p>
       <div class="booking-cta-buttons">
-        <a href="/support/pooja-request?homam=Maha%20Guruthi%20Pooja" class="btn-primary-gold btn-large">Enquire Now</a>
-        <a href="tel:+919946373522" class="btn-secondary-outline">Call: +91 9946373522</a>
+        <a href={href('support/pooja-request?homam=Maha%20Guruthi%20Pooja')} class="btn-primary-gold btn-large">{t.booking.cta}</a>
+        <a href="tel:+919946373522" class="btn-secondary-outline">{t.booking.call}</a>
       </div>
     </div>
   </section>

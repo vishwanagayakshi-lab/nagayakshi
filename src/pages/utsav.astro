@@ -1,6 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import OfferingForm from '@/components/booking/OfferingForm';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('utsav', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 
 const schedule = [
   {
@@ -142,12 +148,12 @@ const poojaOptions = specialPoojas.map(([name, amount]) => ({
   <section class="utsav-hero">
     <div class="utsav-hero-overlay"></div>
     <div class="utsav-hero-content">
-      <span class="utsav-badge">Annual Grand Festival</span>
-      <h1>Shankarodath Ayilyam<br>Valiya Arattu Mahotsavam 2026</h1>
-      <p class="utsav-tagline">October 26 &#8211; November 2, 2026 &#8212; Sree Pulikkal Vishwanagayakshi Temple</p>
+      <span class="utsav-badge">{t.hero.badge}</span>
+      <h1 set:html={t.hero.title} />
+      <p class="utsav-tagline">{t.hero.tagline}</p>
       <div class="hero-ctas">
-        <a href="#schedule" class="btn-primary-gold">View Full Schedule</a>
-        <a href="#offering-form" class="btn-secondary-outline">Make an Offering</a>
+        <a href="#schedule" class="btn-primary-gold">{t.hero.scheduleCta}</a>
+        <a href="#offering-form" class="btn-secondary-outline">{t.hero.offerCta}</a>
       </div>
     </div>
   </section>
@@ -156,23 +162,15 @@ const poojaOptions = specialPoojas.map(([name, amount]) => ({
   <section class="announce-section">
     <div class="utsav-container">
       <div class="announce-box">
-        <p>Namaskaram,</p>
+        <p>{t.announce.greeting}</p>
+        <p set:html={t.announce.body1} />
         <p>
-          We are happy to inform devotees that the <strong>Shankarodath Ayilyam Valiya Arattu
-          Mahotsavam</strong>, conducted every year at Sree Pulikkal Vishwanagayakshi Temple,
-          Thekkumpuram, Kavilpad, will be held on Monday, 2nd November 2026 (1202 Thulam 16).
+          {t.announce.body2}
         </p>
         <p>
-          The celebration begins with Kodiyettam on October 26th (Thulam 9th) and concludes on
-          November 2nd (Thulam 16th). The Kodiyettam, poojas at the different Kavus, and special
-          poojas at the Nilavara and Machakam are conducted elaborately under the auspicious
-          supervision of the Kshetra Tantri, Brahmasree Shankarodath Ambotti Thampuran.
+          {t.announce.body3}
         </p>
-        <p>
-          It is our humble request that devotees take part in all the special poojas and receive
-          the blessings of the Nagadevis and Nagadevas.
-        </p>
-        <p class="announce-sign">&#8212; Kovilakam Trust</p>
+        <p class="announce-sign">{t.announce.sign}</p>
       </div>
     </div>
   </section>
@@ -181,10 +179,10 @@ const poojaOptions = specialPoojas.map(([name, amount]) => ({
   <section class="annadhanam-section">
     <div class="utsav-container">
       <div class="annadhanam-box">
-        <h3>Annadhanam &#8212; Sacred Offering of Food</h3>
-        <p>11:30 AM on 2nd November 2026</p>
+        <h3>{t.annadhanam.title}</h3>
+        <p>{t.annadhanam.time}</p>
         <p class="annadhanam-sponsor">
-          Sponsored by Nagaraj &amp; Vani Nagaraj, SPAN Technology Services Pvt. Ltd., Coimbatore
+          {t.annadhanam.sponsor}
         </p>
       </div>
     </div>
@@ -194,9 +192,9 @@ const poojaOptions = specialPoojas.map(([name, amount]) => ({
   <section class="schedule-section" id="schedule">
     <div class="utsav-container">
       <div class="section-header">
-        <span class="section-label">Nine Sacred Days</span>
-        <h2>Festival Schedule</h2>
-        <p class="section-intro">October 26 &#8211; November 2, 2026</p>
+        <span class="section-label">{t.schedule.label}</span>
+        <h2>{t.schedule.title}</h2>
+        <p class="section-intro">{t.schedule.intro}</p>
       </div>
       <div class="schedule-list">
         {schedule.map((day) => (
@@ -212,8 +210,7 @@ const poojaOptions = specialPoojas.map(([name, amount]) => ({
         ))}
       </div>
       <p class="schedule-note">
-        Nadathurappu resumes November 9th (Thulam 23); regular Nithyapooja resumes November 10th (Thulam 24).
-        The Trust has full authority to make changes to the programme.
+        {t.schedule.note}
       </p>
     </div>
   </section>
@@ -222,8 +219,8 @@ const poojaOptions = specialPoojas.map(([name, amount]) => ({
   <section class="culture-section">
     <div class="utsav-container">
       <div class="section-header">
-        <span class="section-label">Shankarodath Nagasandhya</span>
-        <h2>Cultural Programmes</h2>
+        <span class="section-label">{t.culture.label}</span>
+        <h2>{t.culture.title}</h2>
       </div>
       <div class="culture-grid">
         {culturalProgrammes.map((day) => (
@@ -242,14 +239,14 @@ const poojaOptions = specialPoojas.map(([name, amount]) => ({
   <section class="offerings-section" id="offerings">
     <div class="utsav-container">
       <div class="section-header">
-        <span class="section-label">Vazhipaadukal</span>
-        <h2>Special Poojas &amp; Offerings</h2>
-        <p class="section-intro">Sponsor a special pooja during the Mahotsavam</p>
+        <span class="section-label">{t.offerings.label}</span>
+        <h2>{t.offerings.title}</h2>
+        <p class="section-intro">{t.offerings.intro}</p>
       </div>
       <div class="price-table">
         <div class="price-table-header">
-          <span>Pooja</span>
-          <span>Amount (&#8377;)</span>
+          <span>{t.offerings.poojaHeader}</span>
+          <span>{t.offerings.amountHeader}</span>
         </div>
         {specialPoojas.map(([name, amount]) => (
           <div class="price-row">
@@ -265,20 +262,19 @@ const poojaOptions = specialPoojas.map(([name, amount]) => ({
   <section class="payment-section" id="offering-form">
     <div class="utsav-container payment-container">
       <div class="payment-intro">
-        <h2>Make an Offering</h2>
+        <h2>{t.payment.title}</h2>
         <p>
-          Select a pooja and fill in your details below&#8212;this information is used for your
-          sankalpa and payment receipt.
+          {t.payment.text}
         </p>
       </div>
 
       <OfferingForm mode="utsav" poojaOptions={poojaOptions} client:load />
 
       <div class="bank-details-box">
-        <h4>Prefer Bank Transfer?</h4>
-        <p>Account No: 120024145263 &#183; IFSC Code: CNRB0014460 &#183; Bank: Canara Bank, Branch: Puthur</p>
+        <h4>{t.payment.bankTitle}</h4>
+        <p>{t.payment.bankDetails}</p>
         <p class="payment-note">
-          For enquiries and to arrange offerings: +91 99463 73522 &#183; +91 89213 32023 &#183; 0491 2552910
+          {t.payment.bankNote}
         </p>
       </div>
     </div>
@@ -289,11 +285,11 @@ const poojaOptions = specialPoojas.map(([name, amount]) => ({
   <!-- Visit -->
   <section class="utsav-cta-section">
     <div class="utsav-cta-container">
-      <h2>Join Us for the Mahotsavam</h2>
-      <p>Shankarodath Kovilakam, Thekkumpuram, Kavilpad, Olavakkode, Palakkad &#8211; 678012, Kerala</p>
+      <h2>{t.cta.title}</h2>
+      <p>{t.cta.address}</p>
       <div class="utsav-cta-buttons">
-        <a href="/visit" class="btn-primary-gold">Plan Your Visit</a>
-        <a href="tel:+919946373522" class="btn-secondary-outline">Call: +91 99463 73522</a>
+        <a href={href('visit')} class="btn-primary-gold">{t.cta.visit}</a>
+        <a href="tel:+919946373522" class="btn-secondary-outline">{t.cta.call}</a>
       </div>
     </div>
   </section>

@@ -1,5 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../../i18n/pageMessages';
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('poojas-pratyangira-homam', locale);
+const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
 <Layout title="Maha Pratyangira Homam | Protection Ritual | Nagayakshi Temple">
@@ -7,22 +13,22 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>
     <div class="pooja-hero-content">
-      <span class="pooja-badge">Special Event</span>
-      <h1>Maha Pratyangira Homam</h1>
-      <p class="pooja-tagline">Sacred fire ritual invoking the supreme fierce Goddess Maha Pratyangira to destroy all negative forces and protect devotees</p>
+      <span class="pooja-badge">{t.hero.badge}</span>
+      <h1>{t.hero.title}</h1>
+      <p class="pooja-tagline">{t.hero.tagline}</p>
       <div class="pooja-quick-info">
         <div class="quick-info-item">
-          <span class="info-label">Frequency</span>
-          <span class="info-value">As Needed</span>
+          <span class="info-label">{t.hero.freqLabel}</span>
+          <span class="info-value">{t.hero.freqValue}</span>
         </div>
         <div class="quick-info-item">
-          <span class="info-label">Duration</span>
-          <span class="info-value">4&#8211;5 hours</span>
+          <span class="info-label">{t.hero.durationLabel}</span>
+          <span class="info-value">{t.hero.durationValue}</span>
         </div>
       </div>
       <div class="hero-ctas">
-        <a href="/support/pooja-request?homam=Maha%20Pratyangira%20Homam" class="btn-primary-gold">Enquire</a>
-        <a href="#details" class="btn-secondary-outline">Learn More</a>
+        <a href={href('support/pooja-request?homam=Maha%20Pratyangira%20Homam')} class="btn-primary-gold">{t.hero.ctaEnquire}</a>
+        <a href="#details" class="btn-secondary-outline">{t.hero.ctaLearnMore}</a>
       </div>
     </div>
   </section>
@@ -31,65 +37,38 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section" id="details">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>What is Maha Pratyangira Homam?</h2>
+        <h2>{t.details.heading}</h2>
       </div>
       <div class="content-grid">
         <div class="content-main">
           <p class="intro-text">
-            Pratyangira Homam is an extraordinarily powerful fire ritual performed to invoke
-            Goddess Pratyangira&#8212;the fierce, lion-faced form of Shakti who destroys all
-            forms of negative energy, black magic, evil eye, and enemy afflictions. This homam
-            is among the most potent protective rituals in the Tantric tradition, capable of
-            reversing curses and neutralizing even the most deeply rooted negative influences.
+            {t.details.introText}
           </p>
-          <h3>Three Dimensions of Protection</h3>
-          <p>The homam addresses three distinct sources of negative influence:</p>
+          <h3>{t.details.dimensionsHeading}</h3>
+          <p>{t.details.dimensionsIntro}</p>
           <div class="variant-cards">
-            <div class="variant-card">
-              <h4>1. Abhichara Nivarana</h4>
-              <p>
-                <strong>For:</strong> Black magic &amp; tantric attacks<br>
-                <strong>Purpose:</strong> To neutralize spells, hexes, and dark tantric workings
-                directed against the devotee or their family
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>2. Drishti Dosha Removal</h4>
-              <p>
-                <strong>For:</strong> Evil eye &amp; negative gaze<br>
-                <strong>Purpose:</strong> To cleanse the aura of harmful energies cast through
-                jealousy, envy, or ill-will from others
-              </p>
-            </div>
-            <div class="variant-card">
-              <h4>3. Shatru Nashana</h4>
-              <p>
-                <strong>For:</strong> Enemy afflictions &amp; legal matters<br>
-                <strong>Purpose:</strong> To protect against enemies, false accusations, court cases,
-                and those who seek to cause harm
-              </p>
-            </div>
+            {t.details.variants.map((v: { title: string; for: string; purpose: string }) => (
+              <div class="variant-card">
+                <h4>{v.title}</h4>
+                <p>
+                  <strong>{t.details.forLabel}:</strong> {v.for}<br>
+                  <strong>{t.details.purposeLabel}:</strong> {v.purpose}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
         <div class="content-sidebar">
           <div class="info-box">
-            <h4>Quick Facts</h4>
+            <h4>{t.sidebar.quickFactsHeading}</h4>
             <ul>
-              <li>One of the most powerful protective rituals</li>
-              <li>Performed on auspicious occasions</li>
-              <li>Requires strict purity observances</li>
-              <li>Conducted by Ambotti Thampuran</li>
+              {t.sidebar.quickFacts.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
           <div class="info-box highlight">
-            <h4>Best For</h4>
+            <h4>{t.sidebar.bestForHeading}</h4>
             <ul>
-              <li>Black magic &amp; evil eye victims</li>
-              <li>Court case &amp; legal trouble</li>
-              <li>Enemies causing harm</li>
-              <li>Unexplained chronic misfortune</li>
-              <li>Business failure &amp; loss</li>
-              <li>Family under dark influence</li>
+              {t.sidebar.bestFor.map((item: string) => <li>{item}</li>)}
             </ul>
           </div>
         </div>
@@ -101,62 +80,45 @@ import Layout from '../../layouts/Layout.astro';
   <section class="tradition-section">
     <div class="pooja-container">
       <div class="section-header">
-        <span class="section-label">Sacred Origins</span>
-        <h2>The Tradition of Maha Pratyangira</h2>
+        <span class="section-label">{t.tradition.label}</span>
+        <h2>{t.tradition.heading}</h2>
       </div>
       <div class="tradition-story">
         <div class="story-image">
-          <img src="/images/Mahaprathyangari%20homam3.jpeg" alt="Maha Pratyangira Homam priest performing ritual">
+          <img src="/images/Mahaprathyangari%20homam3.jpeg" alt={t.tradition.imageAlt}>
         </div>
         <div class="story-content">
-          <h3>The Fierce Protector Goddess</h3>
+          <h3>{t.tradition.storyHeading}</h3>
           <p>
-            Goddess Maha Pratyangira is described in the Atharva Veda and Tantric scriptures as
-            a form of supreme Shakti with a lion&#8217;s head and human body, blazing with
-            thousand-armed radiance. She is said to have emerged when Lord Shiva took the
-            form of Sharabha to subdue Narasimha, and Pratyangira arose from this cosmic
-            encounter as the most powerful anti-dark force in creation.
+            {t.tradition.storyBody1}
           </p>
           <p>
-            At Sree Pulikkal Vishwanagayakshi Temple, the Pratyangira Homam is performed
-            in the tradition of <strong>Kerala Tantra Shastra</strong>, combining the power
-            of the Naga deities with the fierce energy of Pratyangira for maximum protective
-            efficacy. The combination makes this one of the most effective remedies available
-            in this region.
+            {t.tradition.storyBody2Pre} <strong>{t.tradition.storyBody2Strong}</strong>{t.tradition.storyBody2Post}
           </p>
           <div class="scripture-quote">
             <p>
-              &#8220;She who is Pratyangira destroys all abhichara&#8212;all black arts directed
-              against the devotee. There is no dark force that can withstand her lion&#8217;s roar.&#8221;
+              &#8220;{t.tradition.quote}&#8221;
             </p>
-            <span class="quote-attribution">&#8212; Atharvana Veda, Tantric Commentary</span>
+            <span class="quote-attribution">{t.tradition.quoteAttribution}</span>
           </div>
         </div>
       </div>
 
       <div class="tradition-variants">
-        <h3>The Homam Process</h3>
+        <h3>{t.tradition.processHeading}</h3>
         <div class="variant-detail">
-          <h4>Sankalpa &amp; Purification</h4>
+          <h4>{t.tradition.processSteps[0].title}</h4>
           <p>
-            The homam begins with a detailed sankalpa (sacred intention-setting) where the
-            priest takes the devotee&#8217;s full name, nakshatra, gotra, and the specific
-            affliction to be addressed. The ritual space is purified using sacred ash, turmeric
-            water, and Naga mantras to create a protected ceremonial field.
+            {t.tradition.processSteps[0].body}
           </p>
         </div>
         <div class="variant-detail">
-          <h4>The Sacred Fire Ritual</h4>
+          <h4>{t.tradition.processSteps[1].title}</h4>
           <p>
-            The fire pit (kunda) is consecrated with 108 names of Pratyangira while specific
-            oblations&#8212;including sesame, black mustard, turmeric, and sacred herbs&#8212;are
-            offered into the fire with each mantra. The priest performs 1,008 to 10,008 ahutis
-            (fire offerings) depending on the severity of the affliction, calling upon Pratyangira
-            to absorb and destroy all negative forces.
+            {t.tradition.processSteps[1].body1}
           </p>
           <p>
-            The ritual concludes with a protective kavacham (armor) being recited over the
-            devotee, and sacred ash from the homam is given as prasadam for continued protection.
+            {t.tradition.processSteps[1].body2}
           </p>
         </div>
       </div>
@@ -167,51 +129,51 @@ import Layout from '../../layouts/Layout.astro';
   <section class="pooja-section audience-section">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>Who Should Perform Pratyangira Homam?</h2>
-        <p class="section-intro">This powerful ritual is especially beneficial for those facing these specific situations</p>
+        <h2>{t.audience.heading}</h2>
+        <p class="section-intro">{t.audience.intro}</p>
       </div>
       <div class="audience-grid">
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
-          <h3>Black Magic Victims</h3>
-          <p>Those experiencing sudden, unexplained misfortune that began after conflicts with specific people or visits to certain places.</p>
+          <h3>{t.audience.cards[0].title}</h3>
+          <p>{t.audience.cards[0].body}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
           </div>
-          <h3>Evil Eye Afflicted</h3>
-          <p>Individuals or families who feel they are subject to Drishti (evil eye) from envious people, causing health or prosperity issues.</p>
+          <h3>{t.audience.cards[1].title}</h3>
+          <p>{t.audience.cards[1].body}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M9 3v18M15 3v18"/></svg>
           </div>
-          <h3>Legal &amp; Court Troubles</h3>
-          <p>Those entangled in prolonged legal cases, false accusations, or disputes that seem to inexplicably drag on despite rightful cause.</p>
+          <h3>{t.audience.cards[2].title}</h3>
+          <p>{t.audience.cards[2].body}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
           </div>
-          <h3>Business Failure</h3>
-          <p>Entrepreneurs experiencing repeated business collapses, broken partnerships, or financial disasters despite sincere efforts.</p>
+          <h3>{t.audience.cards[3].title}</h3>
+          <p>{t.audience.cards[3].body}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <h3>Family Under Dark Influence</h3>
-          <p>Families where multiple members face simultaneous misfortunes&#8212;accidents, illness, relationship breakdowns&#8212;suggesting a household-level negative influence.</p>
+          <h3>{t.audience.cards[4].title}</h3>
+          <p>{t.audience.cards[4].body}</p>
         </div>
         <div class="audience-card">
           <div class="audience-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
           </div>
-          <h3>Psychic Disturbances</h3>
-          <p>Individuals experiencing recurring nightmares, unexplained fears, disturbed sleep, or a sense of being followed or watched by negative presences.</p>
+          <h3>{t.audience.cards[5].title}</h3>
+          <p>{t.audience.cards[5].body}</p>
         </div>
       </div>
     </div>
@@ -222,55 +184,24 @@ import Layout from '../../layouts/Layout.astro';
   <section class="faq-section">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>Frequently Asked Questions</h2>
+        <h2>{t.faq.heading}</h2>
       </div>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>How do I know if I need Pratyangira Homam?</summary>
+          <summary>{t.faq.items[0].q}</summary>
           <p>
-            If you are experiencing sudden, unexplained misfortune; recurring nightmares or
-            disturbed sleep; failing health despite medical treatment; business collapses;
-            or if troubles started after a conflict with a specific person&#8212;these can
-            be signs of negative influence. Rather than guessing, go through the
-            <a href="/muttu">Muttu process</a>, where Ambotti Thampuran identifies the
-            specific affliction and advises accordingly.
+            {t.faq.items[0].aPre}
+            <a href={href('muttu')}>{t.faq.items[0].aLinkText}</a>{t.faq.items[0].aPost}
           </p>
         </details>
-        <details class="faq-item">
-          <summary>Can I perform this homam as a preventive measure?</summary>
-          <p>
-            Yes. Many devotees perform Pratyangira Homam once a year as a spiritual
-            &#8220;cleanse&#8221; to remove accumulated negative energies and strengthen
-            their protective aura, even without specific afflictions. It is accessible as a
-            regular protective practice throughout the year.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>Do I need to be present in person?</summary>
-          <p>
-            While physical presence is always preferred and more effective, the homam can
-            be performed on your behalf with your name, nakshatra, and gotra. Sacred ash
-            (vibhuti) and other prasadam will be dispatched to your address after the ritual.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>How many sessions are needed?</summary>
-          <p>
-            This is entirely individual&#8212;there's no fixed number that applies to everyone.
-            Devotees are advised to go through the Muttu process first, which reveals the
-            specific nature and depth of the affliction and allows Ambotti Thampuran to
-            recommend the right course accordingly.
-          </p>
-        </details>
-        <details class="faq-item">
-          <summary>What preparations should I make before attending?</summary>
-          <p>
-            Observe all temple protocols: no alcohol, no non-vegetarian food on the day,
-            maintain purity guidelines. Wear traditional attire if attending in person.
-            Bring details of your nakshatra and gotra. Arrive with a clear intention of
-            what you wish to be protected from or resolved.
-          </p>
-        </details>
+        {t.faq.items.slice(1).map((item: { q: string; a: string }) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>
+              {item.a}
+            </p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
@@ -279,21 +210,21 @@ import Layout from '../../layouts/Layout.astro';
   <section class="gallery-section">
     <div class="pooja-container">
       <div class="section-header">
-        <h2>Ritual Gallery</h2>
-        <p class="section-intro">Glimpses of Maha Pratyangira Homam at Sree Pulikkal Vishwanagayakshi Temple</p>
+        <h2>{t.gallery.heading}</h2>
+        <p class="section-intro">{t.gallery.intro}</p>
       </div>
       <div class="gallery-grid">
         <div class="gallery-item">
-          <img src="/images/Mahaprathyangari%20homam1.jpeg" alt="Maha Pratyangira Homam ritual fire">
+          <img src="/images/Mahaprathyangari%20homam1.jpeg" alt={t.gallery.alts[0]}>
         </div>
         <div class="gallery-item">
-          <img src="/images/Mahaprathyangari%20homam2.jpeg" alt="Maha Pratyangira Homam sacred offerings">
+          <img src="/images/Mahaprathyangari%20homam2.jpeg" alt={t.gallery.alts[1]}>
         </div>
         <div class="gallery-item">
-          <img src="/images/Mahaprathyangari%20homam3.jpeg" alt="Maha Pratyangira Homam priest performing ritual">
+          <img src="/images/Mahaprathyangari%20homam3.jpeg" alt={t.gallery.alts[2]}>
         </div>
         <div class="gallery-item">
-          <img src="/images/Mahaprathyangari%20homam4.jpeg" alt="Maha Pratyangira Homam ceremony">
+          <img src="/images/Mahaprathyangari%20homam4.jpeg" alt={t.gallery.alts[3]}>
         </div>
       </div>
     </div>
@@ -302,14 +233,14 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Booking CTA -->
   <section class="booking-cta-section" id="booking">
     <div class="booking-cta-container">
-      <h2>Enquire About Maha Pratyangira Homam</h2>
+      <h2>{t.booking.heading}</h2>
       <p>
-        <strong>Contact us for the upcoming date</strong><br>
-        Reach out early to confirm your place
+        <strong>{t.booking.body1}</strong><br>
+        {t.booking.body2}
       </p>
       <div class="booking-cta-buttons">
-        <a href="/support/pooja-request?homam=Maha%20Pratyangira%20Homam" class="btn-primary-gold btn-large">Enquire Now</a>
-        <a href="tel:+919946373522" class="btn-secondary-outline">Call: +91 9946373522</a>
+        <a href={href('support/pooja-request?homam=Maha%20Pratyangira%20Homam')} class="btn-primary-gold btn-large">{t.booking.ctaEnquire}</a>
+        <a href="tel:+919946373522" class="btn-secondary-outline">{t.booking.ctaCall}</a>
       </div>
     </div>
   </section>

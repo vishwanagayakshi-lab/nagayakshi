@@ -1,0 +1,71 @@
+{
+  "hero": {
+    "badge": "Universal Success Ritual",
+    "title": "Sarvaishwarya Karyasiddhi Puja",
+    "tagline": "The comprehensive Vedic ceremony for accomplishing all tasks, removing obstacles, and achieving complete success in every sphere of life",
+    "freqLabel": "Frequency",
+    "freqValue": "As Needed",
+    "durationLabel": "Duration",
+    "durationValue": "Half Day",
+    "ctaEnquire": "Enquire",
+    "ctaLearnMore": "Learn More"
+  },
+  "details": {
+    "heading": "What is Sarvaishwarya Karyasiddhi Puja?",
+    "introText": "Sarvaishwarya Karyasiddhi Puja—the \"Ritual for the Accomplishment of All Tasks\"—is one of the most powerful and comprehensive ceremonies in Vedic tradition. This multi-deity puja invokes the combined blessings of Lord Ganesha, Goddess Lakshmi, Lord Vishnu, Goddess Durga, Lord Hanuman, and the Navagrahas (nine planets) to create an unstoppable force of divine support for the devotee's endeavors. Whether facing business challenges, career obstacles, relationship difficulties, or health concerns, this puja addresses all blockages simultaneously and opens the pathway to complete success.",
+    "powersHeading": "The Seven Divine Powers Invoked",
+    "powersBody": "The genius of Sarvaishwarya Karyasiddhi Puja lies in its comprehensive approach to success. Each deity governs a specific aspect of achievement: Ganesha removes all obstacles and grants auspicious beginnings, Lakshmi bestows wealth and material prosperity, Vishnu provides sustenance and protection of gains, Durga grants courage and victory over adversaries, Hanuman removes fear and grants physical and mental strength, while the Navagrahas are pacified to ensure favorable cosmic timing. Together, these seven divine forces create perfect conditions for the manifestation of all desires.",
+    "forLabel": "For",
+    "includesLabel": "Includes",
+    "variants": [
+      { "title": "1. Standard Sarvaishwarya Karyasiddhi Puja", "for": "General success in all endeavors", "includes": "Complete puja to all seven deity groups, 1,008 mantra repetitions for each deity, yantra worship, and homam with sacred offerings" },
+      { "title": "2. Business & Career Focused Variant", "for": "Professional success and wealth accumulation", "includes": "Extended Lakshmi and Ganesha worship, specialized mantras for business growth, and offerings specifically chosen for financial prosperity" },
+      { "title": "3. Comprehensive Life Transformation", "for": "Major life changes and holistic success", "includes": "Three-day extended ceremony with 21,000 mantra repetitions per deity, fire homam each day, and consecration of protective yantras" }
+    ]
+  },
+  "sidebar": {
+    "quickFactsHeading": "Quick Facts",
+    "quickFacts": [
+      "Invokes seven deity groups",
+      "Addresses all life obstacles",
+      "Can be performed any auspicious day",
+      "Suitable for individuals and families",
+      "Highly customizable to specific goals"
+    ],
+    "bestForHeading": "Best For",
+    "bestFor": [
+      "Starting new ventures",
+      "Breaking career plateaus",
+      "Financial difficulties",
+      "Repeated failures",
+      "Legal & court matters",
+      "Exam & interview success",
+      "Marriage proposals",
+      "Property acquisition"
+    ]
+  },
+  "tradition": {
+    "label": "Ancient Wisdom",
+    "heading": "The Vedic Science of Universal Success",
+    "imageAlt": "Sarvaishwarya Karyasiddhi Puja ceremony",
+    "storyHeading": "The Philosophy of Comprehensive Divine Support",
+    "storyBody1": "Vedic wisdom teaches that success in any endeavor requires the alignment of multiple cosmic forces. A business may fail not only due to lack of resources (Lakshmi's domain) but also due to poor timing (Navagrahas), hidden obstacles (Ganesha's realm), or lack of courage to execute (Hanuman and Durga's sphere). The Sarvaishwarya Karyasiddhi Puja recognizes this multidimensional nature of success and systematically addresses each requirement through targeted deity worship.",
+    "storyBody2": "The ancient Tantric texts describe this puja as creating a \"divine council\" on behalf of the devotee. Just as a successful king surrounds himself with expert ministers handling different portfolios, the devotee who performs this puja assembles a celestial team of divine forces, each contributing their unique power to ensure the devotee's complete success. The synergy created by these combined blessings far exceeds the sum of individual deity worship.",
+    "quote": "When all deities are worshipped together with proper devotion and offerings, their combined grace becomes an irresistible force that sweeps away all obstacles like a mighty river in flood. No task becomes impossible for such a devotee.",
+    "quoteAttribution": "— Mantra Shastra, Chapter on Combined Deity Worship",
+    "variantsHeading": "Understanding the Seven Divine Forces",
+    "variantDetails": [
+      { "title": "Lord Ganesha: The Obstacle Remover", "body": "As Vighnaharta, Lord Ganesha is always worshipped first to clear the path of all impediments. His worship in Sarvaishwarya Karyasiddhi Puja ensures that no hidden obstacles sabotage the devotee's efforts. Whether internal blocks (fear, doubt, procrastination) or external barriers (bureaucratic delays, unexpected problems), Ganesha's grace systematically eliminates all hindrances to success." },
+      { "title": "Goddess Lakshmi & Lord Vishnu: Wealth and Preservation", "body": "Lakshmi brings wealth, prosperity, and material resources needed for any endeavor. But wealth without protection is fleeting—hence Lord Vishnu, her consort, is worshipped to preserve and multiply gains. Together they ensure not just temporary success but sustainable, growing prosperity that benefits the devotee and their family for generations." },
+      { "title": "Goddess Durga & Lord Hanuman: Victory and Strength", "body": "Durga, the warrior goddess, grants the courage to face challenges and the power to overcome adversaries—whether human competitors, negative forces, or one's own limiting beliefs. Hanuman complements this by providing unwavering mental strength, physical vitality, and the devotion needed to persist through difficulties. Their combined blessings make the devotee invincible in pursuit of their goals." },
+      { "title": "Navagrahas: Cosmic Timing and Favorable Destiny", "body": "Even with all divine support, success requires proper timing. The Navagraha puja within this ceremony pacifies malefic planetary influences and strengthens beneficial planets in the devotee's horoscope. This ensures that cosmic timing aligns with the devotee's efforts, turning even challenging planetary periods into opportunities for growth and achievement." }
+    ]
+  },
+  "booking": {
+    "heading": "Book Sarvaishwarya Karyasiddhi Puja",
+    "body1": "Performed on auspicious tithis for maximum effectiveness",
+    "body2": "Customizable to your specific goals and requirements",
+    "ctaEnquire": "Enquire Now",
+    "ctaCall": "Call: +91 9946373522"
+  }
+}
