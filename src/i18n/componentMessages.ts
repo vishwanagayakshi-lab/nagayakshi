@@ -45,6 +45,10 @@ export const NAV: Record<string, NavMessages> = {
     poojas: "ಪೂಜೆಗಳು", muttu: "ಮುಟ್ಟು", thampuran: "ತಂಪುರಾನ್", more: "ಇನ್ನಷ್ಟು",
     about: "ನಮ್ಮ ಬಗ್ಗೆ", visit: "ಭೇಟಿ", protocols: "ನಿಯಮಗಳು", poojaRequest: "ಪೂಜಾ ಮನವಿ",
   },
+  hi: {
+    poojas: "पूजाएं", muttu: "मुट्टू", thampuran: "तंपुरान्", more: "अधिक",
+    about: "हमारे बारे में", visit: "दर्शन", protocols: "नियम", poojaRequest: "पूजा हेतु निवेदन",
+  },
 };
 
 export const FOOTER: Record<string, FooterMessages> = {
@@ -107,6 +111,18 @@ export const FOOTER: Record<string, FooterMessages> = {
     morning: "ಬೆಳಿಗ್ಗೆ",
     evening: "ಸಂಜೆ",
     rightsReserved: "ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.",
+  },
+  hi: {
+    aboutText: "विश्वनागयक्षी, नागराज और सर्पयक्षी को समर्पित पवित्र नाग आराधना मंदिर। अंबोट्टि तंपुरान् के मार्गदर्शन में नाग दोष के लिए प्रामाणिक वैदिक उपाय प्रदान करते हैं।",
+    quickLinksHeading: "मुख्य लिंक",
+    quickLinks: { about: "मंदिर के बारे में", poojas: "पूजाएं एवं होम", thampuran: "अंबोट्टि तंपुरान्", protocols: "मंदिर के नियम", visit: "दर्शन हेतु पधारें" },
+    servicesHeading: "पूजा सेवाएं",
+    services: { ayilyam: "आश्लेषा (आयिल्यम) पूजा", kalaSarpaBali: "कालसर्प बलि", navagrahaHomam: "नवग्रह होम", muttu: "मुट्टू" },
+    contactHeading: "संपर्क करें",
+    darshanTimingsLabel: "दर्शन समय:",
+    morning: "प्रातः",
+    evening: "सायं",
+    rightsReserved: "सर्वाधिकार सुरक्षित।",
   },
 };
 

@@ -1,6 +1,6 @@
 // src/i18n/locales.ts
 
-export const LOCALES = ["en", "ml", "ta", "te", "kn"] as const;
+export const LOCALES = ["en", "ml", "ta", "te", "kn", "hi"] as const;
 
 export type Locale = typeof LOCALES[number];
 
@@ -12,6 +12,7 @@ export const LABELS: Record<Locale, string> = {
   ta: "தமிழ்",
   te: "తెలుగు",
   kn: "ಕನ್ನಡ",
+  hi: "हिन्दी",
 };
 
 // Pages that have real per-locale translation JSON (src/i18n/pages/*.{locale}.json)

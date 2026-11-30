@@ -7,7 +7,8 @@ import { tNav } from '../i18n/componentMessages';
 const locale = Astro.currentLocale ?? 'en';
 const t = tNav(locale);
 
-const strippedPath = Astro.url.pathname.replace(/^\/(ml|ta|te|kn)(\/|$)/, '/');
+const localePrefixPattern = LOCALES.filter((l) => l !== 'en').join('|');
+const strippedPath = Astro.url.pathname.replace(new RegExp(`^/(${localePrefixPattern})(/|$)`), '/');
 const pagePath = strippedPath === '/' ? '' : strippedPath.replace(/^\//, '');
 
 const href = (path: string) => getRelativeLocaleUrl(locale, path);
