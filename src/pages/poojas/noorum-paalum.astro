@@ -2,13 +2,15 @@
 import Layout from '../../layouts/Layout.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { tPage } from '../../i18n/pageMessages';
+import { pageMeta } from '../../i18n/seo';
 
 const locale = Astro.currentLocale ?? 'en';
 const t = tPage('poojas-noorum-paalum', locale);
+const { title: seoTitle, description: seoDescription } = pageMeta(locale, t);
 const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
-<Layout title="Noorum Paalum | Classic Naga Offering | Nagayakshi Temple">
+<Layout title={seoTitle} description={seoDescription}>
 
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>

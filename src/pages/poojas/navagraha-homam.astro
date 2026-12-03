@@ -2,15 +2,17 @@
 import Layout from '../../layouts/Layout.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { tPage } from '../../i18n/pageMessages';
+import { pageMeta } from '../../i18n/seo';
 
 const locale = Astro.currentLocale ?? 'en';
 const t = tPage('poojas-navagraha-homam', locale);
+const { title: seoTitle, description: seoDescription } = pageMeta(locale, t);
 const href = (path: string) => getRelativeLocaleUrl(locale, path);
 const bookingHref = href('poojas/navagraha-homam-booking');
 const lastFaqHtml = t.faq.items[4].a.replace('__BOOKING_LINK__', bookingHref);
 ---
 
-<Layout title="Navagraha Homam | Planetary Remedy | Nagayakshi Temple">
+<Layout title={seoTitle} description={seoDescription}>
 
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>

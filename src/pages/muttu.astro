@@ -2,13 +2,15 @@
 import Layout from '../layouts/Layout.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { tPage } from '../i18n/pageMessages';
+import { pageMeta } from '../i18n/seo';
 
 const locale = Astro.currentLocale ?? 'en';
 const t = tPage('muttu', locale);
+const { title: seoTitle, description: seoDescription } = pageMeta(locale, t);
 const href = (path: string) => getRelativeLocaleUrl(locale, path);
 ---
 
-<Layout title="Muttu Offerings | Sree Vishwanagayakshi Temple">
+<Layout title={seoTitle} description={seoDescription}>
 
   <!-- Hero -->
   <section class="muttu-hero" style="background: linear-gradient(135deg, rgba(82,14,9,0.88) 0%, rgba(122,25,18,0.80) 100%), url('/images/Payasa%20Bali.jpg') center/cover no-repeat;">

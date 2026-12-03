@@ -1,12 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { tPage } from '../i18n/pageMessages';
+import { pageMeta } from '../i18n/seo';
 
 const locale = Astro.currentLocale ?? 'en';
 const t = tPage('ambotti-thampuran', locale);
+const { title: seoTitle, description: seoDescription } = pageMeta(locale, t);
 ---
 
-<Layout title="Ambotti Thampuran | Temple Administrator | Nagayakshi Temple">
+<Layout title={seoTitle} description={seoDescription}>
 
   <!-- Hero -->
   <section class="thampuran-hero">
