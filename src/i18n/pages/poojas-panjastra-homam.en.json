@@ -8,7 +8,9 @@
     "durationLabel": "Duration",
     "durationValue": "3–4 Hours",
     "ctaEnquire": "Enquire",
-    "ctaLearnMore": "Learn More"
+    "ctaLearnMore": "Learn More",
+    "priceLabel": "Amount",
+    "priceValue": "On Request"
   },
   "details": {
     "heading": "What is Panjastra Homam?",
@@ -18,9 +20,21 @@
     "forLabel": "For",
     "includesLabel": "Includes",
     "variants": [
-      { "title": "1. Standard Panjastra Homam", "for": "General protection and fear removal", "includes": "Fire offerings to all five weapons, recitation of Panchayudha Stotram 108 times, and protective prasadam blessing" },
-      { "title": "2. Enemy Removal Variant", "for": "Protection from known enemies and adversaries", "includes": "Extended Sudarshana and Nandaka worship with special mantras for destroying opposition and ensuring victory in conflicts" },
-      { "title": "3. Complete Protection Package", "for": "Comprehensive life protection and removal of all fears", "includes": "Three-day homam with 1,008 mantra repetitions per weapon per day, consecration of protective amulets, and ongoing divine armor" }
+      {
+        "title": "1. Standard Panjastra Homam",
+        "for": "General protection and fear removal",
+        "includes": "Fire offerings to all five weapons, recitation of Panchayudha Stotram 108 times, and protective prasadam blessing"
+      },
+      {
+        "title": "2. Enemy Removal Variant",
+        "for": "Protection from known enemies and adversaries",
+        "includes": "Extended Sudarshana and Nandaka worship with special mantras for destroying opposition and ensuring victory in conflicts"
+      },
+      {
+        "title": "3. Complete Protection Package",
+        "for": "Comprehensive life protection and removal of all fears",
+        "includes": "Three-day homam with 1,008 mantra repetitions per weapon per day, consecration of protective amulets, and ongoing divine armor"
+      }
     ]
   },
   "sidebar": {
@@ -55,10 +69,22 @@
     "quoteAttribution": "— Panchayudha Stotram, Phala Shruti (Benefits Section)",
     "variantsHeading": "Understanding Each Divine Weapon",
     "variantDetails": [
-      { "title": "Sudarshana Chakra: The Discus of Cosmic Order", "body": "The Sudarshana Chakra is the most powerful of all weapons, with its thousand sharp edges representing the thousand vents through which divine light destroys ignorance and evil. It spins eternally, creating a field of protection that no negative force can penetrate. When invoked in the homam, Sudarshana removes obstacles from all directions, cuts karmic knots, and destroys enemies visible and invisible. It is particularly effective against black magic, curses, and malevolent entities." },
-      { "title": "Panchajanya Shankha: The Conch of Victory", "body": "The divine conch Panchajanya produces a sound that fills the hearts of devotees with courage while instilling terror in the hearts of enemies and demons. Its pure white radiance, compared to the brilliance of a million moons, represents purity and divine proclamation. When worshipped in the homam, Panchajanya removes all fear, announces the devotee's victories before they occur, and ensures that the devotee's voice is heard and respected in all matters." },
-      { "title": "Kaumodaki Gada: The Mace of Strength", "body": "Kaumodaki, the golden mace the size of Mount Meru, represents pure concentrated force that crushes all opposition. Made from the bones of the demon Gadha, it symbolizes the transformation of negative energy into divine power. When invoked through fire offerings, Kaumodaki grants physical strength, mental fortitude, and the ability to overcome any opposition. It is especially beneficial for those facing powerful adversaries or seemingly insurmountable challenges." },
-      { "title": "Nandaka Sword & Saranga Bow: Precision and Dharma", "body": "The sword Nandaka cuts with precision, severing both external enemies and internal negative tendencies like doubt, fear, and attachment. The bow Saranga maintains cosmic balance by releasing arrows that never miss their target. Together in the homam, they ensure that the devotee's actions are both effective and righteous, aligned with dharma. They remove obstacles to success while ensuring the path followed is the correct one." }
+      {
+        "title": "Sudarshana Chakra: The Discus of Cosmic Order",
+        "body": "The Sudarshana Chakra is the most powerful of all weapons, with its thousand sharp edges representing the thousand vents through which divine light destroys ignorance and evil. It spins eternally, creating a field of protection that no negative force can penetrate. When invoked in the homam, Sudarshana removes obstacles from all directions, cuts karmic knots, and destroys enemies visible and invisible. It is particularly effective against black magic, curses, and malevolent entities."
+      },
+      {
+        "title": "Panchajanya Shankha: The Conch of Victory",
+        "body": "The divine conch Panchajanya produces a sound that fills the hearts of devotees with courage while instilling terror in the hearts of enemies and demons. Its pure white radiance, compared to the brilliance of a million moons, represents purity and divine proclamation. When worshipped in the homam, Panchajanya removes all fear, announces the devotee's victories before they occur, and ensures that the devotee's voice is heard and respected in all matters."
+      },
+      {
+        "title": "Kaumodaki Gada: The Mace of Strength",
+        "body": "Kaumodaki, the golden mace the size of Mount Meru, represents pure concentrated force that crushes all opposition. Made from the bones of the demon Gadha, it symbolizes the transformation of negative energy into divine power. When invoked through fire offerings, Kaumodaki grants physical strength, mental fortitude, and the ability to overcome any opposition. It is especially beneficial for those facing powerful adversaries or seemingly insurmountable challenges."
+      },
+      {
+        "title": "Nandaka Sword & Saranga Bow: Precision and Dharma",
+        "body": "The sword Nandaka cuts with precision, severing both external enemies and internal negative tendencies like doubt, fear, and attachment. The bow Saranga maintains cosmic balance by releasing arrows that never miss their target. Together in the homam, they ensure that the devotee's actions are both effective and righteous, aligned with dharma. They remove obstacles to success while ensuring the path followed is the correct one."
+      }
     ]
   },
   "booking": {

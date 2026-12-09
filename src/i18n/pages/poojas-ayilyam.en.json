@@ -8,7 +8,9 @@
     "durationLabel": "Duration",
     "durationValue": "2–3 hours",
     "ctaEnquire": "Enquire",
-    "ctaLearnMore": "Learn More"
+    "ctaLearnMore": "Learn More",
+    "priceLabel": "Amount",
+    "priceValue": "₹1,000"
   },
   "details": {
     "heading": "What is Ayilyam Pooja?",

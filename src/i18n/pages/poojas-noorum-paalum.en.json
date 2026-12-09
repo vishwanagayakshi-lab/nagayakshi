@@ -8,7 +8,9 @@
     "durationLabel": "Duration",
     "durationValue": "1–2 hours",
     "cta": "Enquire",
-    "learnMore": "Learn More"
+    "learnMore": "Learn More",
+    "priceLabel": "Amount",
+    "priceValue": "On Request"
   },
   "details": {
     "heading": "What is Noorum Paalum?",
@@ -16,9 +18,21 @@
     "significanceHeading": "The Significance of Noorum Paalum",
     "significanceBody": "Rice (Nooram) and milk (Paalum) are the two most primal offerings in Kerala's Naga tradition. Rice symbolizes the earth's abundance and the devotee's surrender of the harvest to the divine. Milk, drawn from the sacred cow, represents purity, nourishment, and the flowing grace of the deity. Together, they form the simplest yet most complete offering one can make to the Naga.",
     "variants": [
-      { "title": "1. Basic Noorum Paalum", "for": "Regular Naga propitiation", "includes": "Rice flour offering, milk pouring, flowers, lamps, and basic Naga mantra recitation at the serpent shrine" },
-      { "title": "2. Noorum Paalum with Payasabali", "for": "Enhanced blessings for progeny or marriage", "includes": "Noorum Paalum combined with sweet rice pudding (payasam) offered to the Naga deity for sweetness and fulfillment of wishes" },
-      { "title": "3. Saparivara Noorum Paalum", "for": "Comprehensive household Naga blessings", "includes": "Full Naga family worship with Noorum Paalum offered to all eight Naga deities (Ashta Nagas) and their consorts" }
+      {
+        "title": "1. Basic Noorum Paalum",
+        "for": "Regular Naga propitiation",
+        "includes": "Rice flour offering, milk pouring, flowers, lamps, and basic Naga mantra recitation at the serpent shrine"
+      },
+      {
+        "title": "2. Noorum Paalum with Payasabali",
+        "for": "Enhanced blessings for progeny or marriage",
+        "includes": "Noorum Paalum combined with sweet rice pudding (payasam) offered to the Naga deity for sweetness and fulfillment of wishes"
+      },
+      {
+        "title": "3. Saparivara Noorum Paalum",
+        "for": "Comprehensive household Naga blessings",
+        "includes": "Full Naga family worship with Noorum Paalum offered to all eight Naga deities (Ashta Nagas) and their consorts"
+      }
     ],
     "factsHeading": "Quick Facts",
     "facts": [

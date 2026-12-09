@@ -8,7 +8,9 @@
     "durationLabel": "Duration",
     "durationValue": "Full Day",
     "ctaEnquire": "Enquire",
-    "ctaLearnMore": "Learn More"
+    "ctaLearnMore": "Learn More",
+    "priceLabel": "Amount",
+    "priceValue": "₹10,000"
   },
   "details": {
     "heading": "What is Kala Sarpa Bali?",
@@ -16,9 +18,21 @@
     "variantsHeading": "The Three-Phase Ceremony",
     "variantsIntro": "Kala Sarpa Bali unfolds in three sequential ritual phases across a full day:",
     "variants": [
-      { "title": "1. Rahu-Ketu Tharpanam", "phase": "Morning phase:", "desc": "Ancestral water offerings and mantra japa to Rahu and Ketu, individually addressing each planet’s placement in the horoscope and pacifying their karmic demands" },
-      { "title": "2. Sarpa Bali Homam", "phase": "Midday phase:", "desc": "The central fire ritual with 1,008 ahutis (offerings) into a consecrated fire, accompanied by the chanting of the Sarpa Sukta and Naga Stotra for comprehensive dosha removal" },
-      { "title": "3. Navagraha Naga Pooja", "phase": "Evening phase:", "desc": "Individual worship of the nine planetary serpent deities, closing the ritual by establishing harmony between all planets and releasing the Kala Sarpa blockage" }
+      {
+        "title": "1. Rahu-Ketu Tharpanam",
+        "phase": "Morning phase:",
+        "desc": "Ancestral water offerings and mantra japa to Rahu and Ketu, individually addressing each planet’s placement in the horoscope and pacifying their karmic demands"
+      },
+      {
+        "title": "2. Sarpa Bali Homam",
+        "phase": "Midday phase:",
+        "desc": "The central fire ritual with 1,008 ahutis (offerings) into a consecrated fire, accompanied by the chanting of the Sarpa Sukta and Naga Stotra for comprehensive dosha removal"
+      },
+      {
+        "title": "3. Navagraha Naga Pooja",
+        "phase": "Evening phase:",
+        "desc": "Individual worship of the nine planetary serpent deities, closing the ritual by establishing harmony between all planets and releasing the Kala Sarpa blockage"
+      }
     ]
   },
   "sidebar": {
@@ -64,24 +78,63 @@
     "heading": "Who Should Perform Kala Sarpa Bali?",
     "intro": "This most powerful annual ceremony is especially beneficial for those in these situations",
     "cards": [
-      { "title": "Kala Sarpa Dosha Confirmed", "desc": "Individuals whose horoscope has been verified by a Jyotish expert to contain one of the twelve forms of Kala Sarpa Dosha." },
-      { "title": "Persistent Financial Blocks", "desc": "Those who work diligently but cannot sustain financial growth, with wealth earned quickly dissipating without explanation." },
-      { "title": "Delayed Marriage", "desc": "Individuals past typical marriage age facing unexplained rejections or broken engagements despite being suitable in all respects." },
-      { "title": "Progeny Difficulties", "desc": "Couples facing infertility, repeated miscarriages, or inability to conceive despite medical clearance on both sides." },
-      { "title": "Sade Sati & Rahu Dasha", "desc": "Those currently running Rahu Mahadasha, Ketu Dasha, or Saturn’s Sade Sati who face extreme turbulence and setbacks." },
-      { "title": "Ancestral Karmic Debt", "desc": "Those from families where serpent worship was practiced historically but discontinued, causing generational patterns of suffering." },
-      { "title": "Career Plateau", "desc": "Talented professionals whose careers inexplicably stall just before major breakthroughs, with opportunities repeatedly falling through at the final stage." },
-      { "title": "Recurring Nightmares", "desc": "Individuals plagued by recurring nightmares involving serpents, water, or ancestors—a classical sign of unresolved Naga and Rahu-Ketu karma." }
+      {
+        "title": "Kala Sarpa Dosha Confirmed",
+        "desc": "Individuals whose horoscope has been verified by a Jyotish expert to contain one of the twelve forms of Kala Sarpa Dosha."
+      },
+      {
+        "title": "Persistent Financial Blocks",
+        "desc": "Those who work diligently but cannot sustain financial growth, with wealth earned quickly dissipating without explanation."
+      },
+      {
+        "title": "Delayed Marriage",
+        "desc": "Individuals past typical marriage age facing unexplained rejections or broken engagements despite being suitable in all respects."
+      },
+      {
+        "title": "Progeny Difficulties",
+        "desc": "Couples facing infertility, repeated miscarriages, or inability to conceive despite medical clearance on both sides."
+      },
+      {
+        "title": "Sade Sati & Rahu Dasha",
+        "desc": "Those currently running Rahu Mahadasha, Ketu Dasha, or Saturn’s Sade Sati who face extreme turbulence and setbacks."
+      },
+      {
+        "title": "Ancestral Karmic Debt",
+        "desc": "Those from families where serpent worship was practiced historically but discontinued, causing generational patterns of suffering."
+      },
+      {
+        "title": "Career Plateau",
+        "desc": "Talented professionals whose careers inexplicably stall just before major breakthroughs, with opportunities repeatedly falling through at the final stage."
+      },
+      {
+        "title": "Recurring Nightmares",
+        "desc": "Individuals plagued by recurring nightmares involving serpents, water, or ancestors—a classical sign of unresolved Naga and Rahu-Ketu karma."
+      }
     ]
   },
   "faq": {
     "heading": "Frequently Asked Questions",
     "items": [
-      { "q": "How do I confirm if I have Kala Sarpa Dosha?", "a": "Kala Sarpa Dosha refers to a configuration where all seven planets (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn) are positioned between Rahu and Ketu. You don't need to bring a horoscope or birth chart—contact us with your name and situation, and Ambotti Thampuran can advise." },
-      { "q": "How many times should I perform Kala Sarpa Bali?", "a": "Depending on the severity of the dosha: mild cases show significant improvement after 1–3 annual ceremonies. Moderate to severe Kala Sarpa Dosha typically requires 7 annual repetitions for full resolution. The most deeply rooted karmic forms may require 12 consecutive years of annual ceremony. Ambotti Thampuran can recommend the appropriate course after understanding your situation." },
-      { "q": "Can I attend if I cannot be present in person?", "a": "Yes. Your participation can be registered by proxy—the priest takes your name, nakshatra, gotra, and intention into the sankalpa and performs the full ritual on your behalf. Prasadam (sacred ash, turmeric from the ritual, and blessed items) will be dispatched to you after the ceremony. In-person attendance is always more powerful, but the proxy method is fully accepted in this tradition." },
-      { "q": "What is the difference between Kala Sarpa Bali and Navagraha Homam?", "a": "Navagraha Homam addresses all nine planets generally and provides broad planetary harmony. Kala Sarpa Bali is specifically and exclusively for those with the Kala Sarpa Dosha configuration and works directly through the Naga deities who govern Rahu and Ketu. Many devotees with Kala Sarpa Dosha perform both—quarterly Navagraha Homam for ongoing planetary balance and the annual Kala Sarpa Bali for the core dosha remedy." },
-      { "q": "When is the annual ceremony typically held?", "a": "The annual Kala Sarpa Bali is scheduled on the most auspicious Naga Nakshathra date of the year—typically on or around Ayilyam in the month of Karkidakam (July–August), considered the most potent time for serpent deity worship. Contact us for the confirmed date of the upcoming ceremony and to register your slot before the 25-participant limit is reached." }
+      {
+        "q": "How do I confirm if I have Kala Sarpa Dosha?",
+        "a": "Kala Sarpa Dosha refers to a configuration where all seven planets (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn) are positioned between Rahu and Ketu. You don't need to bring a horoscope or birth chart—contact us with your name and situation, and Ambotti Thampuran can advise."
+      },
+      {
+        "q": "How many times should I perform Kala Sarpa Bali?",
+        "a": "Depending on the severity of the dosha: mild cases show significant improvement after 1–3 annual ceremonies. Moderate to severe Kala Sarpa Dosha typically requires 7 annual repetitions for full resolution. The most deeply rooted karmic forms may require 12 consecutive years of annual ceremony. Ambotti Thampuran can recommend the appropriate course after understanding your situation."
+      },
+      {
+        "q": "Can I attend if I cannot be present in person?",
+        "a": "Yes. Your participation can be registered by proxy—the priest takes your name, nakshatra, gotra, and intention into the sankalpa and performs the full ritual on your behalf. Prasadam (sacred ash, turmeric from the ritual, and blessed items) will be dispatched to you after the ceremony. In-person attendance is always more powerful, but the proxy method is fully accepted in this tradition."
+      },
+      {
+        "q": "What is the difference between Kala Sarpa Bali and Navagraha Homam?",
+        "a": "Navagraha Homam addresses all nine planets generally and provides broad planetary harmony. Kala Sarpa Bali is specifically and exclusively for those with the Kala Sarpa Dosha configuration and works directly through the Naga deities who govern Rahu and Ketu. Many devotees with Kala Sarpa Dosha perform both—quarterly Navagraha Homam for ongoing planetary balance and the annual Kala Sarpa Bali for the core dosha remedy."
+      },
+      {
+        "q": "When is the annual ceremony typically held?",
+        "a": "The annual Kala Sarpa Bali is scheduled on the most auspicious Naga Nakshathra date of the year—typically on or around Ayilyam in the month of Karkidakam (July–August), considered the most potent time for serpent deity worship. Contact us for the confirmed date of the upcoming ceremony and to register your slot before the 25-participant limit is reached."
+      }
     ]
   },
   "gallery": {

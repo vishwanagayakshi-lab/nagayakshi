@@ -8,7 +8,9 @@
     "durationLabel": "Duration",
     "durationValue": "3–4 hours",
     "cta": "Enquire",
-    "learnMore": "Learn More"
+    "learnMore": "Learn More",
+    "priceLabel": "Amount",
+    "priceValue": "₹7,000"
   },
   "details": {
     "heading": "What is Maha Guruthi Pooja?",
@@ -16,9 +18,21 @@
     "threeHeading": "The Three Sacred Offerings",
     "threeIntro": "Guruthi Pooja encompasses three interlinked forms of worship:",
     "offerings": [
-      { "title": "1. Guruthi Tharpanam", "for": "Bhadrakali Preethi (pleasing the fierce Goddess)", "purpose": "Primary red-liquid offering poured into the sacred fire, invoking Kali's acceptance and blessings" },
-      { "title": "2. Valicha Pattu", "for": "Sung invocation of the Goddess", "purpose": "Traditional ballad recitations that narrate Bhadrakali's victories, used to invite her fierce energy into the ritual space" },
-      { "title": "3. Kalam Pattu", "for": "Yantra worship of Bhadrakali", "purpose": "Worship of the sacred floor diagram (kalam) drawn in colored powders, through which the deity is invoked in visible form" }
+      {
+        "title": "1. Guruthi Tharpanam",
+        "for": "Bhadrakali Preethi (pleasing the fierce Goddess)",
+        "purpose": "Primary red-liquid offering poured into the sacred fire, invoking Kali's acceptance and blessings"
+      },
+      {
+        "title": "2. Valicha Pattu",
+        "for": "Sung invocation of the Goddess",
+        "purpose": "Traditional ballad recitations that narrate Bhadrakali's victories, used to invite her fierce energy into the ritual space"
+      },
+      {
+        "title": "3. Kalam Pattu",
+        "for": "Yantra worship of Bhadrakali",
+        "purpose": "Worship of the sacred floor diagram (kalam) drawn in colored powders, through which the deity is invoked in visible form"
+      }
     ],
     "factsHeading": "Quick Facts",
     "facts": [
@@ -57,22 +71,55 @@
     "heading": "Who Should Perform Guruthi Pooja?",
     "intro": "This fierce ritual is especially beneficial for those facing these specific challenges",
     "cards": [
-      { "title": "Protection Seekers", "body": "Those who feel under constant attack from enemies, ill-wishers, or negative forces and need a powerful shield of protection." },
-      { "title": "Bhadrakali Devotees", "body": "Dedicated devotees of Goddess Bhadrakali seeking to deepen their connection through this most direct and powerful form of offering." },
-      { "title": "Victory in Disputes", "body": "Those engaged in conflicts, property disputes, or ongoing battles where they seek the Goddess's fierce support for a righteous victory." },
-      { "title": "Obstacle Removal", "body": "Individuals facing a persistent, seemingly immovable obstacle in life—career, relationship, or spiritual progress—that gentler rituals have not resolved." },
-      { "title": "Vow Fulfillment", "body": "Devotees fulfilling a vow (vrata) made to Bhadrakali during a time of crisis, offering Guruthi as promised in gratitude for prayers answered." },
-      { "title": "Household Protection", "body": "Families seeking to establish Bhadrakali's fierce protection over their household, property, and lineage against all forms of harm." }
+      {
+        "title": "Protection Seekers",
+        "body": "Those who feel under constant attack from enemies, ill-wishers, or negative forces and need a powerful shield of protection."
+      },
+      {
+        "title": "Bhadrakali Devotees",
+        "body": "Dedicated devotees of Goddess Bhadrakali seeking to deepen their connection through this most direct and powerful form of offering."
+      },
+      {
+        "title": "Victory in Disputes",
+        "body": "Those engaged in conflicts, property disputes, or ongoing battles where they seek the Goddess's fierce support for a righteous victory."
+      },
+      {
+        "title": "Obstacle Removal",
+        "body": "Individuals facing a persistent, seemingly immovable obstacle in life—career, relationship, or spiritual progress—that gentler rituals have not resolved."
+      },
+      {
+        "title": "Vow Fulfillment",
+        "body": "Devotees fulfilling a vow (vrata) made to Bhadrakali during a time of crisis, offering Guruthi as promised in gratitude for prayers answered."
+      },
+      {
+        "title": "Household Protection",
+        "body": "Families seeking to establish Bhadrakali's fierce protection over their household, property, and lineage against all forms of harm."
+      }
     ]
   },
   "faq": {
     "heading": "Frequently Asked Questions",
     "items": [
-      { "q": "Is actual blood used in Guruthi Pooja?", "a": "No. At Sree Pulikkal Vishwanagayakshi Temple, we follow the ahimsa (non-violent) tradition. The Guruthi is a sacred preparation of turmeric and lime juice which turns red—symbolizing the blood offering while maintaining complete non-violence. This substitute carries the same spiritual potency as the original offering." },
-      { "q": "What is the difference between Guruthi Pooja and Pratyangira Homam?", "a": "Guruthi Pooja is specifically for Goddess Bhadrakali and works through the power of her fierce, warrior energy. Pratyangira Homam involves a fire ritual invoking the lion-faced Goddess Pratyangira. Both offer protection, but Guruthi is more suited for devotees of Bhadrakali and for fulfilling specific vows, while Pratyangira Homam is specifically targeted at black magic and enemy afflictions." },
-      { "q": "Can women perform Guruthi Pooja?", "a": "Yes, women can participate in and benefit from Guruthi Pooja, subject to the standard temple purity protocols. Women should not attend during the menstrual period and for 7 days thereafter. From the 8th day onward, attendance is fully permitted." },
-      { "q": "How long does it take to see results?", "a": "Many devotees report a sense of immediate relief and mental peace following the ritual. For protection from enemies and dispute resolution, changes typically become visible within 40–90 days. For severe cases with a specific vow, a follow-up offering may be required if the wish is fulfilled." },
-      { "q": "Can I book this for a specific wish or intention?", "a": "Yes. Guruthi Pooja is particularly powerful when performed for a specific, clearly stated sankalpa (intention). When booking, share your intention with Ambotti Thampuran so the ritual can be customized with the appropriate mantras and offerings for your specific purpose." }
+      {
+        "q": "Is actual blood used in Guruthi Pooja?",
+        "a": "No. At Sree Pulikkal Vishwanagayakshi Temple, we follow the ahimsa (non-violent) tradition. The Guruthi is a sacred preparation of turmeric and lime juice which turns red—symbolizing the blood offering while maintaining complete non-violence. This substitute carries the same spiritual potency as the original offering."
+      },
+      {
+        "q": "What is the difference between Guruthi Pooja and Pratyangira Homam?",
+        "a": "Guruthi Pooja is specifically for Goddess Bhadrakali and works through the power of her fierce, warrior energy. Pratyangira Homam involves a fire ritual invoking the lion-faced Goddess Pratyangira. Both offer protection, but Guruthi is more suited for devotees of Bhadrakali and for fulfilling specific vows, while Pratyangira Homam is specifically targeted at black magic and enemy afflictions."
+      },
+      {
+        "q": "Can women perform Guruthi Pooja?",
+        "a": "Yes, women can participate in and benefit from Guruthi Pooja, subject to the standard temple purity protocols. Women should not attend during the menstrual period and for 7 days thereafter. From the 8th day onward, attendance is fully permitted."
+      },
+      {
+        "q": "How long does it take to see results?",
+        "a": "Many devotees report a sense of immediate relief and mental peace following the ritual. For protection from enemies and dispute resolution, changes typically become visible within 40–90 days. For severe cases with a specific vow, a follow-up offering may be required if the wish is fulfilled."
+      },
+      {
+        "q": "Can I book this for a specific wish or intention?",
+        "a": "Yes. Guruthi Pooja is particularly powerful when performed for a specific, clearly stated sankalpa (intention). When booking, share your intention with Ambotti Thampuran so the ritual can be customized with the appropriate mantras and offerings for your specific purpose."
+      }
     ]
   },
   "gallery": {

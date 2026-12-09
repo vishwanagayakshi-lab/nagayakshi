@@ -8,7 +8,9 @@
     "durationLabel": "Duration",
     "durationValue": "Full Day Ritual",
     "ctaEnquire": "Enquire",
-    "ctaLearnMore": "Learn More"
+    "ctaLearnMore": "Learn More",
+    "priceLabel": "Amount",
+    "priceValue": "On Request"
   },
   "details": {
     "heading": "What is Shaiva Vaishnava Shaktheya Homam?",
@@ -18,9 +20,21 @@
     "purposeLabel": "Purpose",
     "traditionLabel": "Tradition",
     "variants": [
-      { "title": "1. Mahaganapathi Homam", "purpose": "Removing obstacles and invoking auspicious beginnings", "tradition": "Performed at the outset of all major rituals; Lord Ganapati is propitiated first to ensure the entire ceremony proceeds without interruption or impediment" },
-      { "title": "2. Maha Rudra Homa", "purpose": "Purification, spiritual liberation, and Shiva's transformative grace", "tradition": "Shaiva path; invokes Sadashiva through Sri Rudram, Namakam-Chamakam, and Maha Mrityunjaya japa for the removal of karmic afflictions and all doshas" },
-      { "title": "3. Lalitha Parameswari Homa", "purpose": "Invoking cosmic mother power, Sakthi's dynamic energy for manifestation", "tradition": "Shakta path; worships Devi as Lalitha Tripura Sundari through Lalitha Sahasranama and Durga Saptashati for courage, victory, prosperity, and cosmic balance" }
+      {
+        "title": "1. Mahaganapathi Homam",
+        "purpose": "Removing obstacles and invoking auspicious beginnings",
+        "tradition": "Performed at the outset of all major rituals; Lord Ganapati is propitiated first to ensure the entire ceremony proceeds without interruption or impediment"
+      },
+      {
+        "title": "2. Maha Rudra Homa",
+        "purpose": "Purification, spiritual liberation, and Shiva's transformative grace",
+        "tradition": "Shaiva path; invokes Sadashiva through Sri Rudram, Namakam-Chamakam, and Maha Mrityunjaya japa for the removal of karmic afflictions and all doshas"
+      },
+      {
+        "title": "3. Lalitha Parameswari Homa",
+        "purpose": "Invoking cosmic mother power, Sakthi's dynamic energy for manifestation",
+        "tradition": "Shakta path; worships Devi as Lalitha Tripura Sundari through Lalitha Sahasranama and Durga Saptashati for courage, victory, prosperity, and cosmic balance"
+      }
     ]
   },
   "sidebar": {
@@ -54,9 +68,18 @@
     "quoteAttribution": "— Skanda Purana, Teachings on Divine Unity",
     "structureHeading": "The Complete Ritual Structure",
     "structureSteps": [
-      { "title": "Opening: Mahaganapathi Homam", "body": "The ceremony begins with the Mahaganapathi Homam to invoke Lord Ganapati's blessings and clear all obstacles before the principal rituals commence. The sacred fire is established with proper Vedic rites, and Navagraha puja is performed to harmonise planetary energies for all participants." },
-      { "title": "Central Phase: Maha Rudra Homa", "body": "The Shaiva tradition is honoured through the Maha Rudra Homa — one of the most powerful purificatory rituals in the Vedic canon. Sri Rudram, Namakam and Chamakam are chanted continuously as sacred offerings of ghee, sesame, and medicinal herbs are made into the fire. This phase invokes Sadashiva's transformative grace for the removal of karmic bondages and all forms of dosha." },
-      { "title": "Culmination: Lalitha Parameswari Homa", "body": "The ceremony reaches its height with the Lalitha Parameswari Homa, invoking Devi as Lalitha Tripura Sundari — the cosmic mother who is the source of all power and manifestation. Lalitha Sahasranama and Durga Saptashati are recited as offerings are made for prosperity, victory, courage, and cosmic balance. Final aarti honours all three divine aspects simultaneously, and prasadam is distributed for collective blessings." }
+      {
+        "title": "Opening: Mahaganapathi Homam",
+        "body": "The ceremony begins with the Mahaganapathi Homam to invoke Lord Ganapati's blessings and clear all obstacles before the principal rituals commence. The sacred fire is established with proper Vedic rites, and Navagraha puja is performed to harmonise planetary energies for all participants."
+      },
+      {
+        "title": "Central Phase: Maha Rudra Homa",
+        "body": "The Shaiva tradition is honoured through the Maha Rudra Homa — one of the most powerful purificatory rituals in the Vedic canon. Sri Rudram, Namakam and Chamakam are chanted continuously as sacred offerings of ghee, sesame, and medicinal herbs are made into the fire. This phase invokes Sadashiva's transformative grace for the removal of karmic bondages and all forms of dosha."
+      },
+      {
+        "title": "Culmination: Lalitha Parameswari Homa",
+        "body": "The ceremony reaches its height with the Lalitha Parameswari Homa, invoking Devi as Lalitha Tripura Sundari — the cosmic mother who is the source of all power and manifestation. Lalitha Sahasranama and Durga Saptashati are recited as offerings are made for prosperity, victory, courage, and cosmic balance. Final aarti honours all three divine aspects simultaneously, and prasadam is distributed for collective blessings."
+      }
     ]
   },
   "booking": {

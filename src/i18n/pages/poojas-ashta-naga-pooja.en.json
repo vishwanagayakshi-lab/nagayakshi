@@ -8,21 +8,47 @@
     "durationLabel": "Duration",
     "durationValue": "3–4 hours",
     "cta": "Enquire",
-    "learnMore": "Learn More"
+    "learnMore": "Learn More",
+    "priceLabel": "Amount",
+    "priceValue": "On Request"
   },
   "details": {
     "heading": "What is Ashta Naga Pooja?",
     "intro": "Ashta Naga Pooja is the comprehensive worship of the eight principal Naga deities (Ashta = eight, Naga = divine serpent) who govern different realms of cosmic and earthly life. Each of the eight Nagas presides over a specific domain of blessings and carries the power to resolve specific forms of Sarpa Dosha. When all eight are worshipped together in a single ceremony, the total power of the Naga realm descends upon the devotee, dissolving all serpent-related afflictions and opening pathways of divine grace.",
     "nagasHeading": "The Eight Sacred Nagas",
     "nagas": [
-      { "title": "Ananta (Shesha Naga)", "body": "The infinite serpent who supports Lord Vishnu and sustains the universe. Worshipped for stability, longevity, and protection of the household." },
-      { "title": "Vasuki", "body": "The great Naga used to churn the cosmic ocean (Samudra Manthan). Worshipped for victory over adversities, spiritual merit, and auspiciousness." },
-      { "title": "Takshaka", "body": "The swift, powerful Naga of the forest. Invoked for protection from sudden calamities, accidents, and removal of deeply embedded karmic debts." },
-      { "title": "Karkotaka", "body": "Known for his potent poison that grants supernatural power. Worshipped for courage, overcoming enemies, and liberation from poison-related afflictions." },
-      { "title": "Padma", "body": "The lotus Naga associated with wealth and prosperity. Invoked for financial abundance, business success, and the blessings of Goddess Lakshmi." },
-      { "title": "Mahapadma", "body": "The great lotus Naga, guardian of immense treasures. Worshipped for wealth beyond measure and removal of extreme poverty and financial blockages." },
-      { "title": "Shankha", "body": "The conch-form Naga associated with divine sound and purity. Worshipped for spiritual progress, mental clarity, and purification of the household." },
-      { "title": "Kulika", "body": "The family-lineage Naga who guards ancestral memory and karmic inheritance. Invoked to resolve generational Sarpa Dosha and ancestral debts." }
+      {
+        "title": "Ananta (Shesha Naga)",
+        "body": "The infinite serpent who supports Lord Vishnu and sustains the universe. Worshipped for stability, longevity, and protection of the household."
+      },
+      {
+        "title": "Vasuki",
+        "body": "The great Naga used to churn the cosmic ocean (Samudra Manthan). Worshipped for victory over adversities, spiritual merit, and auspiciousness."
+      },
+      {
+        "title": "Takshaka",
+        "body": "The swift, powerful Naga of the forest. Invoked for protection from sudden calamities, accidents, and removal of deeply embedded karmic debts."
+      },
+      {
+        "title": "Karkotaka",
+        "body": "Known for his potent poison that grants supernatural power. Worshipped for courage, overcoming enemies, and liberation from poison-related afflictions."
+      },
+      {
+        "title": "Padma",
+        "body": "The lotus Naga associated with wealth and prosperity. Invoked for financial abundance, business success, and the blessings of Goddess Lakshmi."
+      },
+      {
+        "title": "Mahapadma",
+        "body": "The great lotus Naga, guardian of immense treasures. Worshipped for wealth beyond measure and removal of extreme poverty and financial blockages."
+      },
+      {
+        "title": "Shankha",
+        "body": "The conch-form Naga associated with divine sound and purity. Worshipped for spiritual progress, mental clarity, and purification of the household."
+      },
+      {
+        "title": "Kulika",
+        "body": "The family-lineage Naga who guards ancestral memory and karmic inheritance. Invoked to resolve generational Sarpa Dosha and ancestral debts."
+      }
     ],
     "factsHeading": "Quick Facts",
     "facts": [
