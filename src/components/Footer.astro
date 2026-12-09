@@ -143,13 +143,15 @@ footer {
 }
 
 .footer-legal-links a {
-  color: var(--text-muted);
+  color: var(--bg-alt);
+  opacity: 0.85;
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: opacity 0.3s ease, color 0.3s ease;
 }
 
 .footer-legal-links a:hover {
   color: var(--gold);
+  opacity: 1;
 }
 
 @media (max-width: 1024px) {
