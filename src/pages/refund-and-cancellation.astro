@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LegalDocument from '../components/LegalDocument.astro';
+
+const lastUpdated = 'December 9, 2026';
+---
+
+<Layout
+  title="Refund &amp; Cancellation Policy | Sree Pulikkal Vishwanagayakshi Temple"
+  description="Refund and cancellation terms for poojas, Homams, Muttu bookings, and offerings paid for online at Sree Pulikkal Vishwanagayakshi Temple."
+>
+<LegalDocument
+  title="Refund &amp; Cancellation Policy"
+  lastUpdated={lastUpdated}
+  intro="This policy explains how cancellations and refunds are handled for poojas, Homams, Muttu event bookings, and offerings paid for online through nagayakshi.org. We encourage you to read this policy before making a payment."
+>
+
+<section>
+  <h2>1. Pooja &amp; Homam Bookings</h2>
+  <p>When you book a Pooja, Homam, or other ritual and make an online payment, the Temple begins preparation — including procurement of ritual materials, scheduling of priests, and inclusion of your details in the Sankalpa — often within a short time of your booking.</p>
+  <ul>
+    <li><strong>More than 3 days before the scheduled ritual date:</strong> Cancellation requests are accepted and a full refund will be processed, less any payment gateway fee actually deducted by Razorpay.</li>
+    <li><strong>Within 3 days of the scheduled ritual date:</strong> Because materials are procured and priest time is committed close to the date, cancellations made at this stage are not eligible for a refund. We will, wherever possible, offer to reschedule your pooja to another available date instead.</li>
+    <li><strong>Once the ritual has been performed:</strong> No refund is applicable, as the service has been completed.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>2. Muttu Event Bookings</h2>
+  <ul>
+    <li><strong>More than 3 days before the event date:</strong> Full refund on request.</li>
+    <li><strong>Within 3 days of the event date:</strong> Non-refundable, as your slot and the corresponding materials have already been reserved. You may request to transfer your booking to a future Muttu event of the same value, subject to availability.</li>
+    <li><strong>Non-attendance ("no-show") on the event date:</strong> No refund will be issued.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. General Offerings (Utsav &amp; Kavu Preservation)</h2>
+  <p>Offerings made towards a specific Utsav pooja, festival contribution, or the Kavu preservation fund are treated as a payment for that specific ritual or purpose once made. As the offering is applied towards that purpose promptly, such payments are <strong>non-refundable</strong> once the payment is successfully completed, except where required under Section 5 (Failed, Duplicate, or Erroneous Payments) below.</p>
+</section>
+
+<section>
+  <h2>4. Cancellation or Rescheduling by the Temple</h2>
+  <p>In rare circumstances — priest unavailability, unforeseen ritual or astrological requirements, or events beyond our control as described in our Terms &amp; Conditions (Force Majeure) — the Temple may need to postpone, reschedule, or cancel a booked ritual or event.</p>
+  <ul>
+    <li>You will be notified promptly by phone or email.</li>
+    <li>If rescheduled, your booking will be transferred to the new date. You may instead choose to cancel, in which case your payment will be refunded in full.</li>
+    <li>If cancelled entirely by the Temple with no alternative date offered, your payment will be refunded in full within 7–10 working days.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>5. Failed, Duplicate, or Erroneous Payments</h2>
+  <p>If an amount is debited from your account but your booking or offering is not confirmed due to a technical error, or if you are charged more than once for the same booking, please contact us with your payment reference. On verification, the duplicate or erroneous amount will be refunded in full to the original payment method within 7–10 working days.</p>
+</section>
+
+<section>
+  <h2>6. How Refunds Are Processed</h2>
+  <ul>
+    <li>All eligible refunds are processed through Razorpay to the <strong>original payment method</strong> used (the same card, UPI ID, or bank account).</li>
+    <li>Refunds typically reflect in your account within <strong>7–10 working days</strong> of approval, depending on your bank or payment provider's own processing time, which is beyond our control.</li>
+    <li>We do not issue cash refunds for online payments.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. How to Request a Cancellation or Refund</h2>
+  <p>To request a cancellation or refund, please contact us with your name, booking/payment reference, and reason for the request:</p>
+  <div class="legal-contact-box">
+    <p>Phone: <a href="tel:+919946373522">+91 9946373522</a></p>
+    <p>Email: <a href="mailto:info@nagayakshi.org">info@nagayakshi.org</a></p>
+    <p>We aim to respond to all refund and cancellation requests within 3 working days.</p>
+  </div>
+</section>
+
+<section>
+  <h2>8. Changes to This Policy</h2>
+  <p>We may update this policy from time to time. Any changes will be reflected on this page with a revised "Last updated" date. The policy in effect at the time of your booking will apply to that booking.</p>
+</section>
+
+</LegalDocument>
+</Layout>

@@ -55,6 +55,12 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
   </div>
   <div class="footer-bottom">
     <p>&copy; {currentYear} Sree Pulikkal Vishwanagayakshi Temple. {t.rightsReserved}</p>
+    <ul class="footer-legal-links">
+      <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+      <li><a href="/privacy-policy">Privacy Policy</a></li>
+      <li><a href="/refund-and-cancellation">Refund &amp; Cancellation</a></li>
+      <li><a href="/governing-law">Governing Law</a></li>
+    </ul>
   </div>
 </footer>
 
@@ -124,6 +130,26 @@ footer {
   padding-top: 2rem;
   text-align: center;
   color: var(--text-muted);
+}
+
+.footer-legal-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}
+
+.footer-legal-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-legal-links a:hover {
+  color: var(--gold);
 }
 
 @media (max-width: 1024px) {

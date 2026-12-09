@@ -1,0 +1,198 @@
+---
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lastUpdated: string;
+  intro?: string;
+}
+
+const { eyebrow = 'Legal', title, lastUpdated, intro } = Astro.props;
+---
+
+<section class="legal-hero">
+  <div class="legal-hero-content">
+    <div class="legal-eyebrow">{eyebrow}</div>
+    <h1>{title}</h1>
+    <p class="legal-updated">Last updated: {lastUpdated}</p>
+  </div>
+</section>
+
+<section class="legal-section">
+  <div class="legal-container">
+    {intro && <p class="legal-intro">{intro}</p>}
+    <div class="legal-body">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+.legal-hero {
+  position: relative;
+  padding: 7rem 2rem 3.5rem;
+  text-align: center;
+  background:
+    linear-gradient(to bottom, rgba(45, 24, 16, 0.65), rgba(122, 25, 18, 0.92)),
+    url('/images/temple%20main%20entrance.jpg') center/cover;
+  border-bottom: 8px solid var(--saffron);
+}
+
+.legal-hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.legal-eyebrow {
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.9rem;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.legal-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--bg-base);
+  margin-bottom: 0.75rem;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+.legal-updated {
+  font-size: 0.95rem;
+  color: var(--bg-alt);
+  opacity: 0.85;
+  font-style: italic;
+}
+
+.legal-section {
+  padding: 4rem 2rem 6rem;
+  background: var(--bg-base);
+}
+
+.legal-container {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.legal-intro {
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.legal-body :global(section) {
+  margin-bottom: 2.75rem;
+}
+
+.legal-body :global(section:last-child) {
+  margin-bottom: 0;
+}
+
+.legal-body :global(h2) {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--laterite-dark);
+  margin-bottom: 1rem;
+}
+
+.legal-body :global(p) {
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.legal-body :global(p:last-child) {
+  margin-bottom: 0;
+}
+
+.legal-body :global(ul) {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-body :global(li) {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: 0.7rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.legal-body :global(li::before) {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  color: var(--saffron);
+  font-size: 0.85em;
+}
+
+.legal-body :global(strong) {
+  color: var(--laterite-dark);
+}
+
+.legal-body :global(a) {
+  color: var(--laterite-red);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-body :global(.legal-divider) {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 3rem 0;
+}
+
+.legal-body :global(.legal-divider::before),
+.legal-body :global(.legal-divider::after) {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+.legal-body :global(.legal-divider span) {
+  color: var(--saffron);
+  font-size: 0.85rem;
+}
+
+.legal-body :global(.legal-part) {
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--saffron);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.legal-body :global(.legal-contact-box) {
+  border: 1px solid var(--border-light);
+  background: var(--bg-alt);
+  border-left: 6px solid var(--laterite-red);
+  padding: 1.5rem 1.75rem;
+  margin-top: 1rem;
+}
+
+.legal-body :global(.legal-contact-box p) {
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .legal-hero h1 { font-size: 2.2rem; }
+  .legal-hero { padding: 6rem 1.25rem 3rem; }
+  .legal-section { padding: 3rem 1.25rem 4rem; }
+}
+</style>
