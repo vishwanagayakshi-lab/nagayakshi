@@ -18,18 +18,8 @@
     "compareHeading": "Kala Sarpa Shanti vs. Kala Sarpa Bali",
     "compareIntro": "Understanding the difference helps you choose the right ritual:",
     "compare": [
-      {
-        "title": "Kala Sarpa Shanti Homam",
-        "for": "Mild to moderate Kala Sarpa Dosha",
-        "focus": "Pacification through fire offerings, faster to perform, can be done multiple times per year for ongoing relief",
-        "duration": "3–4 hours"
-      },
-      {
-        "title": "Kala Sarpa Bali",
-        "for": "Severe Kala Sarpa Dosha requiring full remediation",
-        "focus": "Complete annual ceremony with full-day ritual, deeper karmic resolution",
-        "duration": "Full day (sunrise to sunset)"
-      }
+      { "title": "Kala Sarpa Shanti Homam", "for": "Mild to moderate Kala Sarpa Dosha", "focus": "Pacification through fire offerings, faster to perform, can be done multiple times per year for ongoing relief", "duration": "3–4 hours" },
+      { "title": "Kala Sarpa Bali", "for": "Severe Kala Sarpa Dosha requiring full remediation", "focus": "Complete annual ceremony with full-day ritual, deeper karmic resolution", "duration": "Full day (sunrise to sunset)" }
     ],
     "factsHeading": "Quick Facts",
     "facts": [

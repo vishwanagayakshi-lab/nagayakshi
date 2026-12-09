@@ -20,21 +20,9 @@
     "forLabel": "For",
     "purposeLabel": "Purpose",
     "variants": [
-      {
-        "title": "1. Abhichara Nivarana",
-        "for": "Black magic & tantric attacks",
-        "purpose": "To neutralize spells, hexes, and dark tantric workings directed against the devotee or their family"
-      },
-      {
-        "title": "2. Drishti Dosha Removal",
-        "for": "Evil eye & negative gaze",
-        "purpose": "To cleanse the aura of harmful energies cast through jealousy, envy, or ill-will from others"
-      },
-      {
-        "title": "3. Shatru Nashana",
-        "for": "Enemy afflictions & legal matters",
-        "purpose": "To protect against enemies, false accusations, court cases, and those who seek to cause harm"
-      }
+      { "title": "1. Abhichara Nivarana", "for": "Black magic & tantric attacks", "purpose": "To neutralize spells, hexes, and dark tantric workings directed against the devotee or their family" },
+      { "title": "2. Drishti Dosha Removal", "for": "Evil eye & negative gaze", "purpose": "To cleanse the aura of harmful energies cast through jealousy, envy, or ill-will from others" },
+      { "title": "3. Shatru Nashana", "for": "Enemy afflictions & legal matters", "purpose": "To protect against enemies, false accusations, court cases, and those who seek to cause harm" }
     ]
   },
   "sidebar": {
@@ -68,72 +56,30 @@
     "quoteAttribution": "— Atharvana Veda, Tantric Commentary",
     "processHeading": "The Homam Process",
     "processSteps": [
-      {
-        "title": "Sankalpa & Purification",
-        "body": "The homam begins with a detailed sankalpa (sacred intention-setting) where the priest takes the devotee’s full name, nakshatra, gotra, and the specific affliction to be addressed. The ritual space is purified using sacred ash, turmeric water, and Naga mantras to create a protected ceremonial field."
-      },
-      {
-        "title": "The Sacred Fire Ritual",
-        "body1": "The fire pit (kunda) is consecrated with 108 names of Pratyangira while specific oblations—including sesame, black mustard, turmeric, and sacred herbs—are offered into the fire with each mantra. The priest performs 1,008 to 10,008 ahutis (fire offerings) depending on the severity of the affliction, calling upon Pratyangira to absorb and destroy all negative forces.",
-        "body2": "The ritual concludes with a protective kavacham (armor) being recited over the devotee, and sacred ash from the homam is given as prasadam for continued protection."
-      }
+      { "title": "Sankalpa & Purification", "body": "The homam begins with a detailed sankalpa (sacred intention-setting) where the priest takes the devotee’s full name, nakshatra, gotra, and the specific affliction to be addressed. The ritual space is purified using sacred ash, turmeric water, and Naga mantras to create a protected ceremonial field." },
+      { "title": "The Sacred Fire Ritual", "body1": "The fire pit (kunda) is consecrated with 108 names of Pratyangira while specific oblations—including sesame, black mustard, turmeric, and sacred herbs—are offered into the fire with each mantra. The priest performs 1,008 to 10,008 ahutis (fire offerings) depending on the severity of the affliction, calling upon Pratyangira to absorb and destroy all negative forces.", "body2": "The ritual concludes with a protective kavacham (armor) being recited over the devotee, and sacred ash from the homam is given as prasadam for continued protection." }
     ]
   },
   "audience": {
     "heading": "Who Should Perform Pratyangira Homam?",
     "intro": "This powerful ritual is especially beneficial for those facing these specific situations",
     "cards": [
-      {
-        "title": "Black Magic Victims",
-        "body": "Those experiencing sudden, unexplained misfortune that began after conflicts with specific people or visits to certain places."
-      },
-      {
-        "title": "Evil Eye Afflicted",
-        "body": "Individuals or families who feel they are subject to Drishti (evil eye) from envious people, causing health or prosperity issues."
-      },
-      {
-        "title": "Legal & Court Troubles",
-        "body": "Those entangled in prolonged legal cases, false accusations, or disputes that seem to inexplicably drag on despite rightful cause."
-      },
-      {
-        "title": "Business Failure",
-        "body": "Entrepreneurs experiencing repeated business collapses, broken partnerships, or financial disasters despite sincere efforts."
-      },
-      {
-        "title": "Family Under Dark Influence",
-        "body": "Families where multiple members face simultaneous misfortunes—accidents, illness, relationship breakdowns—suggesting a household-level negative influence."
-      },
-      {
-        "title": "Psychic Disturbances",
-        "body": "Individuals experiencing recurring nightmares, unexplained fears, disturbed sleep, or a sense of being followed or watched by negative presences."
-      }
+      { "title": "Black Magic Victims", "body": "Those experiencing sudden, unexplained misfortune that began after conflicts with specific people or visits to certain places." },
+      { "title": "Evil Eye Afflicted", "body": "Individuals or families who feel they are subject to Drishti (evil eye) from envious people, causing health or prosperity issues." },
+      { "title": "Legal & Court Troubles", "body": "Those entangled in prolonged legal cases, false accusations, or disputes that seem to inexplicably drag on despite rightful cause." },
+      { "title": "Business Failure", "body": "Entrepreneurs experiencing repeated business collapses, broken partnerships, or financial disasters despite sincere efforts." },
+      { "title": "Family Under Dark Influence", "body": "Families where multiple members face simultaneous misfortunes—accidents, illness, relationship breakdowns—suggesting a household-level negative influence." },
+      { "title": "Psychic Disturbances", "body": "Individuals experiencing recurring nightmares, unexplained fears, disturbed sleep, or a sense of being followed or watched by negative presences." }
     ]
   },
   "faq": {
     "heading": "Frequently Asked Questions",
     "items": [
-      {
-        "q": "How do I know if I need Pratyangira Homam?",
-        "aPre": "If you are experiencing sudden, unexplained misfortune; recurring nightmares or disturbed sleep; failing health despite medical treatment; business collapses; or if troubles started after a conflict with a specific person—these can be signs of negative influence. Rather than guessing, go through the",
-        "aLinkText": "Muttu process",
-        "aPost": ", where Ambotti Thampuran identifies the specific affliction and advises accordingly."
-      },
-      {
-        "q": "Can I perform this homam as a preventive measure?",
-        "a": "Yes. Many devotees perform Pratyangira Homam once a year as a spiritual “cleanse” to remove accumulated negative energies and strengthen their protective aura, even without specific afflictions. It is accessible as a regular protective practice throughout the year."
-      },
-      {
-        "q": "Do I need to be present in person?",
-        "a": "While physical presence is always preferred and more effective, the homam can be performed on your behalf with your name, nakshatra, and gotra. Sacred ash (vibhuti) and other prasadam will be dispatched to your address after the ritual."
-      },
-      {
-        "q": "How many sessions are needed?",
-        "a": "This is entirely individual—there's no fixed number that applies to everyone. Devotees are advised to go through the Muttu process first, which reveals the specific nature and depth of the affliction and allows Ambotti Thampuran to recommend the right course accordingly."
-      },
-      {
-        "q": "What preparations should I make before attending?",
-        "a": "Observe all temple protocols: no alcohol, no non-vegetarian food on the day, maintain purity guidelines. Wear traditional attire if attending in person. Bring details of your nakshatra and gotra. Arrive with a clear intention of what you wish to be protected from or resolved."
-      }
+      { "q": "How do I know if I need Pratyangira Homam?", "aPre": "If you are experiencing sudden, unexplained misfortune; recurring nightmares or disturbed sleep; failing health despite medical treatment; business collapses; or if troubles started after a conflict with a specific person—these can be signs of negative influence. Rather than guessing, go through the", "aLinkText": "Muttu process", "aPost": ", where Ambotti Thampuran identifies the specific affliction and advises accordingly." },
+      { "q": "Can I perform this homam as a preventive measure?", "a": "Yes. Many devotees perform Pratyangira Homam once a year as a spiritual “cleanse” to remove accumulated negative energies and strengthen their protective aura, even without specific afflictions. It is accessible as a regular protective practice throughout the year." },
+      { "q": "Do I need to be present in person?", "a": "While physical presence is always preferred and more effective, the homam can be performed on your behalf with your name, nakshatra, and gotra. Sacred ash (vibhuti) and other prasadam will be dispatched to your address after the ritual." },
+      { "q": "How many sessions are needed?", "a": "This is entirely individual—there's no fixed number that applies to everyone. Devotees are advised to go through the Muttu process first, which reveals the specific nature and depth of the affliction and allows Ambotti Thampuran to recommend the right course accordingly." },
+      { "q": "What preparations should I make before attending?", "a": "Observe all temple protocols: no alcohol, no non-vegetarian food on the day, maintain purity guidelines. Wear traditional attire if attending in person. Bring details of your nakshatra and gotra. Arrive with a clear intention of what you wish to be protected from or resolved." }
     ]
   },
   "gallery": {
