@@ -14,16 +14,17 @@ if (!LOCALES.includes(lang as any)) {
 }
 
 // Reuse the existing pages under /<locale>/... — no duplicate page files needed.
-// Admin, API, and booking flows are excluded: they have their own session/auth
-// handling and were never meant to be served under a locale prefix.
+// Admin, API, and booking flows are deliberately NOT matched here (not just
+// filtered out): they have their own session/auth handling and were never
+// meant to be served under a locale prefix. Listing directories positively
+// (rather than globbing everything and subtracting with '!../admin/**' etc.)
+// also avoids a dev-server quirk where Vite still registers excluded pages'
+// scoped <style> tags against this route's module graph, leaking their CSS
+// (e.g. admin/login's centered flex body) onto every public page in dev mode.
 const pages = import.meta.glob([
-  '../**/*.astro',
-  '!../admin/**',
-  '!../api/**',
-  '!../muttu-booking/**',
-  '!../book/**',
-  '!../confirmation/**',
-  '!../print/**',
+  '../*.astro',
+  '../poojas/*.astro',
+  '../support/*.astro',
 ]);
 
 const stem = slug === '' ? 'index' : slug;

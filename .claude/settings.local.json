@@ -9,7 +9,27 @@
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:4321/images/temple%20main%20entrance.jpg\")",
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(git rm *)",
+      "Bash(git remote *)",
+      "Bash(git branch *)",
+      "Bash(git push *)",
+      "Read(//home/sage/Downloads/nagayakshi-complete-package/nagayakshi-astro/src/pages/**)",
+      "Read(//home/sage/Downloads/nagayakshi-complete-package/nagayakshi-astro/src/pages/poojas/**)",
+      "Bash(npm run *)",
+      "Bash(sed -i \"s|url\\('https://images.unsplash.com/photo-1604514628550-d9d57f965ff0[^']*'\\)|url\\('/images/temple%20main%20entrance.jpg'\\)|g\" poojas.astro)",
+      "Bash(sed -i \"s|url\\('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09[^']*'\\)|url\\('/images/temple1.jpg'\\)|g\" support.astro)",
+      "Bash(sed -i \"s|url\\('https://images.unsplash.com/photo-1604514628550-d9d57f965ff0[^']*'\\)|url\\('/images/Ambotti.jpg'\\)|g\" thampuran.astro)",
+      "Bash(sed -i \"s|url\\('https://images.unsplash.com/photo-1548013146-72479768bada[^']*'\\)|url\\('/images/temple.jpg'\\)|g\" visit.astro)",
+      "Bash(sed -i 's|https://images.unsplash.com/photo-1566073771259-6a8506099945[^\"]*\"|/images/Ambotti.jpg\"|g' thampuran.astro)",
+      "Bash(python3 -)",
+      "Bash(~/.nvm/nvm-exec npx *)",
+      "Bash(npx astro *)",
+      "Bash(node_modules/.bin/astro build *)",
+      "Read(//usr/local/bin/**)",
+      "Read(//home/sage/.nvm/versions/node/**)",
+      "Read(//home/linuxbrew/.linuxbrew/bin/**)",
+      "Bash(export PATH=\"/home/sage/.nvm/versions/node/v18.17.0/bin:$PATH\")"
     ]
   }
 }

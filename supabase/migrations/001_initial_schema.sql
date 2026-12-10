@@ -369,7 +369,8 @@ BEGIN
   IF v_booking.status NOT IN ('pending','payment_init') THEN
     RAISE EXCEPTION 'Booking cannot be confirmed in status: %', v_booking.status;
   END IF;
-  IF v_booking.expires_at < NOW() THEN
+  -- Only enforce expiry for online bookings; phone bookings are confirmed manually by admin
+  IF v_booking.booking_type = 'online' AND v_booking.expires_at < NOW() THEN
     RAISE EXCEPTION 'Booking reservation has expired';
   END IF;
 
@@ -534,3 +535,14 @@ CREATE POLICY "Own screenshot readable" ON storage.objects FOR SELECT
   USING (bucket_id = 'payment-screenshots' AND (auth.uid()::TEXT = (storage.foldername(name))[1] OR is_admin()));
 CREATE POLICY "Admin manage screenshots" ON storage.objects FOR ALL
   USING (bucket_id = 'payment-screenshots' AND is_admin());
+
+-- ============================================================
+-- CRON JOB (run in Supabase Dashboard → Database → Extensions → pg_cron)
+-- ============================================================
+-- Enable extension first (once per project):
+--   CREATE EXTENSION IF NOT EXISTS pg_cron;
+--   GRANT USAGE ON SCHEMA cron TO postgres;
+--
+-- Then schedule token expiry cleanup to run every minute:
+--   SELECT cron.schedule('release-expired-tokens', '* * * * *',
+--     $$SELECT release_expired_tokens()$$);

@@ -1,0 +1,15 @@
+{
+  "hero": {
+    "eyebrow": "Vazhipadu",
+    "title": "Vazhipadu Offerings",
+    "subtitle": "Book traditional vazhipadus at Vishwanagayakshi Kavu and Shankarodath Kavu — choose any number of offerings and complete them in a single, secure payment."
+  },
+  "intro": {
+    "title": "Choose Your Vazhipadu",
+    "text": "Select from the temple's full vazhipadu list across both kavus below. Add as many offerings as you wish — the devotee details and payment are completed once, for the whole selection."
+  },
+  "payment": {
+    "title": "Complete Your Offering",
+    "text": "Fill in the devotee's details below. Your sankalpa will be performed in this name and nakshatra, and a receipt will be sent to the email provided."
+  }
+}

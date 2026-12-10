@@ -47,6 +47,16 @@ body {
   line-height: 1.7;
   border-top: 12px solid var(--laterite-red);
   overflow-x: hidden;
+  /* In Astro's dev server, unrelated pages' scoped <style> blocks (e.g.
+     admin/login.astro's centered flex body) can get injected into every
+     page's document and win the cascade by load order. Pin the public
+     site's layout-critical body properties so they can't be hijacked.
+     (Verified this does not happen in the production build.) */
+  display: block !important;
+  min-height: 0 !important;
+  align-items: normal !important;
+  justify-content: normal !important;
+  padding: 0 !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -445,5 +455,212 @@ h1, h2, h3, h4, h5, h6 {
   .btn-offering-submit {
     font-size: 1rem;
     padding: 1rem;
+  }
+}
+
+/* Vazhipadu cart booking */
+.vazhipadu-tabs {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.vazhipadu-tab {
+  flex: 1;
+  min-width: 220px;
+  padding: 1rem 1.2rem;
+  border: 2px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--bg-base);
+  color: var(--text-muted);
+  font-family: 'Source Serif 4', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  transition: all 0.2s ease;
+}
+
+.vazhipadu-tab:hover {
+  border-color: var(--laterite-red);
+  color: var(--laterite-red);
+}
+
+.vazhipadu-tab-active {
+  border-color: var(--laterite-red);
+  background: var(--bg-alt);
+  color: var(--laterite-red);
+}
+
+.vazhipadu-tab-subtitle {
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.75;
+}
+
+.vazhipadu-item-list {
+  border: 2px solid var(--border-light);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.vazhipadu-item-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.3rem;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-base);
+  transition: background 0.2s ease;
+}
+
+.vazhipadu-item-list > .vazhipadu-item-row:last-child {
+  border-bottom: none;
+}
+
+.vazhipadu-item-row-active {
+  background: var(--bg-alt);
+}
+
+.vazhipadu-item-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.vazhipadu-item-name {
+  font-family: 'Source Serif 4', serif;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.vazhipadu-item-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.vazhipadu-item-price {
+  font-weight: 700;
+  color: var(--laterite-red);
+  white-space: nowrap;
+}
+
+.vazhipadu-item-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.vazhipadu-item-stepper button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--border-light);
+  background: var(--bg-base);
+  color: var(--laterite-red);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.vazhipadu-item-stepper button:hover:not(:disabled) {
+  background: var(--laterite-red);
+  color: var(--bg-base);
+  border-color: var(--laterite-red);
+}
+
+.vazhipadu-item-stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.vazhipadu-item-stepper span {
+  min-width: 1.4rem;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.vazhipadu-cart {
+  background: var(--bg-alt);
+  border: 2px solid var(--border-light);
+  border-radius: 14px;
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.vazhipadu-cart-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--laterite-red);
+  margin-bottom: 0.8rem;
+}
+
+.vazhipadu-cart-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.vazhipadu-cart-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.vazhipadu-cart-line {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+}
+
+.vazhipadu-cart-remove {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.vazhipadu-cart-remove:hover {
+  color: var(--laterite-red);
+}
+
+.vazhipadu-cart-total {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-light);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--laterite-red);
+}
+
+.vazhipadu-form-card {
+  margin-top: 0;
+}
+
+@media (max-width: 640px) {
+  .vazhipadu-item-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .vazhipadu-tab {
+    min-width: 100%;
   }
 }

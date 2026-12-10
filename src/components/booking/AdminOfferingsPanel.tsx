@@ -16,6 +16,7 @@ interface Offering {
   address: string;
   purpose: string;
   amount: number; // paise
+  items: { id: string; name: string; unit_amount: number; qty: number }[] | null;
   status: 'pending' | 'payment_init' | 'paid' | 'failed';
   razorpay_payment_id: string | null;
   email_sent_at: string | null;
