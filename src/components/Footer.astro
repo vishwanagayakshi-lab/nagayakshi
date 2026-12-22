@@ -14,7 +14,10 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
     <div class="footer-about">
       <h3>Nagayakshi Temple</h3>
       <p>{t.aboutText}</p>
-      <p><strong>Trust Reg: 222/IV/2023</strong></p>
+      <p class="footer-legal-entity">
+        <strong>Ambotti Thampuran Shankarodath Kovilakam Trust</strong><br>
+        Trust Reg: 222/IV/2023
+      </p>
     </div>
     <div class="footer-section">
       <h4>{t.quickLinksHeading}</h4>
@@ -55,7 +58,7 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
     </div>
   </div>
   <div class="footer-bottom">
-    <p>&copy; {currentYear} Sree Pulikkal Vishwanagayakshi Temple. {t.rightsReserved}</p>
+    <p>&copy; {currentYear} Sree Pulikkal Vishwanagayakshi Temple, managed by Ambotti Thampuran Shankarodath Kovilakam Trust. {t.rightsReserved}</p>
     <ul class="footer-legal-links">
       <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
       <li><a href="/privacy-policy">Privacy Policy</a></li>

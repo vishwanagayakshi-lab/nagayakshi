@@ -72,7 +72,7 @@ export async function generateReceiptPDF(data: ReceiptData): Promise<Buffer> {
     y += 26;
 
     doc.fillColor(MUTED).font('Helvetica').fontSize(8)
-      .text('Reg. No: 222/IV/2023', M, y, { width: W - 2 * M, align: 'center' });
+      .text('Ambotti Thampuran Shankarodath Kovilakam Trust  |  Reg. No: 222/IV/2023', M, y, { width: W - 2 * M, align: 'center' });
     y += 12;
     doc.text('Thekkumpuram, Kavilpad, Olavakkode, Palakkad - 678012, Kerala', M, y, { width: W - 2 * M, align: 'center' });
     y += 11;
