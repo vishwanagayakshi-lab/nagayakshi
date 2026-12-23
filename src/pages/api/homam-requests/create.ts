@@ -12,9 +12,9 @@ const schema = z.object({
   email:          z.string().trim().email('Enter a valid email address'),
   city:           z.string().trim().max(120).optional(),
   address:        z.string().trim().max(500).optional(),
-  homam_type:     z.string().trim().min(2).max(200),
+  homam_type:     z.string().trim().min(2).max(1000),
   preferred_date: z.string().trim().max(20).optional(),
-  message:        z.string().trim().max(1000).optional(),
+  message:        z.string().trim().max(2500).optional(),
 });
 
 function generateRequestRef(): string {

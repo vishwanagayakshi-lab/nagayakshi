@@ -1,0 +1,118 @@
+---
+// Home-page card linking to the Pooja Request form (homams and special poojas
+// on a date of the devotee's choosing; monthly and annual poojas follow the calendar).
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+const locale = Astro.currentLocale ?? 'en';
+
+const TEXT: Record<string, { label: string; title: string; desc: string; cta: string; note: string; calendar: string }> = {
+  en: {
+    label: 'Pooja Request',
+    title: 'Request a Homam or Pooja',
+    desc: 'Book Ganapathi, Sudarshana, Mrityunjaya or Panjastra homam on a date that suits you — or register your interest in special events like Navagraha Homam, Guruthi Pooja and Kala Sarpa Bali, and we will email you when they are scheduled.',
+    cta: 'Request a Pooja',
+    note: 'Monthly poojas follow the',
+    calendar: 'temple calendar',
+  },
+  ml: {
+    label: 'പൂജ അപേക്ഷ',
+    title: 'ഹോമത്തിനോ പൂജയ്ക്കോ അപേക്ഷിക്കുക',
+    desc: 'ഗണപതി ഹോമം, സുദർശന ഹോമം, മൃത്യുഞ്ജയ ഹോമം, പഞ്ചാസ്ത്ര ഹോമം എന്നിവ നിങ്ങൾക്ക് സൗകര്യമുള്ള തീയതിയിൽ ബുക്ക് ചെയ്യാം. നവഗ്രഹ ഹോമം, ഗുരുതി പൂജ, കാലസർപ്പബലി തുടങ്ങിയ വിശേഷ ചടങ്ങുകൾക്ക് താൽപര്യം അറിയിക്കൂ — തീയതി നിശ്ചയിക്കുമ്പോൾ ഇമെയിൽ വഴി അറിയിക്കും.',
+    cta: 'പൂജയ്ക്ക് അപേക്ഷിക്കുക',
+    note: 'മാസപൂജകൾ',
+    calendar: 'ക്ഷേത്ര കലണ്ടർ പ്രകാരം',
+  },
+  ta: {
+    label: 'பூஜை கோரிக்கை',
+    title: 'ஹோமம் அல்லது பூஜைக்கு கோரிக்கை',
+    desc: 'கணபதி ஹோமம், சுதர்சன ஹோமம், மிருத்யுஞ்சய ஹோமம், பஞ்சாஸ்திர ஹோமம் ஆகியவற்றை உங்களுக்கு வசதியான தேதியில் கோரலாம். நவகிரக ஹோமம், குருதி பூஜை, கால சர்ப்ப பலி போன்ற சிறப்பு நிகழ்வுகளுக்கு உங்கள் விருப்பத்தைப் பதிவு செய்யுங்கள் — தேதி முடிவானதும் மின்னஞ்சல் மூலம் தெரிவிப்போம்.',
+    cta: 'பூஜைக்கு கோரிக்கை',
+    note: 'மாதாந்திர பூஜைகள்',
+    calendar: 'கோவில் நாட்காட்டியின்படி',
+  },
+  te: {
+    label: 'పూజ అభ్యర్థన',
+    title: 'హోమం లేదా పూజ కోసం అభ్యర్థించండి',
+    desc: 'గణపతి హోమం, సుదర్శన హోమం, మృత్యుంజయ హోమం, పంచాస్త్ర హోమం మీకు అనుకూలమైన తేదీన అభ్యర్థించవచ్చు. నవగ్రహ హోమం, గురుతి పూజ, కాల సర్ప బలి వంటి ప్రత్యేక కార్యక్రమాలకు మీ ఆసక్తిని నమోదు చేయండి — తేదీ నిర్ణయించగానే ఇమెయిల్ ద్వారా తెలియజేస్తాము.',
+    cta: 'పూజ కోసం అభ్యర్థించండి',
+    note: 'మాసిక పూజలు',
+    calendar: 'ఆలయ క్యాలెండర్ ప్రకారం',
+  },
+  kn: {
+    label: 'ಪೂಜಾ ಮನವಿ',
+    title: 'ಹೋಮ ಅಥವಾ ಪೂಜೆಗಾಗಿ ಮನವಿ',
+    desc: 'ಗಣಪತಿ ಹೋಮ, ಸುದರ್ಶನ ಹೋಮ, ಮೃತ್ಯುಂಜಯ ಹೋಮ, ಪಂಚಾಸ್ತ್ರ ಹೋಮವನ್ನು ನಿಮಗೆ ಅನುಕೂಲವಾದ ದಿನಾಂಕದಂದು ಕೋರಬಹುದು. ನವಗ್ರಹ ಹೋಮ, ಗುರುತಿ ಪೂಜೆ, ಕಾಲ ಸರ್ಪ ಬಲಿಯಂತಹ ವಿಶೇಷ ಕಾರ್ಯಕ್ರಮಗಳಿಗೆ ನಿಮ್ಮ ಆಸಕ್ತಿಯನ್ನು ನೋಂದಾಯಿಸಿ — ದಿನಾಂಕ ನಿಗದಿಯಾದಾಗ ಇಮೇಲ್ ಮೂಲಕ ತಿಳಿಸುತ್ತೇವೆ.',
+    cta: 'ಪೂಜೆಗಾಗಿ ಮನವಿ ಸಲ್ಲಿಸಿ',
+    note: 'ಮಾಸಿಕ ಪೂಜೆಗಳು',
+    calendar: 'ದೇವಾಲಯ ಕ್ಯಾಲೆಂಡರ್ ಪ್ರಕಾರ',
+  },
+  hi: {
+    label: 'पूजा हेतु निवेदन',
+    title: 'होम या पूजा हेतु निवेदन करें',
+    desc: 'गणपति होम, सुदर्शन होम, मृत्युंजय होम और पंचास्त्र होम अपनी सुविधा की तिथि पर करवाएं। नवग्रह होम, गुरुति पूजा, काल सर्प बलि जैसे विशेष आयोजनों के लिए अपनी रुचि दर्ज करें — तिथि तय होने पर हम ईमेल से सूचित करेंगे।',
+    cta: 'पूजा हेतु निवेदन करें',
+    note: 'मासिक पूजाएं',
+    calendar: 'मंदिर कैलेंडर के अनुसार',
+  },
+};
+const t = TEXT[locale] ?? TEXT.en;
+---
+
+<section class="preqcard-section">
+  <div class="preqcard">
+    <div class="preqcard-icon" aria-hidden="true">🪔</div>
+    <div class="preqcard-text">
+      <span class="preqcard-label">{t.label}</span>
+      <h2>{t.title}</h2>
+      <p>{t.desc}</p>
+      <p class="preqcard-note">{t.note} <a href={getRelativeLocaleUrl(locale, 'calendar')}>{t.calendar}</a>.</p>
+    </div>
+    <a href={getRelativeLocaleUrl(locale, 'support/pooja-request')} class="preqcard-cta">{t.cta} →</a>
+  </div>
+</section>
+
+<style>
+  .preqcard-section { padding: 0 1.5rem 3rem; background: var(--bg-base); }
+  .preqcard {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1.75rem;
+    align-items: center;
+    background: var(--bg-alt, #fff);
+    border: 1px solid var(--border-light);
+    border-left: 6px solid var(--laterite-red);
+    border-radius: 16px;
+    padding: 2rem 2.25rem;
+    box-shadow: 0 8px 24px rgba(82, 14, 9, 0.08);
+  }
+  .preqcard-icon { font-size: 2.8rem; line-height: 1; }
+  .preqcard-label { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem; color: var(--saffron, #b35900); font-weight: 700; }
+  .preqcard h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    color: var(--laterite-red);
+    margin: 0.3rem 0 0.6rem;
+    line-height: 1.15;
+  }
+  .preqcard p { margin: 0; line-height: 1.6; color: var(--text-muted); }
+  .preqcard-note { margin-top: 0.6rem !important; font-size: 0.88rem; }
+  .preqcard-note a { color: var(--laterite-red); font-weight: 700; }
+  .preqcard-cta {
+    display: inline-block;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    background: var(--laterite-red);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .preqcard-cta:hover { background: var(--laterite-dark); }
+  @media (max-width: 760px) {
+    .preqcard { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.5rem 1.25rem; text-align: center; border-left-width: 1px; border-top: 5px solid var(--laterite-red); }
+    .preqcard-cta { justify-self: center; white-space: normal; }
+  }
+</style>

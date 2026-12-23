@@ -114,7 +114,7 @@ const otherLocaleHref = getRelativeLocaleUrl(locale === 'ml' ? 'en' : 'ml', 'cal
 
 <script>
   import type { CalDay } from '../lib/calendarModel';
-  import { UI, MONTHS, WEEKDAYS, NAKSHATRA_NAMES, tithiName, mlDate, mlDateLong, moonEvent, mlMonthSpan } from '../lib/calendarModel';
+  import { UI, MONTHS, WEEKDAYS, NAKSHATRA_NAMES, tithiName, mlDate, mlDateLong, moonEvent, mlMonthSpan, ordinal } from '../lib/calendarModel';
   import { CATEGORY_INFO, CATEGORY_ORDER, type TempleEvent, type CalLocale, type EventCategory } from '../lib/templeCalendar';
   import { MOON_LABEL } from '../lib/calendarModel';
 
@@ -242,7 +242,7 @@ const otherLocaleHref = getRelativeLocaleUrl(locale === 'ml' ? 'en' : 'ml', 'cal
       <div class="tcal-day-head">
         <div class="tcal-day-num">${dt.getDate()}</div>
         <div>
-          <div class="tcal-day-date">${WEEKDAYS[L][dt.getDay()]}, ${MONTHS[L][dt.getMonth()]} ${dt.getFullYear()}</div>
+          <div class="tcal-day-date">${WEEKDAYS[L][dt.getDay()]}, ${L === 'ml' ? `${MONTHS.ml[dt.getMonth()]} ${dt.getDate()},` : `${ordinal(dt.getDate())} ${MONTHS.en[dt.getMonth()]}`} ${dt.getFullYear()}</div>
           <div class="tcal-day-ml">${esc(mlDateLong(day, L))}</div>
         </div>
       </div>
@@ -267,10 +267,10 @@ const otherLocaleHref = getRelativeLocaleUrl(locale === 'ml' ? 'en' : 'ml', 'cal
       const dt = new Date(year, month, d);
       html += `
         <div class="tcal-agenda-day${date === todayIso ? ' tcal-today' : ''}">
-          <button type="button" class="tcal-agenda-date" data-date="${date}">
+          <div class="tcal-agenda-date">
             <span class="tcal-agenda-num">${d}</span>
             <span class="tcal-agenda-dow">${WEEKDAYS[L][dt.getDay()]}</span>
-          </button>
+          </div>
           <div class="tcal-agenda-body">
             <div class="tcal-agenda-meta">${esc(mlDate(day, L))} · ${esc(NAKSHATRA_NAMES[L][day.n])} · ${esc(tithiName(day.t, L))}</div>
             <ul class="tcal-evlist">${evs.map(eventRow).join('')}</ul>
@@ -283,6 +283,8 @@ const otherLocaleHref = getRelativeLocaleUrl(locale === 'ml' ? 'en' : 'ml', 'cal
   function render() {
     renderHeader();
     if (view === 'month') renderGrid(); else renderAgenda();
+    // Agenda already lists each day's details; the day panel would only show an unselected 1st.
+    dayPanel.hidden = view === 'agenda';
     renderDay();
   }
 
@@ -624,7 +626,6 @@ const otherLocaleHref = getRelativeLocaleUrl(locale === 'ml' ? 'en' : 'ml', 'cal
     font: inherit;
     background: none;
     border: none;
-    cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;

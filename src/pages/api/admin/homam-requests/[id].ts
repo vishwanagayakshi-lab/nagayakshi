@@ -13,9 +13,9 @@ const actionSchema = z.discriminatedUnion('action', [
     email:          z.string().trim().email(),
     city:           z.string().trim().max(120).optional().nullable(),
     address:        z.string().trim().max(500).optional().nullable(),
-    homam_type:     z.string().trim().min(2).max(200),
+    homam_type:     z.string().trim().min(2).max(1000),
     preferred_date: z.string().trim().max(20).optional().nullable(),
-    message:        z.string().trim().max(1000).optional().nullable(),
+    message:        z.string().trim().max(2500).optional().nullable(),
   }),
   z.object({
     action: z.literal('set_status'),

@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { toast, Toaster } from 'sonner';
 import { fmtDate, fmtDateTime } from '@/lib/utils';
 import { NAKSHATRAS, getNakshatraByKey, nakshatraLabel } from '@/lib/nakshatra';
-import { HOMAM_TYPES } from '@/lib/homams';
+import { ADMIN_HOMAM_TYPES } from '@/lib/homams';
 import AdminTable, { type ColConfig } from '@/components/admin/AdminTable';
 
 interface HomamRequest {
@@ -254,7 +254,7 @@ function RequestDetailModal({ request, onClose, onChanged }: { request: HomamReq
             <div>
               <label style={{ display: 'block', fontSize: 11, color: '#64748b', marginBottom: 4 }}>Homam / Pooja</label>
               <select style={{ ...inputStyle, background: '#fff' }} value={form.homam_type} onChange={e => setForm(f => ({ ...f, homam_type: e.target.value }))}>
-                {HOMAM_TYPES.map(h => <option key={h} value={h}>{h}</option>)}
+                {(ADMIN_HOMAM_TYPES.includes(form.homam_type) ? ADMIN_HOMAM_TYPES : [form.homam_type, ...ADMIN_HOMAM_TYPES]).map(h => <option key={h} value={h}>{h}</option>)}
               </select>
             </div>
             <div>

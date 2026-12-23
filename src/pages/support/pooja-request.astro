@@ -10,6 +10,7 @@ const locale = Astro.currentLocale ?? 'en';
 const t = tPage('pooja-request', locale);
 const { title: seoTitle, description: seoDescription } = pageMeta(locale, t);
 const defaultHomam = Astro.url.searchParams.get('homam') ?? '';
+const defaultMode = Astro.url.searchParams.get('type') ?? '';
 ---
 
 <Layout title={seoTitle} description={seoDescription}>
@@ -50,7 +51,7 @@ const defaultHomam = Astro.url.searchParams.get('homam') ?? '';
         </p>
       </div>
 
-      <HomamRequestForm defaultHomam={defaultHomam} client:load />
+      <HomamRequestForm defaultHomam={defaultHomam} defaultMode={defaultMode} client:load />
 
     </div>
   </section>

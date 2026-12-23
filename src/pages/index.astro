@@ -9,6 +9,7 @@ const t = tPage('home', locale);
 const { title: seoTitle, description: seoDescription } = pageMeta(locale, t);
 const href = (path: string) => getRelativeLocaleUrl(locale, path);
 import CalendarCard from '../components/CalendarCard.astro';
+import PoojaRequestCard from '../components/PoojaRequestCard.astro';
 ---
 
 <Layout title={seoTitle} description={seoDescription}>
@@ -75,6 +76,7 @@ import CalendarCard from '../components/CalendarCard.astro';
 
   <!-- Sacred Offerings -->
   <CalendarCard />
+  <PoojaRequestCard />
 
   <section class="offerings-section">
     <div class="section-header">

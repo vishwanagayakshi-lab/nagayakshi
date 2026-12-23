@@ -86,7 +86,7 @@ export const UI = {
     newMoonAt: (t: string) => `New moon day. Exact new moon at ${t} IST.`,
     fullMoon: 'Full moon day.',
     newMoon: 'New moon day.',
-    kollam: (k: number) => `${k} ME`,
+    kollam: (k: number) => `Kollavarsham ${k}`,
     langSwitch: 'മലയാളത്തിൽ കാണുക',
     poojaLink: 'Pooja details & booking',
   },
@@ -141,11 +141,18 @@ export function mlDate(day: CalDay, locale: CalLocale): string {
   return `${ML_MONTHS[locale][day.m]} ${day.md}`;
 }
 
-/** Long Malayalam date with Kollam year. */
+/** English ordinal: 1st, 2nd, 3rd, 4th, 11th, 21st… */
+export function ordinal(n: number): string {
+  const v = n % 100;
+  const suf = v >= 11 && v <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th';
+  return `${n}${suf}`;
+}
+
+/** Long Malayalam date with Kollam year, e.g. "Malayalam date: 17th Dhanu, Kollavarsham 1202". */
 export function mlDateLong(day: CalDay, locale: CalLocale): string {
   return locale === 'ml'
     ? `${UI.ml.kollam(day.k)} ${ML_MONTHS.ml[day.m]} ${day.md}`
-    : `${ML_MONTHS.en[day.m]} ${day.md}, ${UI.en.kollam(day.k)}`;
+    : `Malayalam date: ${ordinal(day.md)} ${ML_MONTHS.en[day.m]}, ${UI.en.kollam(day.k)}`;
 }
 
 /** Event shown for a Pournami / Amavasya day, in the same shape as temple events. */

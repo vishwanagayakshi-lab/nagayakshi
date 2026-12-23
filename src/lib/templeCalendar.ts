@@ -57,8 +57,8 @@ export const CATEGORY_INFO: Record<EventCategory, { label: Text; description: Te
   sankrama: {
     label: { en: 'Sankrama Pooja', ml: 'സംക്രമ പൂജ' },
     description: {
-      en: 'Monthly Sankrama Pooja and Darshan of Ambotti Thampuran (Malayalam month 1)',
-      ml: 'മാസ സംക്രമ പൂജയും അമ്പോറ്റി തമ്പുരാന്റെ ദർശനവും (മലയാള മാസം 1)',
+      en: 'Monthly Sankrama Pooja and Darshan of Ambotti Thampuran (first day of the Malayalam month)',
+      ml: 'മാസ സംക്രമ പൂജയും അമ്പോറ്റി തമ്പുരാന്റെ ദർശനവും (മലയാള മാസം ഒന്നാം തീയതി)',
     },
   },
 };
@@ -87,12 +87,12 @@ const EVENTS_2027: TempleEvent[] = [
   ], ['sarva-karya-siddhi-puja']),
   // Malayalam month 1. Medam 1 (April 15) is Vishu and is listed under special poojas.
   ...([
-    ['2027-01-15', 'Makaram 1', 'മകരം 1'], ['2027-02-13', 'Kumbham 1', 'കുംഭം 1'],
-    ['2027-03-15', 'Meenam 1', 'മീനം 1'], ['2027-05-15', 'Edavam 1', 'ഇടവം 1'],
-    ['2027-06-16', 'Mithunam 1', 'മിഥുനം 1'], ['2027-07-17', 'Karkidakam 1', 'കർക്കിടകം 1'],
-    ['2027-08-18', 'Chingam 1', 'ചിങ്ങം 1'], ['2027-09-18', 'Kanni 1', 'കന്നി 1'],
-    ['2027-10-18', 'Thulam 1', 'തുലാം 1'], ['2027-11-17', 'Vrischikam 1', 'വൃശ്ചികം 1'],
-    ['2027-12-17', 'Dhanu 1', 'ധനു 1'],
+    ['2027-01-15', 'Makaram', 'മകരം'], ['2027-02-13', 'Kumbham', 'കുംഭം'],
+    ['2027-03-15', 'Meenam', 'മീനം'], ['2027-05-15', 'Edavam', 'ഇടവം'],
+    ['2027-06-16', 'Mithunam', 'മിഥുനം'], ['2027-07-17', 'Karkidakam', 'കർക്കിടകം'],
+    ['2027-08-18', 'Chingam', 'ചിങ്ങം'], ['2027-09-18', 'Kanni', 'കന്നി'],
+    ['2027-10-18', 'Thulam', 'തുലാം'], ['2027-11-17', 'Vrischikam', 'വൃശ്ചികം'],
+    ['2027-12-17', 'Dhanu', 'ധനു'],
   ] as const).map(([date, en, ml]) =>
     ev(date, 'sankrama', t(`Sankrama Pooja · ${en}`, `സംക്രമ പൂജ · ${ml}`), CATEGORY_INFO.sankrama.description)),
 

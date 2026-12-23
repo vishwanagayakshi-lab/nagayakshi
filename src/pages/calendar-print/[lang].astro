@@ -57,11 +57,11 @@ const glance = Array.from({ length: 12 }, (_, m) => ({
     // Vishu (Medam 1) is the Sankrama day in April.
     if (c === 'sankrama' && !evs.length) {
       const medam1 = days.find((d) => Number(d.d.slice(5, 7)) === m + 1 && d.md === 1);
-      if (medam1) return [`${Number(medam1.d.slice(8))} · ${mlDate(medam1, L)}`];
+      if (medam1) return [`${Number(medam1.d.slice(8))} · ${ML_MONTHS[L][medam1.m]}`];
     }
     return evs.map((e) => {
       const day = dayBy.get(e.date)!;
-      return c === 'sankrama' ? `${Number(e.date.slice(8))} · ${mlDate(day, L)}` : String(Number(e.date.slice(8)));
+      return c === 'sankrama' ? `${Number(e.date.slice(8))} · ${ML_MONTHS[L][day.m]}` : String(Number(e.date.slice(8)));
     });
   }),
 }));
