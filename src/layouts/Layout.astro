@@ -2,16 +2,20 @@
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_NAME, OG_LOCALE } from '../i18n/seo';
+import { ogImageFor } from '../lib/ogImages';
 import '../styles/global.css';
 
 export interface Props {
   title: string;
   description?: string;
+  /** Override the link-preview image (path under /public). */
+  image?: string;
 }
 
 const locale = (Astro.currentLocale ?? 'en') as keyof typeof SITE_NAME;
-const { title, description = SITE_NAME[locale] } = Astro.props;
-const ogImage = new URL('/images/temple%20main%20entrance.jpg', Astro.site ?? Astro.url).href;
+const { title, description = SITE_NAME[locale], image } = Astro.props;
+// Each page has its own preview image, so forwarded links look distinct in WhatsApp.
+const ogImage = new URL(image ?? ogImageFor(Astro.url.pathname, locale), Astro.site ?? Astro.url).href;
 ---
 
 <!DOCTYPE html>
@@ -30,6 +34,11 @@ const ogImage = new URL('/images/temple%20main%20entrance.jpg', Astro.site ?? As
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:image" content={ogImage}>
+  <meta property="og:image:secure_url" content={ogImage}>
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={title}>
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
