@@ -15,7 +15,7 @@ export interface Props {
 const locale = (Astro.currentLocale ?? 'en') as keyof typeof SITE_NAME;
 const { title, description = SITE_NAME[locale], image } = Astro.props;
 // Each page has its own preview image, so forwarded links look distinct in WhatsApp.
-const ogImage = new URL(image ?? ogImageFor(Astro.url.pathname, locale), Astro.site ?? Astro.url).href;
+const ogImage = new URL(image ?? ogImageFor(Astro.url.pathname, locale), 'https://www.nagayakshi.org').href;
 ---
 
 <!DOCTYPE html>
