@@ -1,0 +1,8 @@
+---
+// Pre-built Malayalam calendar. Without this file /ml/calendar would be served
+// by the server-rendered [lang] route, recomputing a year of panchang per visit.
+// The page reads the locale ('ml') from the URL.
+import Calendar from '../calendar.astro';
+export const prerender = true;
+---
+<Calendar />
