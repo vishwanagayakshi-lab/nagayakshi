@@ -1,0 +1,95 @@
+---
+// "Upcoming dates" strip for a pooja page, fed from the temple calendar
+// (events tagged with this page's slug). Past dates are dropped in the browser
+// so the list stays current without a rebuild; hidden when nothing is left.
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { TEMPLE_EVENTS, CATEGORY_INFO } from '../lib/templeCalendar';
+
+interface Props { page: string }
+const { page } = Astro.props;
+
+const locale = Astro.currentLocale ?? 'en';
+const evLocale = locale === 'ml' ? 'ml' : 'en';
+
+const TEXT: Record<string, { heading: string; cta: string }> = {
+  en: { heading: 'Upcoming dates at the temple', cta: 'View temple calendar' },
+  ml: { heading: 'ക്ഷേത്രത്തിലെ വരാനിരിക്കുന്ന തീയതികൾ', cta: 'ക്ഷേത്ര കലണ്ടർ കാണുക' },
+  ta: { heading: 'கோவிலில் வரவிருக்கும் தேதிகள்', cta: 'கோவில் நாட்காட்டியைப் பார்க்க' },
+  te: { heading: 'ఆలయంలో రాబోయే తేదీలు', cta: 'ఆలయ క్యాలెండర్ చూడండి' },
+  kn: { heading: 'ದೇವಾಲಯದಲ್ಲಿ ಮುಂಬರುವ ದಿನಾಂಕಗಳು', cta: 'ದೇವಾಲಯ ಕ್ಯಾಲೆಂಡರ್ ನೋಡಿ' },
+  hi: { heading: 'मंदिर में आगामी तिथियां', cta: 'मंदिर कैलेंडर देखें' },
+};
+const t = TEXT[locale] ?? TEXT.en;
+
+const fmt = new Intl.DateTimeFormat(`${locale}-IN`, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const items = TEMPLE_EVENTS.filter((e) => e.pages?.includes(page)).map((e) => ({
+  date: e.date,
+  label: fmt.format(new Date(e.date + 'T00:00:00Z')),
+  title: e.title[evLocale],
+  cat: e.category,
+  catLabel: CATEGORY_INFO[e.category].label[evLocale],
+}));
+---
+
+{items.length > 0 && (
+  <section class="updates" data-upcoming>
+    <div class="updates-inner">
+      <div class="updates-head">
+        <h2>{t.heading}</h2>
+        <a href={getRelativeLocaleUrl(locale, 'calendar')}>{t.cta} →</a>
+      </div>
+      <ul>
+        {items.map((e) => (
+          <li data-date={e.date} class={`updates-c-${e.cat}`}>
+            <span class="updates-date">{e.label}</span>
+            <span class="updates-title">{e.title}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<script>
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  document.querySelectorAll<HTMLElement>('[data-upcoming]').forEach((section) => {
+    const rows = [...section.querySelectorAll<HTMLElement>('li[data-date]')];
+    let shown = 0;
+    for (const li of rows) {
+      const keep = li.dataset.date! >= today && shown < 6;
+      li.hidden = !keep;
+      if (keep) shown++;
+    }
+    if (!shown) section.hidden = true;
+  });
+</script>
+
+<style is:global>
+  .updates { background: var(--bg-alt, #f4ece1); padding: 2.5rem 1.5rem; }
+  .updates-inner { max-width: 1100px; margin: 0 auto; }
+  .updates-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; margin-bottom: 1.25rem; }
+  .updates-head h2 { font-family: 'Cormorant Garamond', 'Noto Sans Malayalam', serif; font-size: clamp(1.5rem, 3vw, 2rem); color: var(--laterite-red, #7a1912); margin: 0; }
+  .updates-head a { color: var(--laterite-red, #7a1912); font-weight: 700; text-decoration: none; }
+  .updates-head a:hover { text-decoration: underline; }
+  .updates ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
+  .updates li {
+    background: #fff;
+    border: 1px solid var(--border-light, #dcbfa6);
+    border-left: 5px solid var(--c, #b35900);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .updates li[hidden] { display: none; }
+  .updates-date { font-weight: 700; color: var(--text-dark, #2d1810); }
+  .updates-title { font-size: 0.9rem; color: var(--text-muted, #5e4334); }
+  .updates-c-festival { --c: #8b2635; }
+  .updates-c-special { --c: #b35900; }
+  .updates-c-ayilyam { --c: #0d5c3d; }
+  .updates-c-pooyam { --c: #1d5f8a; }
+  .updates-c-sarvaishwarya { --c: #6b3a8e; }
+  .updates-c-sankrama { --c: #8a6512; }
+</style>

@@ -35,6 +35,9 @@ importers:
       astro:
         specifier: ^7.0.6
         version: 7.3.3(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)(@types/node@24.13.6)(@vercel/functions@3.9.8)(jiti@2.7.0)
+      astronomy-engine:
+        specifier: ^2.1.19
+        version: 2.1.19
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -1342,6 +1345,9 @@ packages:
     peerDependenciesMeta:
       '@astrojs/markdown-remark':
         optional: true
+
+  astronomy-engine@2.1.19:
+    resolution: {integrity: sha512-8yWKNf7UeNbH458h3sAJ6ZgAjE5jTXp/mNNRFoC20j2SHwZIjAQeEsBB2Q3uCFRaTCCJRv33K2XhkhZQMXoX6w==}
 
   async-sema@3.1.1:
     resolution: {integrity: sha512-tLRNUXati5MFePdAk8dw7Qt7DpxPB60ofAgn8WRhW6a2rcimZnYBP9oxHiv0OHy+Wz7kPMG+t4LGdt31+4EmGg==}
@@ -3760,6 +3766,8 @@ snapshots:
       - tsx
       - uploadthing
       - yaml
+
+  astronomy-engine@2.1.19: {}
 
   async-sema@3.1.1: {}
 

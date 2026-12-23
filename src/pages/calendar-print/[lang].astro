@@ -1,0 +1,367 @@
+---
+// Printable temple calendar (A4 landscape), one page per month plus a
+// year-at-a-glance cover. Rendered to PDF by scripts/calendar-pdf.mjs; not
+// linked from the site and not indexed.
+import { buildCalendarDays } from '../../lib/calendarData';
+import {
+  UI, MONTHS, WEEKDAYS, ML_MONTHS, NAKSHATRA_NAMES, MOON_LABEL,
+  tithiName, mlDate, mlMonthSpan, moonEvent, type CalDay,
+} from '../../lib/calendarModel';
+import { TEMPLE_EVENTS, CATEGORY_INFO, CATEGORY_ORDER, CALENDAR_YEARS, type CalLocale, type TempleEvent, type EventCategory } from '../../lib/templeCalendar';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'ml' } }];
+}
+
+const L = Astro.params.lang as CalLocale;
+const ui = UI[L];
+const year = Math.min(...CALENDAR_YEARS);
+const days = buildCalendarDays(year, year);
+const dayBy = new Map(days.map((d) => [d.d, d]));
+const pad = (n: number) => String(n).padStart(2, '0');
+const iso = (m: number, d: number) => `${year}-${pad(m + 1)}-${pad(d)}`;
+
+const eventsOn = (date: string): TempleEvent[] => TEMPLE_EVENTS.filter((e) => e.date === date);
+
+// Month pages
+const months = Array.from({ length: 12 }, (_, m) => {
+  const firstDow = new Date(Date.UTC(year, m, 1)).getUTCDay();
+  const dim = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
+  const cells: (CalDay | null)[] = [];
+  for (let i = 0; i < firstDow; i++) cells.push(null);
+  for (let d = 1; d <= dim; d++) cells.push(dayBy.get(iso(m, d)) ?? null);
+  while (cells.length % 7) cells.push(null);
+  const list: { day: CalDay; ev: TempleEvent }[] = [];
+  for (let d = 1; d <= dim; d++) {
+    const day = dayBy.get(iso(m, d))!;
+    for (const ev of eventsOn(day.d)) list.push({ day, ev });
+    const mo = moonEvent(day);
+    if (mo) list.push({ day, ev: mo });
+  }
+  return {
+    m,
+    cells,
+    rows: cells.length / 7,
+    span: mlMonthSpan(dayBy.get(iso(m, 1))!, dayBy.get(iso(m, dim))!, L),
+    list,
+  };
+});
+
+// Year-at-a-glance table, as in the temple's printed calendar
+const monthlyCols: EventCategory[] = ['pooyam', 'ayilyam', 'sarvaishwarya', 'sankrama'];
+const shortMonth = (m: number) => (L === 'ml' ? MONTHS.ml[m] : MONTHS.en[m]);
+const glance = Array.from({ length: 12 }, (_, m) => ({
+  m,
+  cols: monthlyCols.map((c) => {
+    const evs = TEMPLE_EVENTS.filter((e) => e.category === c && Number(e.date.slice(5, 7)) === m + 1);
+    // Vishu (Medam 1) is the Sankrama day in April.
+    if (c === 'sankrama' && !evs.length) {
+      const medam1 = days.find((d) => Number(d.d.slice(5, 7)) === m + 1 && d.md === 1);
+      if (medam1) return [`${Number(medam1.d.slice(8))} · ${mlDate(medam1, L)}`];
+    }
+    return evs.map((e) => {
+      const day = dayBy.get(e.date)!;
+      return c === 'sankrama' ? `${Number(e.date.slice(8))} · ${mlDate(day, L)}` : String(Number(e.date.slice(8)));
+    });
+  }),
+}));
+const annual = TEMPLE_EVENTS.filter((e) => e.category === 'special' || e.category === 'festival');
+const fmtDate = (date: string) => `${Number(date.slice(8))} ${shortMonth(Number(date.slice(5, 7)) - 1)}`;
+
+const catLabel = (c: string) =>
+  c === 'pournami' || c === 'amavasya' ? MOON_LABEL[c][L] : CATEGORY_INFO[c as EventCategory].label[L];
+const legendKeys = [...CATEGORY_ORDER, 'pournami', 'amavasya'];
+---
+
+<!DOCTYPE html>
+<html lang={L}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>{ui.title(year)} — {ui.templeName}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=block" />
+</head>
+<body class={`lang-${L}`}>
+
+  <!-- Cover: year at a glance -->
+  <section class="page cover">
+    <header class="brand">
+      <div>
+        <div class="brand-name">{ui.templeName}</div>
+        <div class="brand-sub">{ui.templeAddress} · {ui.phone}</div>
+      </div>
+      <div class="brand-year">{ui.title(year)}</div>
+    </header>
+
+    <h2 class="cover-title">{ui.eyebrow} {year}</h2>
+
+    <div class="cover-grid">
+      <table class="glance">
+        <thead>
+          <tr>
+            <th></th>
+            {monthlyCols.map((c) => (
+              <th class={`c-${c}`}>
+                <span class="th-label">{CATEGORY_INFO[c].label[L]}</span>
+                <span class="th-desc">{CATEGORY_INFO[c].description[L]}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {glance.map((row) => (
+            <tr>
+              <th>{shortMonth(row.m)}</th>
+              {row.cols.map((vals) => <td>{vals.length ? vals.join(', ') : '—'}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="annual">
+        <h3>{CATEGORY_INFO.festival.label[L]} · {CATEGORY_INFO.special.label[L]}</h3>
+        <ul>
+          {annual.map((e) => (
+            <li class={`c-${e.category}`}>
+              <span class="an-date">{fmtDate(e.date)}</span>
+              <span class="an-text">
+                <b>{e.title[L]}</b>{e.details ? <span> — {e.details[L]}</span> : null}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>{ui.note}</span>
+    </footer>
+  </section>
+
+  <!-- One page per month -->
+  {months.map((mo) => (
+    <section class="page month">
+      <header class="brand">
+        <div>
+          <div class="brand-name">{ui.templeName}</div>
+          <div class="brand-sub">{ui.templeAddress} · {ui.phone}</div>
+        </div>
+        <div class="month-head">
+          <div class="month-name">{MONTHS[L][mo.m]} {year}</div>
+          <div class="month-ml">{mo.span}</div>
+        </div>
+      </header>
+
+      <div class="month-body">
+        <table class={`grid rows-${mo.rows}`}>
+          <thead>
+            <tr>{WEEKDAYS[L].map((w, i) => <th class={i === 0 ? 'sun' : ''}>{w}</th>)}</tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: mo.rows }, (_, r) => (
+              <tr>
+                {mo.cells.slice(r * 7, r * 7 + 7).map((day, c) => day ? (
+                  <td class={c === 0 ? 'sun' : ''}>
+                    <div class="cell-head">
+                      <span class="num">{Number(day.d.slice(8))}</span>
+                      {day.mo && <span class={`moon moon-${day.mo}`}></span>}
+                      <span class={`ml${day.md === 1 ? ' ml-start' : ''}`}>
+                        {day.md === 1 || Number(day.d.slice(8)) === 1 ? mlDate(day, L) : day.md}
+                      </span>
+                    </div>
+                    <div class="star">{NAKSHATRA_NAMES[L][day.n]}</div>
+                    <div class="cell-evs">
+                      {eventsOn(day.d).map((e) => <div class={`ev c-${e.category}`}>{e.title[L]}</div>)}
+                    </div>
+                  </td>
+                ) : <td class="empty"></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <aside class="side">
+          <h3>{ui.monthEvents}</h3>
+          <ul class="side-list">
+            {mo.list.map(({ day, ev }) => (
+              <li class={`c-${ev.category}`}>
+                <span class="sl-date">
+                  <b>{Number(day.d.slice(8))}</b>
+                  <span>{WEEKDAYS[L][new Date(day.d + 'T00:00:00Z').getUTCDay()].slice(0, L === 'ml' ? 10 : 3)}</span>
+                </span>
+                <span class="sl-text">
+                  <b>{ev.title[L]}</b>
+                  {ev.details && ev.details[L] !== ev.title[L] && ev.category !== ('pournami' as EventCategory) && ev.category !== ('amavasya' as EventCategory) && <span class="sl-details">{ev.details[L]}</span>}
+                  <span class="sl-meta">{mlDate(day, L)} · {NAKSHATRA_NAMES[L][day.n]} · {tithiName(day.t, L)}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+
+      <footer class="foot">
+        <ul class="legend">
+          {legendKeys.map((k) => (
+            <li><span class={`sw c-${k}${k === 'pournami' || k === 'amavasya' ? ' round' : ''}`}></span>{catLabel(k)}</li>
+          ))}
+        </ul>
+        <span class="foot-note">{ui.note}</span>
+      </footer>
+    </section>
+  ))}
+</body>
+</html>
+
+<style is:global>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Source Sans 3', 'Noto Sans Malayalam', sans-serif;
+    color: #2d1810;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: #ddd;
+  }
+  body.lang-ml { font-family: 'Noto Sans Malayalam', 'Source Sans 3', sans-serif; }
+
+  .c-festival { --c: #8b2635; }
+  .c-special { --c: #b35900; }
+  .c-ayilyam { --c: #0d5c3d; }
+  .c-pooyam { --c: #1d5f8a; }
+  .c-sarvaishwarya { --c: #6b3a8e; }
+  .c-sankrama { --c: #8a6512; }
+  .c-pournami { --c: #d4a017; }
+  .c-amavasya { --c: #2d1810; }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    padding: 9mm 10mm 7mm;
+    background: #fdfaf6;
+    display: flex;
+    flex-direction: column;
+    gap: 4mm;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    margin: 0 auto;
+  }
+  @media screen { .page { margin: 10mm auto; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2); } }
+
+  /* Header */
+  .brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #7a1912;
+    padding-bottom: 2.5mm;
+  }
+  .brand-name { font-family: 'Cormorant Garamond', 'Noto Sans Malayalam', serif; font-weight: 700; font-size: 17pt; color: #7a1912; line-height: 1.1; }
+  .lang-ml .brand-name { font-family: 'Noto Sans Malayalam', sans-serif; font-size: 14pt; }
+  .brand-sub { font-size: 8pt; color: #5e4334; margin-top: 1mm; }
+  .brand-year { font-family: 'Cormorant Garamond', 'Noto Sans Malayalam', serif; font-size: 18pt; font-weight: 700; color: #b8895e; }
+  .lang-ml .brand-year { font-family: 'Noto Sans Malayalam', sans-serif; font-size: 13pt; }
+  .month-head { text-align: right; }
+  .month-name { font-family: 'Cormorant Garamond', 'Noto Sans Malayalam', serif; font-size: 26pt; font-weight: 700; color: #7a1912; line-height: 1; }
+  .lang-ml .month-name { font-family: 'Noto Sans Malayalam', sans-serif; font-size: 20pt; }
+  .month-ml { font-size: 10pt; color: #5e4334; font-weight: 600; margin-top: 1mm; }
+
+  /* Month grid */
+  .month-body { flex: 1; display: grid; grid-template-columns: 1fr 72mm; gap: 5mm; min-height: 0; }
+  .grid { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }
+  .grid th {
+    background: #7a1912;
+    color: #fff;
+    font-size: 8.5pt;
+    font-weight: 700;
+    padding: 1.5mm 0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    height: 7mm;
+  }
+  .lang-ml .grid th { text-transform: none; letter-spacing: 0; }
+  .grid th.sun { background: #8b2635; }
+  .grid td {
+    border: 0.3mm solid #dcbfa6;
+    vertical-align: top;
+    padding: 1mm 1.2mm;
+    background: #fff;
+    overflow: hidden;
+  }
+  .grid td.sun .num { color: #8b2635; }
+  .grid td.empty { background: #f4ece1; }
+  .cell-head { display: flex; align-items: center; gap: 1.2mm; }
+  .num { font-size: 13pt; font-weight: 700; line-height: 1; }
+  .ml { margin-left: auto; font-size: 7pt; color: #5e4334; }
+  .ml-start { color: #7a1912; font-weight: 700; }
+  .star { font-size: 6.8pt; color: #6e7f66; margin-top: 0.5mm; }
+  .moon { width: 3mm; height: 3mm; border-radius: 50%; flex: none; }
+  .moon-pournami { background: radial-gradient(circle at 35% 35%, #fff6cf, #d4a017); box-shadow: 0 0 0 0.25mm #b8860b; }
+  .moon-amavasya { background: #2d1810; }
+  .cell-evs { display: flex; flex-direction: column; gap: 0.6mm; margin-top: 0.8mm; }
+  .ev {
+    font-size: 6.6pt;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #fff;
+    background: var(--c);
+    border-radius: 0.8mm;
+    padding: 0.4mm 1mm;
+  }
+
+  /* Side list */
+  .side { border-left: 0.3mm solid #dcbfa6; padding-left: 4mm; display: flex; flex-direction: column; min-height: 0; }
+  .side h3 { margin: 0 0 2mm; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.06em; color: #7a1912; }
+  .lang-ml .side h3 { text-transform: none; letter-spacing: 0; }
+  .side-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.1mm; }
+  .side-list li { display: flex; gap: 2mm; border-left: 1mm solid var(--c); padding-left: 1.8mm; }
+  .sl-date { display: flex; flex-direction: column; align-items: center; min-width: 8mm; font-size: 6.5pt; color: #5e4334; line-height: 1.1; }
+  .sl-date b { font-size: 10pt; color: #2d1810; }
+  .sl-text { display: flex; flex-direction: column; font-size: 6.9pt; line-height: 1.2; }
+  .sl-text b { font-size: 7.5pt; }
+  .sl-details { color: #5e4334; }
+  .sl-meta { color: #8a7666; font-size: 6.5pt; }
+
+  /* Cover */
+  .cover-title { margin: 0; font-family: 'Cormorant Garamond', 'Noto Sans Malayalam', serif; font-size: 20pt; color: #7a1912; text-align: center; }
+  .lang-ml .cover-title { font-family: 'Noto Sans Malayalam', sans-serif; font-size: 15pt; }
+  .cover-grid { flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; min-height: 0; }
+  .glance { width: 100%; border-collapse: collapse; font-size: 8.5pt; table-layout: fixed; }
+  .glance th, .glance td { border: 0.3mm solid #dcbfa6; padding: 1.3mm 1.8mm; text-align: center; }
+  .glance thead th { background: var(--c); color: #fff; vertical-align: top; }
+  .glance thead th:first-child { background: #7a1912; width: 22mm; }
+  .th-label { display: block; font-weight: 700; font-size: 8.5pt; }
+  .th-desc { display: block; font-weight: 400; font-size: 6.3pt; opacity: 0.9; margin-top: 0.6mm; line-height: 1.2; }
+  .glance tbody th { background: #f4ece1; text-align: left; font-weight: 700; }
+  .glance tbody tr:nth-child(even) td { background: #fbf6ef; }
+  .annual h3 { margin: 0 0 2mm; font-size: 9.5pt; color: #7a1912; text-transform: uppercase; letter-spacing: 0.05em; }
+  .lang-ml .annual h3 { text-transform: none; letter-spacing: 0; }
+  .annual ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9mm; font-size: 7.6pt; line-height: 1.25; }
+  .annual li { display: flex; gap: 2mm; border-left: 1mm solid var(--c); padding-left: 1.8mm; }
+  .an-date { min-width: 17mm; flex: none; white-space: nowrap; font-weight: 700; color: #5e4334; }
+  .lang-ml .an-date { min-width: 23mm; }
+  .an-text span { color: #5e4334; }
+
+  /* Footer */
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1mm 4mm;
+    border-top: 0.3mm solid #dcbfa6;
+    padding-top: 1.8mm;
+    font-size: 6.8pt;
+    color: #5e4334;
+  }
+  .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 1mm 3.5mm; margin: 0; padding: 0; }
+  .legend li { display: flex; align-items: center; gap: 1.2mm; }
+  .sw { width: 3mm; height: 3mm; border-radius: 0.6mm; background: var(--c); display: inline-block; }
+  .sw.round { border-radius: 50%; }
+  .sw.c-pournami { background: radial-gradient(circle at 35% 35%, #fff6cf, #d4a017); box-shadow: 0 0 0 0.25mm #b8860b; }
+  .foot-note { flex-basis: 100%; }
+</style>

@@ -1,0 +1,679 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { buildCalendarDays } from '../lib/calendarData';
+import { UI, MOON_LABEL, WEEKDAYS_SHORT, pdfPath } from '../lib/calendarModel';
+import { TEMPLE_EVENTS, CATEGORY_INFO, CATEGORY_ORDER, CALENDAR_YEARS, type CalLocale } from '../lib/templeCalendar';
+
+const locale: CalLocale = Astro.currentLocale === 'ml' ? 'ml' : 'en';
+const ui = UI[locale];
+const firstYear = Math.min(...CALENDAR_YEARS);
+const lastYear = Math.max(...CALENDAR_YEARS);
+
+const data = {
+  locale,
+  days: buildCalendarDays(firstYear, lastYear),
+  events: TEMPLE_EVENTS,
+  range: { first: firstYear, last: lastYear },
+  // Locale-aware base for links to an event's pooja page.
+  poojaHref: getRelativeLocaleUrl(locale, 'poojas'),
+};
+
+const legend = [
+  ...CATEGORY_ORDER.map((key) => ({ key, label: CATEGORY_INFO[key].label[locale] })),
+  { key: 'pournami', label: MOON_LABEL.pournami[locale] },
+  { key: 'amavasya', label: MOON_LABEL.amavasya[locale] },
+];
+const otherLocaleHref = getRelativeLocaleUrl(locale === 'ml' ? 'en' : 'ml', 'calendar');
+---
+
+<Layout
+  title={`${ui.title(firstYear)} | ${ui.templeName}`}
+  description={ui.subtitle}
+>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" />
+
+  <section class="tcal-hero">
+    <div class="tcal-eyebrow">{ui.eyebrow}</div>
+    <h1>{ui.title(firstYear)}</h1>
+    <p>{ui.subtitle}</p>
+    <div class="tcal-hero-actions">
+      <span class="tcal-dl-label">{ui.downloadPdf}:</span>
+      <a class="tcal-dl" href={pdfPath(firstYear, 'en')} download>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {ui.downloadEn}
+      </a>
+      <a class="tcal-dl" href={pdfPath(firstYear, 'ml')} download lang="ml">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {ui.downloadMl}
+      </a>
+      <a class="tcal-lang" href={otherLocaleHref}>{ui.langSwitch}</a>
+    </div>
+  </section>
+
+  <div class={`tcal tcal-lang-${locale}`} id="tcal" lang={locale}>
+    <div class="tcal-toolbar">
+      <div class="tcal-nav">
+        <button type="button" class="tcal-btn" data-action="today">{ui.today}</button>
+        <button type="button" class="tcal-icon-btn" data-action="prev" aria-label={ui.prevMonth}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="tcal-icon-btn" data-action="next" aria-label={ui.nextMonth}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="tcal-title">
+          <h2 id="tcal-month" aria-live="polite"></h2>
+          <div id="tcal-mlmonth" class="tcal-subtitle"></div>
+        </div>
+      </div>
+      <div class="tcal-views" role="tablist" aria-label={ui.viewLabel}>
+        <button type="button" role="tab" class="tcal-view" data-view="month" aria-selected="true">{ui.month}</button>
+        <button type="button" role="tab" class="tcal-view" data-view="agenda" aria-selected="false">{ui.agenda}</button>
+      </div>
+    </div>
+
+    <div class="tcal-layout">
+      <div class="tcal-main">
+        <div id="tcal-month-view">
+          <div class="tcal-weekdays" aria-hidden="true">
+            {WEEKDAYS_SHORT[locale].map((w) => <div>{w}</div>)}
+          </div>
+          <div class="tcal-grid" id="tcal-grid" role="grid" aria-labelledby="tcal-month"></div>
+        </div>
+        <div id="tcal-agenda-view" class="tcal-agenda" hidden></div>
+      </div>
+
+      <aside class="tcal-side">
+        <section class="tcal-day" id="tcal-day" aria-live="polite"></section>
+
+        <section class="tcal-legend">
+          <h3>{ui.showOnCalendar}</h3>
+          <ul>
+            {legend.map((l) => (
+              <li>
+                <label>
+                  <input type="checkbox" checked data-filter={l.key} />
+                  <span class={`tcal-swatch tcal-c-${l.key}`}></span>
+                  {l.label}
+                </label>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <p class="tcal-note">
+      {ui.note}
+    </p>
+  </div>
+
+  <script type="application/json" id="tcal-data" set:html={JSON.stringify(data)} />
+</Layout>
+
+<script>
+  import type { CalDay } from '../lib/calendarModel';
+  import { UI, MONTHS, WEEKDAYS, NAKSHATRA_NAMES, tithiName, mlDate, mlDateLong, moonEvent, mlMonthSpan } from '../lib/calendarModel';
+  import { CATEGORY_INFO, CATEGORY_ORDER, type TempleEvent, type CalLocale, type EventCategory } from '../lib/templeCalendar';
+  import { MOON_LABEL } from '../lib/calendarModel';
+
+  type Data = { locale: CalLocale; days: CalDay[]; events: TempleEvent[]; range: { first: number; last: number }; poojaHref: string };
+
+  const data: Data = JSON.parse(document.getElementById('tcal-data')!.textContent!);
+  const L = data.locale;
+  const ui = UI[L];
+  const root = document.getElementById('tcal')!;
+  const grid = document.getElementById('tcal-grid')!;
+  const monthEl = document.getElementById('tcal-month')!;
+  const mlMonthEl = document.getElementById('tcal-mlmonth')!;
+  const dayPanel = document.getElementById('tcal-day')!;
+  const monthView = document.getElementById('tcal-month-view')!;
+  const agendaView = document.getElementById('tcal-agenda-view')!;
+
+  const dayByDate = new Map(data.days.map((d) => [d.d, d]));
+  const eventsByDate = new Map<string, TempleEvent[]>();
+  for (const e of data.events) {
+    if (!eventsByDate.has(e.date)) eventsByDate.set(e.date, []);
+    eventsByDate.get(e.date)!.push(e);
+  }
+
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const iso = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  const isMoon = (c: string) => c === 'pournami' || c === 'amavasya';
+  const catLabel = (c: string) => isMoon(c) ? MOON_LABEL[c as 'pournami' | 'amavasya'][L] : CATEGORY_INFO[c as EventCategory].label[L];
+
+  const now = new Date();
+  const todayIso = iso(now.getFullYear(), now.getMonth(), now.getDate());
+
+  const filters = new Set<string>([...CATEGORY_ORDER, 'pournami', 'amavasya']);
+
+  function clampMonth(y: number, m: number): [number, number] {
+    if (y < data.range.first) return [data.range.first, 0];
+    if (y > data.range.last) return [data.range.last, 11];
+    return [y, m];
+  }
+  const hash = location.hash.match(/^#(\d{4})-(\d{2})$/);
+  let [year, month] = hash ? clampMonth(+hash[1], +hash[2] - 1) : clampMonth(now.getFullYear(), now.getMonth());
+  let selected = dayByDate.has(todayIso) ? todayIso : iso(year, month, 1);
+  let view: 'month' | 'agenda' = 'month';
+
+  function visibleEvents(date: string): TempleEvent[] {
+    const day = dayByDate.get(date);
+    const list = (eventsByDate.get(date) ?? []).filter((e) => filters.has(e.category));
+    const mo = day && moonEvent(day);
+    if (mo && filters.has(mo.category)) list.push(mo);
+    return list;
+  }
+
+  function renderHeader() {
+    monthEl.textContent = `${MONTHS[L][month]} ${year}`;
+    const first = dayByDate.get(iso(year, month, 1));
+    const last = dayByDate.get(iso(year, month, new Date(year, month + 1, 0).getDate()));
+    mlMonthEl.textContent = first && last ? mlMonthSpan(first, last, L) : '';
+    root.querySelector<HTMLButtonElement>('[data-action="prev"]')!.disabled = year === data.range.first && month === 0;
+    root.querySelector<HTMLButtonElement>('[data-action="next"]')!.disabled = year === data.range.last && month === 11;
+    history.replaceState(null, '', `#${year}-${pad(month + 1)}`);
+  }
+
+  function renderGrid() {
+    const firstDow = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const cells = Math.ceil((firstDow + daysInMonth) / 7) * 7;
+    let html = '';
+    for (let i = 0; i < cells; i++) {
+      const dt = new Date(year, month, i - firstDow + 1);
+      const date = iso(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      const inMonth = dt.getMonth() === month;
+      const day = dayByDate.get(date);
+      const evs = day ? visibleEvents(date) : [];
+      const isSel = date === selected;
+      const showMl = day && (day.md === 1 || dt.getDate() === 1 || i === 0);
+      const moonIcon = day?.mo && filters.has(day.mo)
+        ? `<span class="tcal-moon tcal-moon-${day.mo}" title="${esc(MOON_LABEL[day.mo][L])}"></span>` : '';
+      const chips = evs.filter((e) => !isMoon(e.category));
+      const maxChips = 3;
+      const chipHtml = chips.slice(0, maxChips).map((e) =>
+        `<span class="tcal-chip tcal-c-${e.category}">${esc(e.title[L])}</span>`).join('');
+      const more = chips.length > maxChips ? `<span class="tcal-more">${ui.more(chips.length - maxChips)}</span>` : '';
+      const dots = chips.map((e) => `<span class="tcal-dot tcal-c-${e.category}"></span>`).join('');
+      const label = `${WEEKDAYS[L][dt.getDay()]}, ${dt.getDate()} ${MONTHS[L][dt.getMonth()]}${evs.length ? `, ${ui.events(evs.length)}` : ''}`;
+      html += `
+        <button type="button" role="gridcell" class="tcal-cell${inMonth ? '' : ' tcal-out'}${date === todayIso ? ' tcal-today' : ''}${isSel ? ' tcal-sel' : ''}${day ? '' : ' tcal-nodata'}"
+          data-date="${date}" aria-label="${esc(label)}" aria-selected="${isSel}" ${day ? '' : 'disabled'}>
+          <span class="tcal-cell-head">
+            <span class="tcal-num">${dt.getDate()}</span>
+            ${moonIcon}
+          </span>
+          ${day ? `<span class="tcal-ml${showMl ? ' tcal-ml-strong' : ''}">${showMl ? esc(mlDate(day, L)) : day.md}</span>` : ''}
+          ${day ? `<span class="tcal-star">${esc(NAKSHATRA_NAMES[L][day.n])}</span>` : ''}
+          <span class="tcal-chips">${chipHtml}${more}</span>
+          <span class="tcal-dots">${dots}</span>
+        </button>`;
+    }
+    grid.innerHTML = html;
+  }
+
+  function eventLinks(e: TempleEvent): string {
+    if (!e.pages?.[0]) return '';
+    return `<div class="tcal-ev-links"><a class="tcal-ev-book" href="${data.poojaHref.replace(/\/?$/, '/')}${e.pages[0]}">${esc(ui.poojaLink)} →</a></div>`;
+  }
+
+  function eventRow(e: TempleEvent): string {
+    return `
+      <li class="tcal-ev tcal-c-${e.category}">
+        <span class="tcal-ev-bar"></span>
+        <div>
+          <div class="tcal-ev-title">${esc(e.title[L])}</div>
+          ${e.details && e.details[L] !== e.title[L] ? `<div class="tcal-ev-details">${esc(e.details[L])}</div>` : ''}
+          <div class="tcal-ev-cat">${esc(catLabel(e.category))}</div>
+          ${eventLinks(e)}
+        </div>
+      </li>`;
+  }
+
+  function renderDay() {
+    const day = dayByDate.get(selected);
+    if (!day) { dayPanel.innerHTML = ''; return; }
+    const dt = new Date(selected + 'T00:00:00');
+    const evs = visibleEvents(selected);
+    dayPanel.innerHTML = `
+      <div class="tcal-day-head">
+        <div class="tcal-day-num">${dt.getDate()}</div>
+        <div>
+          <div class="tcal-day-date">${WEEKDAYS[L][dt.getDay()]}, ${MONTHS[L][dt.getMonth()]} ${dt.getFullYear()}</div>
+          <div class="tcal-day-ml">${esc(mlDateLong(day, L))}</div>
+        </div>
+      </div>
+      <dl class="tcal-panchang">
+        <div><dt>${ui.nakshatra}</dt><dd>${esc(NAKSHATRA_NAMES[L][day.n])}</dd></div>
+        <div><dt>${ui.tithi}</dt><dd>${esc(tithiName(day.t, L))}</dd></div>
+        <div><dt>${ui.sunrise}</dt><dd>${day.sr} IST</dd></div>
+      </dl>
+      ${evs.length ? `<ul class="tcal-evlist">${evs.map(eventRow).join('')}</ul>` : `<p class="tcal-empty">${ui.noEvents}</p>`}
+    `;
+  }
+
+  function renderAgenda() {
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    let html = '';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = iso(year, month, d);
+      const day = dayByDate.get(date);
+      if (!day) continue;
+      const evs = visibleEvents(date);
+      if (!evs.length) continue;
+      const dt = new Date(year, month, d);
+      html += `
+        <div class="tcal-agenda-day${date === todayIso ? ' tcal-today' : ''}">
+          <button type="button" class="tcal-agenda-date" data-date="${date}">
+            <span class="tcal-agenda-num">${d}</span>
+            <span class="tcal-agenda-dow">${WEEKDAYS[L][dt.getDay()]}</span>
+          </button>
+          <div class="tcal-agenda-body">
+            <div class="tcal-agenda-meta">${esc(mlDate(day, L))} · ${esc(NAKSHATRA_NAMES[L][day.n])} · ${esc(tithiName(day.t, L))}</div>
+            <ul class="tcal-evlist">${evs.map(eventRow).join('')}</ul>
+          </div>
+        </div>`;
+    }
+    agendaView.innerHTML = html || `<p class="tcal-empty">${ui.noEventsMonth}</p>`;
+  }
+
+  function render() {
+    renderHeader();
+    if (view === 'month') renderGrid(); else renderAgenda();
+    renderDay();
+  }
+
+  function go(delta: number) {
+    const d = new Date(year, month + delta, 1);
+    [year, month] = clampMonth(d.getFullYear(), d.getMonth());
+    const sel = new Date(selected + 'T00:00:00');
+    if (sel.getFullYear() !== year || sel.getMonth() !== month) {
+      selected = year === now.getFullYear() && month === now.getMonth() ? todayIso : iso(year, month, 1);
+    }
+    render();
+  }
+
+  root.addEventListener('click', (ev) => {
+    const target = ev.target as HTMLElement;
+    const action = target.closest<HTMLElement>('[data-action]')?.dataset.action;
+    if (action === 'prev') return go(-1);
+    if (action === 'next') return go(1);
+    if (action === 'today') {
+      [year, month] = clampMonth(now.getFullYear(), now.getMonth());
+      selected = dayByDate.has(todayIso) ? todayIso : iso(year, month, 1);
+      return render();
+    }
+    const viewBtn = target.closest<HTMLElement>('[data-view]');
+    if (viewBtn) {
+      view = viewBtn.dataset.view as 'month' | 'agenda';
+      root.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-selected', String(b === viewBtn)));
+      monthView.hidden = view !== 'month';
+      agendaView.hidden = view !== 'agenda';
+      return render();
+    }
+    const cell = target.closest<HTMLElement>('[data-date]');
+    if (cell) {
+      selected = cell.dataset.date!;
+      const d = new Date(selected + 'T00:00:00');
+      if (d.getMonth() !== month) [year, month] = [d.getFullYear(), d.getMonth()];
+      render();
+      if (window.matchMedia('(max-width: 900px)').matches) {
+        dayPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+  });
+
+  root.addEventListener('change', (ev) => {
+    const input = ev.target as HTMLInputElement;
+    if (!input.dataset.filter) return;
+    if (input.checked) filters.add(input.dataset.filter); else filters.delete(input.dataset.filter);
+    render();
+  });
+
+  // Swipe left/right on the grid to change month (mobile).
+  let touchX: number | null = null;
+  let touchY = 0;
+  grid.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+  grid.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchX = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+  });
+
+  render();
+</script>
+
+<style is:global>
+  .tcal-hero {
+    background: linear-gradient(135deg, var(--laterite-dark), var(--laterite-red));
+    color: var(--cream);
+    text-align: center;
+    padding: 7rem 1.5rem 3rem;
+  }
+  .tcal-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    margin-bottom: 0.75rem;
+  }
+  .tcal-hero h1 {
+    font-family: var(--font-cormorant);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    color: var(--gold-light);
+    margin: 0 0 0.75rem;
+  }
+  .tcal-hero p { max-width: 640px; margin: 0 auto; line-height: 1.6; opacity: 0.92; }
+  .tcal-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  .tcal-dl-label { font-size: 0.9rem; opacity: 0.9; }
+  .tcal-dl, .tcal-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .tcal-dl { background: var(--gold-light); color: var(--laterite-dark); }
+  .tcal-dl:hover { background: #fff; }
+  .tcal-lang { border: 1px solid rgba(255, 210, 133, 0.6); color: var(--gold-light); }
+  .tcal-lang:hover { background: rgba(255, 255, 255, 0.1); }
+  [lang="ml"], .tcal-lang-ml .tcal-title h2, .tcal-lang-ml .tcal-day-num {
+    font-family: 'Noto Sans Malayalam', 'Source Serif 4', sans-serif;
+  }
+  html[lang="ml"] .tcal-hero h1 { font-family: 'Noto Sans Malayalam', sans-serif; font-weight: 700; }
+
+  .tcal {
+    --c-festival: #8b2635;
+    --c-special: #b35900;
+    --c-ayilyam: #0d5c3d;
+    --c-pooyam: #1d5f8a;
+    --c-sarvaishwarya: #6b3a8e;
+    --c-sankrama: #8a6512;
+    --c-pournami: #d4a017;
+    --c-amavasya: #2d1810;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+    color: var(--text-dark);
+  }
+  .tcal-c-festival { --c: var(--c-festival); }
+  .tcal-c-special { --c: var(--c-special); }
+  .tcal-c-ayilyam { --c: var(--c-ayilyam); }
+  .tcal-c-pooyam { --c: var(--c-pooyam); }
+  .tcal-c-sarvaishwarya { --c: var(--c-sarvaishwarya); }
+  .tcal-c-sankrama { --c: var(--c-sankrama); }
+  .tcal-c-pournami { --c: var(--c-pournami); }
+  .tcal-c-amavasya { --c: var(--c-amavasya); }
+
+  /* Toolbar */
+  .tcal-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .tcal-nav { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+  .tcal-btn, .tcal-view {
+    font: inherit;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-light);
+    background: #fff;
+    color: var(--text-dark);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .tcal-btn:hover, .tcal-view:hover, .tcal-icon-btn:hover:not(:disabled) { background: var(--bg-alt); }
+  .tcal-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text-dark);
+  }
+  .tcal-icon-btn:disabled { opacity: 0.3; cursor: default; }
+  .tcal-title { margin-left: 0.5rem; min-width: 0; }
+  .tcal-title h2 {
+    font-family: var(--font-cormorant);
+    font-size: 1.75rem;
+    line-height: 1.1;
+    margin: 0;
+    color: var(--laterite-red);
+    white-space: nowrap;
+  }
+  .tcal-subtitle { font-size: 0.85rem; color: var(--text-muted); }
+  .tcal-views { display: flex; gap: 0; }
+  .tcal-view { border-radius: 0; }
+  .tcal-view:first-child { border-radius: 999px 0 0 999px; }
+  .tcal-view:last-child { border-radius: 0 999px 999px 0; border-left: none; }
+  .tcal-view[aria-selected="true"] { background: var(--laterite-red); border-color: var(--laterite-red); color: #fff; }
+
+  /* Layout */
+  .tcal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  /* Month grid */
+  .tcal-main {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .tcal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .tcal-weekdays div {
+    text-align: center;
+    padding: 0.6rem 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .tcal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .tcal-cell {
+    font: inherit;
+    text-align: left;
+    background: #fff;
+    border: none;
+    border-right: 1px solid var(--cream-dark);
+    border-bottom: 1px solid var(--cream-dark);
+    min-height: 128px;
+    padding: 0.4rem 0.45rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    cursor: pointer;
+    color: var(--text-dark);
+    min-width: 0;
+    position: relative;
+  }
+  .tcal-cell:nth-child(7n) { border-right: none; }
+  .tcal-cell:hover:not(:disabled) { background: var(--cream); }
+  .tcal-cell:focus-visible { outline: 2px solid var(--laterite-red); outline-offset: -2px; z-index: 1; }
+  .tcal-out { background: #faf7f2; }
+  .tcal-out .tcal-num, .tcal-out .tcal-chips, .tcal-out .tcal-ml, .tcal-out .tcal-star { opacity: 0.45; }
+  .tcal-nodata { cursor: default; background: #faf7f2; }
+  .tcal-sel { background: #fdf3e3; box-shadow: inset 0 0 0 2px var(--gold); }
+  .tcal-cell-head { display: flex; align-items: center; justify-content: space-between; }
+  .tcal-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .tcal-today .tcal-num { background: var(--laterite-red); color: #fff; }
+  .tcal-ml { font-size: 0.72rem; color: var(--text-muted); line-height: 1.2; }
+  .tcal-ml-strong { color: var(--laterite-red); font-weight: 700; }
+  .tcal-star { font-size: 0.68rem; color: var(--sage); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tcal-chips { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; min-width: 0; }
+  .tcal-chip {
+    display: block;
+    background: var(--c);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tcal-more { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); padding-left: 4px; }
+  .tcal-dots { display: none; }
+
+  .tcal-moon { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .tcal-moon-pournami { background: radial-gradient(circle at 35% 35%, #fff6cf, var(--c-pournami)); box-shadow: 0 0 0 1px #c49a12; }
+  .tcal-moon-amavasya { background: var(--c-amavasya); box-shadow: 0 0 0 1px #000; }
+
+  /* Side panel */
+  .tcal-side { display: flex; flex-direction: column; gap: 1.25rem; position: sticky; top: 6rem; }
+  .tcal-day, .tcal-legend {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+  }
+  .tcal-day-head { display: flex; gap: 0.9rem; align-items: center; margin-bottom: 0.9rem; }
+  .tcal-day-num {
+    font-family: var(--font-cormorant);
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--laterite-red);
+  }
+  .tcal-day-date { font-weight: 700; }
+  .tcal-day-ml { font-size: 0.85rem; color: var(--text-muted); }
+  .tcal-panchang {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0 0 1rem;
+    padding: 0.75rem;
+    background: var(--cream);
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  .tcal-panchang div { display: flex; justify-content: space-between; gap: 0.75rem; }
+  .tcal-panchang dt { color: var(--text-muted); }
+  .tcal-panchang dd { margin: 0; font-weight: 600; text-align: right; }
+  .tcal-evlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .tcal-ev { display: flex; gap: 0.7rem; }
+  .tcal-ev-bar { flex: none; width: 4px; border-radius: 2px; background: var(--c); }
+  .tcal-ev-title { font-weight: 700; line-height: 1.3; }
+  .tcal-ev-details { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; margin-top: 2px; }
+  .tcal-ev-links { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin-top: 0.45rem; }
+  .tcal-ev-book { display: inline-block; background: var(--c); color: #fff !important; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 999px; text-decoration: none; }
+  .tcal-ev-book:hover { filter: brightness(1.1); }
+  .tcal-ev-cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--c); font-weight: 700; margin-top: 3px; }
+  .tcal-empty { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+
+  .tcal-legend h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 0 0 0.75rem; }
+  .tcal-legend ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  .tcal-legend label { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; font-size: 0.9rem; }
+  .tcal-legend input { width: 1rem; height: 1rem; accent-color: var(--laterite-red); }
+  .tcal-swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--c); flex: none; }
+  .tcal-swatch.tcal-c-pournami, .tcal-swatch.tcal-c-amavasya { border-radius: 50%; }
+
+  /* Agenda */
+  .tcal-agenda { padding: 0.5rem 0; }
+  .tcal-agenda > .tcal-empty { padding: 1.5rem; }
+  .tcal-agenda-day {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .tcal-agenda-day:last-child { border-bottom: none; }
+  .tcal-agenda-date {
+    font: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: start;
+    color: var(--text-dark);
+    padding: 0;
+  }
+  .tcal-agenda-num { font-family: var(--font-cormorant); font-size: 2rem; font-weight: 700; line-height: 1; }
+  .tcal-agenda-dow { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.06em; }
+  .tcal-agenda-day.tcal-today .tcal-agenda-num { color: var(--laterite-red); }
+  .tcal-agenda-meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+
+  .tcal-note { margin: 1.5rem auto 0; max-width: 820px; text-align: center; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+  .tcal-note a { color: var(--laterite-red); }
+
+  /* Tablet: side panel moves below the grid */
+  @media (max-width: 900px) {
+    .tcal-layout { grid-template-columns: minmax(0, 1fr); }
+    .tcal-side { position: static; }
+    .tcal-cell { min-height: 104px; }
+  }
+
+  /* Phone: Google-Calendar-style compact grid with dots */
+  @media (max-width: 640px) {
+    .tcal-hero { padding: 6rem 1rem 2rem; }
+    .tcal { padding: 1rem 0.5rem 2rem; }
+    .tcal-toolbar { gap: 0.5rem; }
+    .tcal-nav { width: 100%; }
+    .tcal-title { margin-left: auto; text-align: right; }
+    .tcal-title h2 { font-size: 1.4rem; }
+    .tcal-subtitle { font-size: 0.75rem; }
+    .tcal-views { width: 100%; }
+    .tcal-view { flex: 1; }
+    .tcal-main { border-radius: 10px; }
+    .tcal-weekdays div { font-size: 0.65rem; padding: 0.45rem 0; }
+    .tcal-cell {
+      min-height: 64px;
+      padding: 0.3rem 0.15rem;
+      align-items: center;
+      gap: 1px;
+    }
+    .tcal-cell-head { flex-direction: column; gap: 2px; }
+    .tcal-num { min-width: 1.7rem; height: 1.7rem; font-size: 0.85rem; }
+    .tcal-moon { width: 9px; height: 9px; position: absolute; top: 4px; right: 4px; }
+    .tcal-ml { font-size: 0.6rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .tcal-star, .tcal-chips { display: none; }
+    .tcal-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin-top: 2px; max-width: 100%; }
+    .tcal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+    .tcal-agenda-day { grid-template-columns: 52px minmax(0, 1fr); padding: 0.8rem 0.8rem; }
+    .tcal-agenda-num { font-size: 1.6rem; }
+  }
+</style>

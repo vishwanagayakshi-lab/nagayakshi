@@ -1,32 +1,33 @@
 {
   "hero": {
     "badge": "Annual Grand Festival",
-    "title": "Shankarodath Ayilyam<br>Valiya Arattu Mahotsavam 2026",
-    "tagline": "October 26 – November 2, 2026 — Sree Pulikkal Vishwanagayakshi Temple",
+    "title": "Shankarodath Ayilyam<br>Valiya Arattu Mahotsavam 2027",
+    "tagline": "October 17 – 24, 2027 — Sree Pulikkal Vishwanagayakshi Temple",
     "scheduleCta": "View Full Schedule",
     "offerCta": "Make an Offering"
   },
   "announce": {
     "greeting": "Namaskaram,",
-    "body1": "We are happy to inform devotees that the <strong>Shankarodath Ayilyam Valiya Arattu Mahotsavam</strong>, conducted every year at Sree Pulikkal Vishwanagayakshi Temple, Thekkumpuram, Kavilpad, will be held on Monday, 2nd November 2026 (1202 Thulam 16).",
-    "body2": "The celebration begins with Kodiyettam on October 26th (Thulam 9th) and concludes on November 2nd (Thulam 16th). The Kodiyettam, poojas at the different Kavus, and special poojas at the Nilavara and Machakam are conducted elaborately under the auspicious supervision of the Kshetra Tantri, Brahmasree Shankarodath Ambotti Thampuran.",
+    "body1": "We are happy to inform devotees that the <strong>Shankarodath Ayilyam Valiya Arattu Mahotsavam</strong>, conducted every year at Sree Pulikkal Vishwanagayakshi Temple, Thekkumpuram, Kavilpad, will be held on Sunday, 24th October 2027 (1203 Thulam 7).",
+    "body2": "The celebration begins with Kodiyettam on October 17th (Kanni 30) and concludes on October 24th (Thulam 7). The Kodiyettam, poojas at the different Kavus, and special poojas at the Nilavara and Machakam are conducted elaborately under the auspicious supervision of the Kshetra Tantri, Brahmasree Shankarodath Ambotti Thampuran.",
     "body3": "It is our humble request that devotees take part in all the special poojas and receive the blessings of the Nagadevis and Nagadevas.",
     "sign": "— Kovilakam Trust"
   },
   "annadhanam": {
     "title": "Annadhanam — Sacred Offering of Food",
-    "time": "11:30 AM on 2nd November 2026",
-    "sponsor": "Sponsored by Nagaraj & Vani Nagaraj, SPAN Technology Services Pvt. Ltd., Coimbatore"
+    "time": "On 24th October 2027 (Valiya Arattu day)",
+    "sponsor": ""
   },
   "schedule": {
-    "label": "Nine Sacred Days",
+    "label": "Eight Sacred Days",
     "title": "Festival Schedule",
-    "intro": "October 26 – November 2, 2026",
-    "note": "Nadathurappu resumes November 9th (Thulam 23); regular Nithyapooja resumes November 10th (Thulam 24). The Trust has full authority to make changes to the programme."
+    "intro": "October 17 – 24, 2027",
+    "note": "Dates for Nadathurappu and the resumption of regular Nithyapooja after the festival will be announced. The Trust has full authority to make changes to the programme."
   },
   "culture": {
     "label": "Shankarodath Nagasandhya",
-    "title": "Cultural Programmes"
+    "title": "Cultural Programmes",
+    "tba": "The cultural programme for 2027 will be announced closer to the festival."
   },
   "offerings": {
     "label": "Vazhipaadukal",

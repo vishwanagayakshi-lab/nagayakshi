@@ -8,6 +8,7 @@ const locale = Astro.currentLocale ?? 'en';
 const t = tPage('poojas-pratyangira-homam', locale);
 const { title: seoTitle, description: seoDescription } = pageMeta(locale, t);
 const href = (path: string) => getRelativeLocaleUrl(locale, path);
+import UpcomingDates from '../../components/UpcomingDates.astro';
 ---
 
 <Layout title={seoTitle} description={seoDescription}>
@@ -33,11 +34,12 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
         </div>
       </div>
       <div class="hero-ctas">
-        <a href={href('support/pooja-request?homam=Maha%20Pratyangira%20Homam')} class="btn-primary-gold">{t.hero.ctaEnquire}</a>
         <a href="#details" class="btn-secondary-outline">{t.hero.ctaLearnMore}</a>
       </div>
     </div>
   </section>
+
+  <UpcomingDates page="pratyangira-homam" />
 
   <!-- What Is This Ritual -->
   <section class="pooja-section" id="details">
@@ -239,13 +241,11 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
   <!-- Booking CTA -->
   <section class="booking-cta-section" id="booking">
     <div class="booking-cta-container">
-      <h2>{t.booking.heading}</h2>
       <p>
         <strong>{t.booking.body1}</strong><br>
         {t.booking.body2}
       </p>
       <div class="booking-cta-buttons">
-        <a href={href('support/pooja-request?homam=Maha%20Pratyangira%20Homam')} class="btn-primary-gold btn-large">{t.booking.ctaEnquire}</a>
         <a href="tel:+919946373522" class="btn-secondary-outline">{t.booking.ctaCall}</a>
       </div>
     </div>

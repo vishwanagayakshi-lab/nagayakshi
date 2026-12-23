@@ -8,8 +8,17 @@ const locale = Astro.currentLocale ?? 'en';
 const t = tPage('poojas-navagraha-homam', locale);
 const { title: seoTitle, description: seoDescription } = pageMeta(locale, t);
 const href = (path: string) => getRelativeLocaleUrl(locale, path);
-const bookingHref = href('poojas/navagraha-homam-booking');
-const lastFaqHtml = t.faq.items[4].a.replace('__BOOKING_LINK__', bookingHref);
+// Regular homam badge, shared with the Poojas listing card.
+const badge = tPage('poojas', locale).cards[4].badge;
+import UpcomingDates from '../../components/UpcomingDates.astro';
+import { TEMPLE_EVENTS } from '../../lib/templeCalendar';
+
+// Next scheduled date from the temple calendar (as of the build), e.g. "Navagraha Homam — Thursday, 3 June 2027".
+const buildDay = new Date().toISOString().slice(0, 10);
+const nextDate = TEMPLE_EVENTS.find((e) => e.pages?.includes('navagraha-homam') && e.date >= buildDay)?.date;
+const nextLabel = nextDate
+  ? new Intl.DateTimeFormat(`${locale}-IN`, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(nextDate + 'T00:00:00Z'))
+  : '';
 ---
 
 <Layout title={seoTitle} description={seoDescription}>
@@ -17,7 +26,7 @@ const lastFaqHtml = t.faq.items[4].a.replace('__BOOKING_LINK__', bookingHref);
   <section class="pooja-hero">
     <div class="pooja-hero-overlay"></div>
     <div class="pooja-hero-content">
-      <span class="pooja-badge">{t.hero.badge}</span>
+      <span class="pooja-badge">{badge}</span>
       <h1>{t.hero.title}</h1>
       <p class="pooja-tagline">{t.hero.tagline}</p>
       <div class="hero-ctas">
@@ -27,34 +36,7 @@ const lastFaqHtml = t.faq.items[4].a.replace('__BOOKING_LINK__', bookingHref);
     </div>
   </section>
 
-  <section class="special-event-section">
-    <div class="pooja-container">
-      <div class="special-event-card">
-        <span class="special-event-tag">{t.specialEvent.tag}</span>
-        <h2>{t.specialEvent.heading}</h2>
-        <p class="special-event-copy" set:html={t.specialEvent.copy} />
-        <div class="special-event-details">
-          <div class="special-event-detail">
-            <span class="info-label">{t.specialEvent.amountLabel}</span>
-            <span class="info-value">{t.specialEvent.amountValue}</span>
-          </div>
-          <div class="special-event-detail">
-            <span class="info-label">{t.specialEvent.reportingLabel}</span>
-            <span class="info-value">{t.specialEvent.reportingValue}</span>
-          </div>
-          <div class="special-event-detail">
-            <span class="info-label">{t.specialEvent.howToBookLabel}</span>
-            <span class="info-value">{t.specialEvent.howToBookValue}</span>
-          </div>
-        </div>
-        <p class="special-event-note" set:html={t.specialEvent.note} />
-        <div class="special-event-ctas">
-          <a href={bookingHref} class="btn-primary-gold">{t.specialEvent.ctaBooking}</a>
-          <a href="tel:+919946373522" class="btn-secondary-outline-dark">{t.specialEvent.ctaCall}</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <UpcomingDates page="navagraha-homam" />
 
   <section class="pooja-section" id="details">
     <div class="pooja-container">
@@ -233,22 +215,16 @@ const lastFaqHtml = t.faq.items[4].a.replace('__BOOKING_LINK__', bookingHref);
           <summary>{t.faq.items[3].q}</summary>
           <p>{t.faq.items[3].a}</p>
         </details>
-        <details class="faq-item">
-          <summary>{t.faq.items[4].q}</summary>
-          <p set:html={lastFaqHtml} />
-        </details>
       </div>
     </div>
   </section>
 
   <section class="booking-cta-section" id="booking">
     <div class="booking-cta-container">
-      <h2>{t.booking.heading}</h2>
-      <p>{t.booking.line1}<br>
-      <strong>{t.booking.line2}</strong></p>
+      <h2>{t.hero.title}{nextLabel && <><br /><span class="booking-next">{nextLabel}</span></>}</h2>
+      <p><strong>{t.booking.line2}</strong></p>
       <div class="booking-cta-buttons">
-        <a href={bookingHref} class="btn-primary-gold btn-large">{t.booking.ctaBooking}</a>
-        <a href="tel:+919946373522" class="btn-secondary-outline">{t.booking.ctaCall}</a>
+        <a href="tel:+919946373522" class="btn-primary-gold btn-large">{t.booking.ctaCall}</a>
       </div>
     </div>
   </section>
@@ -388,6 +364,7 @@ const lastFaqHtml = t.faq.items[4].a.replace('__BOOKING_LINK__', bookingHref);
 .booking-cta-container h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 700; color: white; margin-bottom: 1.2rem; }
 .booking-cta-container p { font-size: 1.2rem; color: rgba(255,255,255,0.95); margin-bottom: 1rem; line-height: 1.8; }
 .booking-cta-container strong { color: #ffd285; }
+.booking-next { font-size: 0.6em; color: #ffd285; }
 .booking-cta-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
 .btn-large { padding: 1.4rem 3.5rem; font-size: 1.15rem; }
 .section-intro { font-size: 1.1rem; color: var(--text-muted); margin-top: 0.5rem; font-style: italic; }

@@ -8,6 +8,7 @@ const locale = Astro.currentLocale ?? 'en';
 const t = tPage('home', locale);
 const { title: seoTitle, description: seoDescription } = pageMeta(locale, t);
 const href = (path: string) => getRelativeLocaleUrl(locale, path);
+import CalendarCard from '../components/CalendarCard.astro';
 ---
 
 <Layout title={seoTitle} description={seoDescription}>
@@ -60,19 +61,21 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
   <section class="utsav-card-section">
     <div class="utsav-card">
       <div class="utsav-card-image">
-        <img src="/images/navagraha-idols-1.jpg" alt="Navagraha Homam — Rahu Peyarchi special homam">
+        <img src="/images/Kala sarppabali pooja1.jpeg" alt={t.utsav.title}>
       </div>
       <div class="utsav-card-text">
         <span class="utsav-card-label">{t.utsav.label}</span>
         <h2>{t.utsav.title}</h2>
         <p>{t.utsav.body}</p>
         <p class="utsav-card-dates">{t.utsav.date}</p>
-        <a href={href('poojas/navagraha-homam')} class="btn-utsav">{t.utsav.cta}</a>
+        <a href={href('utsav')} class="btn-utsav">{t.utsav.cta}</a>
       </div>
     </div>
   </section>
 
   <!-- Sacred Offerings -->
+  <CalendarCard />
+
   <section class="offerings-section">
     <div class="section-header">
       <h2>{t.offerings.heading}</h2>
@@ -88,9 +91,6 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
           <span class="offering-badge">{t.offerings.cards[0].badge}</span>
           <h3>{t.offerings.cards[0].title}</h3>
           <p>{t.offerings.cards[0].desc}</p>
-          <div class="offering-footer">
-            <a href={href('support/pooja-request?homam=Ayilyam%20Pooja')} class="offering-cta">{t.offerings.cards[0].cta}</a>
-          </div>
         </div>
       </div>
 
@@ -103,9 +103,6 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
           <span class="offering-badge">{t.offerings.cards[1].badge}</span>
           <h3>{t.offerings.cards[1].title}</h3>
           <p>{t.offerings.cards[1].desc}</p>
-          <div class="offering-footer">
-            <a href={href('support/pooja-request?homam=Navagraha%20Homam')} class="offering-cta">{t.offerings.cards[1].cta}</a>
-          </div>
         </div>
       </div>
 
@@ -118,9 +115,6 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
           <span class="offering-badge">{t.offerings.cards[2].badge}</span>
           <h3>{t.offerings.cards[2].title}</h3>
           <p>{t.offerings.cards[2].desc}</p>
-          <div class="offering-footer">
-            <a href={href('support/pooja-request?homam=Kala%20Sarpa%20Bali')} class="offering-cta">{t.offerings.cards[2].cta}</a>
-          </div>
         </div>
       </div>
 
@@ -148,9 +142,6 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
           <span class="offering-badge">{t.offerings.cards[4].badge}</span>
           <h3>{t.offerings.cards[4].title}</h3>
           <p>{t.offerings.cards[4].desc}</p>
-          <div class="offering-footer">
-            <a href={href('support/pooja-request?homam=Maha%20Pratyangira%20Homam')} class="offering-cta">{t.offerings.cards[4].cta}</a>
-          </div>
         </div>
       </div>
 
@@ -163,9 +154,6 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
           <span class="offering-badge">{t.offerings.cards[5].badge}</span>
           <h3>{t.offerings.cards[5].title}</h3>
           <p>{t.offerings.cards[5].desc}</p>
-          <div class="offering-footer">
-            <a href={href('support/pooja-request?homam=Maha%20Guruthi%20Pooja')} class="offering-cta">{t.offerings.cards[5].cta}</a>
-          </div>
         </div>
       </div>
     </div>
@@ -810,8 +798,23 @@ const href = (path: string) => getRelativeLocaleUrl(locale, path);
       grid-template-columns: 1fr;
     }
 
+    /* minmax(0, …) lets long uppercase words shrink instead of widening the page. */
+    .authority-bar { padding: 2rem 1rem; }
     .authority-container {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.75rem;
     }
+    .authority-item { padding: 1.25rem 0.6rem; }
+    .authority-icon { width: 36px; height: 36px; margin-bottom: 0.8rem; }
+    .authority-text { font-size: 1rem; letter-spacing: 0.5px; overflow-wrap: anywhere; hyphens: auto; }
+    .authority-text span { font-size: 0.85rem; }
+
+    .text-section { padding: 4rem 1.25rem; }
+    .text-container h2 { font-size: 2.2rem; overflow-wrap: break-word; }
+    .text-container p { font-size: 1.05rem; }
+
+    .protocols-section { padding: 4rem 1.25rem; }
+    .protocols-container h2 { font-size: 2.2rem; overflow-wrap: break-word; }
+    .btn-outline-light { padding: 0.9rem 1.5rem; letter-spacing: 1px; max-width: 100%; }
   }
 </style>

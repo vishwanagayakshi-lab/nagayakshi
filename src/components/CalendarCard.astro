@@ -1,0 +1,155 @@
+---
+// Home-page card: the next few poojas and festivals, linking to the full calendar.
+// The list is chosen in the browser from today's date, so it stays current
+// without rebuilding the site; the server-rendered list is the fallback.
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { TEMPLE_EVENTS, CATEGORY_INFO, type CalLocale } from '../lib/templeCalendar';
+import { MONTHS, pdfPath } from '../lib/calendarModel';
+
+const locale = Astro.currentLocale ?? 'en';
+const evLocale: CalLocale = locale === 'ml' ? 'ml' : 'en';
+
+const TEXT: Record<string, { label: string; title: string; desc: string; cta: string; pdf: string }> = {
+  en: { label: 'Temple Calendar', title: 'Upcoming at the Temple', desc: 'Ayilyam, Pooyam and Sankrama poojas, festivals, Pournami and Amavasya — with Malayalam dates.', cta: 'View full calendar', pdf: 'Download PDF' },
+  ml: { label: 'ക്ഷേത്ര കലണ്ടർ', title: 'വരാനിരിക്കുന്ന വിശേഷങ്ങൾ', desc: 'ആയില്യം, പൂയം, സംക്രമ പൂജകൾ, ഉത്സവങ്ങൾ, പൗർണ്ണമി, അമാവാസി — മലയാള തീയതി സഹിതം.', cta: 'മുഴുവൻ കലണ്ടർ കാണുക', pdf: 'PDF ഡൗൺലോഡ്' },
+  ta: { label: 'கோவில் நாட்காட்டி', title: 'வரவிருக்கும் விசேஷங்கள்', desc: 'ஆயில்யம், பூசம், சங்கிரம பூஜைகள், திருவிழாக்கள், பௌர்ணமி மற்றும் அமாவாசை.', cta: 'முழு நாட்காட்டியைப் பார்க்க', pdf: 'PDF பதிவிறக்கம்' },
+  te: { label: 'ఆలయ క్యాలెండర్', title: 'రాబోయే విశేషాలు', desc: 'ఆయిల్యం, పూయం, సంక్రమ పూజలు, ఉత్సవాలు, పౌర్ణమి మరియు అమావాస్య.', cta: 'పూర్తి క్యాలెండర్ చూడండి', pdf: 'PDF డౌన్‌లోడ్' },
+  kn: { label: 'ದೇವಾಲಯ ಕ್ಯಾಲೆಂಡರ್', title: 'ಮುಂಬರುವ ವಿಶೇಷಗಳು', desc: 'ಆಯಿಲ್ಯಂ, ಪೂಯಂ, ಸಂಕ್ರಮ ಪೂಜೆಗಳು, ಉತ್ಸವಗಳು, ಹುಣ್ಣಿಮೆ ಮತ್ತು ಅಮಾವಾಸ್ಯೆ.', cta: 'ಪೂರ್ಣ ಕ್ಯಾಲೆಂಡರ್ ನೋಡಿ', pdf: 'PDF ಡೌನ್‌ಲೋಡ್' },
+  hi: { label: 'मंदिर कैलेंडर', title: 'आगामी विशेष पूजाएं', desc: 'आयिल्यम, पूयम और संक्रमण पूजाएं, उत्सव, पूर्णिमा और अमावस्या।', cta: 'पूरा कैलेंडर देखें', pdf: 'PDF डाउनलोड' },
+};
+const t = TEXT[locale] ?? TEXT.en;
+
+const poojaBase = getRelativeLocaleUrl(locale, 'poojas').replace(/\/?$/, '/');
+const calBase = getRelativeLocaleUrl(locale, 'calendar');
+const items = TEMPLE_EVENTS.map((e) => ({
+  date: e.date,
+  href: e.pages?.[0] ? poojaBase + e.pages[0] : `${calBase}#${e.date.slice(0, 7)}`,
+  title: e.title[evLocale],
+  cat: e.category,
+  // Category line only where it adds something (not "Pooyam Pooja / Pooyam Pooja").
+  catLabel: e.title[evLocale].startsWith(CATEGORY_INFO[e.category].label[evLocale]) ? '' : CATEGORY_INFO[e.category].label[evLocale],
+}));
+const fallback = items.slice(0, 4);
+const year = Number(TEMPLE_EVENTS[0]?.date.slice(0, 4) ?? new Date().getFullYear());
+const months = MONTHS[evLocale].map((m) => (evLocale === 'ml' ? m : m.slice(0, 3)));
+const fmt = (d: string) => ({ day: Number(d.slice(8, 10)), mon: months[Number(d.slice(5, 7)) - 1] });
+---
+
+<section class="calcard-section">
+  <div class="calcard">
+    <div class="calcard-intro">
+      <span class="calcard-label">{t.label}</span>
+      <h2>{t.title}</h2>
+      <p>{t.desc}</p>
+      <div class="calcard-actions">
+        <a href={getRelativeLocaleUrl(locale, 'calendar')} class="calcard-cta">{t.cta}</a>
+        <a href={pdfPath(year, evLocale)} class="calcard-pdf" download>{t.pdf}</a>
+      </div>
+    </div>
+    <ol class="calcard-list" id="calcard-list" data-months={JSON.stringify(months)}>
+      {fallback.map((e) => (
+        <li><a href={e.href} class={`calcard-item calcard-c-${e.cat}`}>
+          <span class="calcard-date"><b>{fmt(e.date).day}</b>{fmt(e.date).mon}</span>
+          <span class="calcard-text"><span class="calcard-title">{e.title}</span>{e.catLabel && <span class="calcard-cat">{e.catLabel}</span>}</span>
+        </a></li>
+      ))}
+    </ol>
+  </div>
+  <script type="application/json" id="calcard-data" set:html={JSON.stringify(items)} />
+</section>
+
+<script>
+  const list = document.getElementById('calcard-list');
+  const raw = document.getElementById('calcard-data');
+  if (list && raw) {
+    const items: { date: string; href: string; title: string; cat: string; catLabel: string }[] = JSON.parse(raw.textContent || '[]');
+    const months: string[] = JSON.parse(list.dataset.months || '[]');
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const next = items.filter((e) => e.date >= today).slice(0, 4);
+    if (next.length) {
+      const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+      list.innerHTML = next.map((e) => `
+        <li><a href="${esc(e.href)}" class="calcard-item calcard-c-${e.cat}">
+          <span class="calcard-date"><b>${Number(e.date.slice(8, 10))}</b>${esc(months[Number(e.date.slice(5, 7)) - 1])}</span>
+          <span class="calcard-text"><span class="calcard-title">${esc(e.title)}</span>${e.catLabel ? `<span class="calcard-cat">${esc(e.catLabel)}</span>` : ''}</span>
+        </a></li>`).join('');
+    }
+  }
+</script>
+
+<style is:global>
+  .calcard-section { padding: 3rem 1.5rem; background: var(--bg-base); }
+  .calcard {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 2rem;
+    align-items: center;
+    background: linear-gradient(135deg, var(--laterite-dark), var(--laterite-red));
+    color: var(--cream);
+    border-radius: 16px;
+    padding: 2.25rem;
+    box-shadow: 0 12px 30px rgba(82, 14, 9, 0.18);
+  }
+  .calcard-label { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem; color: var(--gold-light); }
+  .calcard h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    color: var(--gold-light);
+    margin: 0.4rem 0 0.75rem;
+    line-height: 1.15;
+  }
+  .calcard p { line-height: 1.6; opacity: 0.92; margin: 0 0 1.25rem; }
+  .calcard-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .calcard-cta, .calcard-pdf {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .calcard-cta { background: var(--gold-light); color: var(--laterite-dark); }
+  .calcard-cta:hover { background: #fff; }
+  .calcard-pdf { border: 1px solid rgba(255, 210, 133, 0.6); color: var(--gold-light); }
+  .calcard-pdf:hover { background: rgba(255, 255, 255, 0.1); }
+  .calcard-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+  .calcard-list > li { list-style: none; }
+  a.calcard-item { text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+  a.calcard-item:hover { transform: translateX(3px); box-shadow: 0 3px 12px rgba(0,0,0,0.12); }
+  .calcard-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    background: var(--cream);
+    color: var(--text-dark);
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    border-left: 5px solid var(--c, var(--gold));
+  }
+  .calcard-c-festival { --c: #8b2635; }
+  .calcard-c-special { --c: #b35900; }
+  .calcard-c-ayilyam { --c: #0d5c3d; }
+  .calcard-c-pooyam { --c: #1d5f8a; }
+  .calcard-c-sarvaishwarya { --c: #6b3a8e; }
+  .calcard-c-sankrama { --c: #8a6512; }
+  .calcard-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 3.2rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.1;
+  }
+  .calcard-date b { font-size: 1.5rem; color: var(--laterite-red); font-family: 'Cormorant Garamond', serif; }
+  .calcard-text { display: flex; flex-direction: column; min-width: 0; }
+  .calcard-title { font-weight: 700; line-height: 1.3; }
+  .calcard-cat { font-size: 0.75rem; color: var(--c); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  @media (max-width: 800px) {
+    .calcard { grid-template-columns: minmax(0, 1fr); padding: 1.5rem; gap: 1.5rem; }
+  }
+</style>
