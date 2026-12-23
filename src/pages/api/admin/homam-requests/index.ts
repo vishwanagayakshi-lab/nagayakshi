@@ -16,8 +16,8 @@ export const GET: APIRoute = async (context) => {
   if (!user) return Response.json({ success: false, error: 'Forbidden' }, { status: 403 });
 
   const sp      = context.url.searchParams;
-  const page    = parseInt(sp.get('page')  ?? '1');
-  const perPage = parseInt(sp.get('limit') ?? '25');
+  const page    = Math.max(1, parseInt(sp.get('page')  ?? '1') || 1);
+  const perPage = Math.min(5000, Math.max(1, parseInt(sp.get('limit') ?? '25') || 25));
 
   const admin = createAdminClient();
   const { data, error, count } = await admin

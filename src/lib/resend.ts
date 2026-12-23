@@ -77,6 +77,7 @@ export async function sendHomamRequestAcknowledgement(params: {
   name: string;
   requestRef: string;
   homamType: string;
+  interest?: boolean;
 }): Promise<{ sent: boolean; error?: string }> {
   const apiKey = import.meta.env.RESEND_API_KEY;
   const from = import.meta.env.RESEND_FROM_EMAIL;
@@ -86,8 +87,8 @@ export async function sendHomamRequestAcknowledgement(params: {
     return { sent: false, error: 'Email not configured' };
   }
 
-  const interest = isInterest(params.homamType);
-  const eventName = interest ? params.homamType.slice(0, -INTEREST_SUFFIX.length) : params.homamType;
+  const interest = params.interest ?? isInterest(params.homamType);
+  const eventName = isInterest(params.homamType) ? params.homamType.slice(0, -INTEREST_SUFFIX.length) : params.homamType;
   const html = `
     <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #2d1810;">
       <h1 style="color: #7a1912; font-size: 22px;">Thank you, ${escapeHtml(params.name)}</h1>

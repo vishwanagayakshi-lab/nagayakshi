@@ -13,6 +13,6 @@ const { data: profile } = await admin.from('profiles').select('is_admin').eq('id
 if (!profile?.is_admin) return Astro.redirect('/');
 ---
 
-<AdminLayout title="Homam Requests">
+<AdminLayout title="Pooja Requests">
   <AdminHomamRequestsPanel client:load />
 </AdminLayout>

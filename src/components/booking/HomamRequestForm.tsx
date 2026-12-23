@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { NAKSHATRAS, nakshatraLabel } from '@/lib/nakshatra';
 import {
-  REQUEST_CHOICES, REQUEST_GROUPS, INTEREST_CHOICES, OTHER_CHOICE, interestLabel, type PoojaChoice,
+  REQUEST_CHOICES, REQUEST_GROUPS, INTEREST_CHOICES, OTHER_CHOICE, type PoojaChoice,
 } from '@/lib/homams';
 
 type Mode = 'request' | 'interest';
@@ -28,8 +28,19 @@ interface Props {
   defaultMode?: string;
 }
 
+// Preferred month (the temple confirms the exact date). Stored as the 1st of the month.
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function upcomingMonths(count = 18): { value: string; label: string }[] {
+  const now = new Date();
+  return Array.from({ length: count }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    const m = d.getMonth() + 1;
+    return { value: `${d.getFullYear()}-${String(m).padStart(2, '0')}-01`, label: `${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}` };
+  });
+}
+
 const MODES: { key: Mode; icon: string; title: string; desc: string }[] = [
-  { key: 'request', icon: '🪔', title: 'Request a Pooja', desc: 'Homams and poojas on a date that suits you. Choose one or more.' },
+  { key: 'request', icon: '🪔', title: 'Request a Pooja', desc: 'Choose one or more homams and poojas.' },
   { key: 'interest', icon: '📅', title: 'Special Events', desc: 'Register interest for annual events like Navagraha, Guruthi and Kala Sarpa Bali.' },
 ];
 
@@ -99,7 +110,8 @@ export default function HomamRequestForm({ defaultHomam = '', defaultMode = '' }
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({
           ...values,
-          homam_type:     mode === 'interest' ? interestLabel(names) : names,
+          homam_type:     names,
+          request_kind:   mode,
           preferred_date: mode === 'interest' ? '' : values.preferred_date,
           message:        details,
         }),
@@ -177,7 +189,7 @@ export default function HomamRequestForm({ defaultHomam = '', defaultMode = '' }
 
           {mode === 'interest' && (
             <p className="preq-note">
-              These are held once or twice a year. Register your interest — no date needed. When the temple
+              These are held once or twice a year. Register your interest, and when the temple
               schedules the event, we will inform you by email.
             </p>
           )}
@@ -284,8 +296,12 @@ export default function HomamRequestForm({ defaultHomam = '', defaultMode = '' }
             </div>
             {mode === 'request' && (
               <div className="offering-field">
-                <label className="offering-label">Preferred Date</label>
-                <input {...register('preferred_date')} type="date" className="offering-control" />
+                <label className="offering-label">Preferred Month</label>
+                <select {...register('preferred_date')} className="offering-control offering-select" defaultValue="">
+                  <option value="">— Any month —</option>
+                  {upcomingMonths().map((m) => <option key={m.value} value={m.value}>{m.label}</option>)}
+                </select>
+                <p className="preq-hint">The temple will confirm the exact date with you.</p>
               </div>
             )}
           </div>

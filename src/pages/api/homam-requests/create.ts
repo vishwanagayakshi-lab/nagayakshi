@@ -15,6 +15,7 @@ const schema = z.object({
   homam_type:     z.string().trim().min(2).max(1000),
   preferred_date: z.string().trim().max(20).optional(),
   message:        z.string().trim().max(2500).optional(),
+  request_kind:   z.enum(['request', 'interest']).default('request'),
 });
 
 function generateRequestRef(): string {
@@ -40,7 +41,8 @@ export const POST: APIRoute = async (context) => {
         city:           body.city || null,
         address:        body.address || null,
         homam_type:     body.homam_type,
-        preferred_date: body.preferred_date || null,
+        request_kind:   body.request_kind,
+        preferred_date: body.request_kind === 'interest' ? null : body.preferred_date || null,
         message:        body.message || null,
       })
       .select()
@@ -56,6 +58,7 @@ export const POST: APIRoute = async (context) => {
       name:       body.devotee_name,
       requestRef,
       homamType:  body.homam_type,
+      interest:   body.request_kind === 'interest',
     });
 
     return Response.json({

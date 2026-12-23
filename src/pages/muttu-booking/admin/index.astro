@@ -60,7 +60,7 @@ const topStats = [
   { label: 'Total Bookings',     value: totalBookings ?? 0,     href: '/muttu-booking/admin/bookings' },
   { label: 'Confirmed Bookings', value: confirmedBookings ?? 0, href: '/muttu-booking/admin/bookings' },
   { label: 'Offerings & Donations', value: totalOfferings ?? 0, href: '/muttu-booking/admin/offerings' },
-  { label: 'New Homam Requests', value: newHomamRequests ?? 0, href: '/muttu-booking/admin/homam-requests' },
+  { label: 'New Pooja Requests', value: newHomamRequests ?? 0, href: '/muttu-booking/admin/homam-requests' },
 ];
 ---
 
@@ -158,10 +158,10 @@ const topStats = [
       )}
     </div>
 
-    <!-- Recent Homam Requests -->
+    <!-- Recent Pooja Requests -->
     <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(37,99,235,0.06)">
       <div style="padding:16px 20px;border-bottom:1px solid rgba(37,99,235,0.12);display:flex;align-items:center;justify-content:space-between">
-        <h2 style="font-size:13px;font-weight:600;color:#0f172a;letter-spacing:-0.01em">Recent Homam Requests</h2>
+        <h2 style="font-size:13px;font-weight:600;color:#0f172a;letter-spacing:-0.01em">Recent Pooja Requests</h2>
         <a href="/muttu-booking/admin/homam-requests" style="font-size:11px;color:#2563eb;text-decoration:none;font-weight:500;opacity:0.8" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">View all</a>
       </div>
       {recentHomamRequests && recentHomamRequests.length > 0 ? (
