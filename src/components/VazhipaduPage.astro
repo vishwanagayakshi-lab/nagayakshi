@@ -1,0 +1,228 @@
+---
+// One Vazhipadu page per kavu (/vazhipadu/vishwanagayakshi-kavu,
+// /vazhipadu/shankarodath-kavu); kavu="" renders the chooser at /vazhipadu.
+import Layout from '../layouts/Layout.astro';
+import VazhipaduForm from '@/components/booking/VazhipaduForm';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tPage } from '../i18n/pageMessages';
+import { pageMeta } from '../i18n/seo';
+import { localizeVazhipaduCategories, VAZHIPADU_SLUGS } from '@/lib/vazhipadu';
+
+interface Props { kavu?: string }
+const { kavu = '' } = Astro.props;
+
+const locale = Astro.currentLocale ?? 'en';
+const t = tPage('vazhipadu', locale);
+const all = localizeVazhipaduCategories({ categories: t.categories, items: t.items });
+const current = all.find((c) => c.key === kavu);
+const categories = current ? [current] : all;
+const href = (key: string) => getRelativeLocaleUrl(locale, `vazhipadu/${VAZHIPADU_SLUGS[key]}`);
+
+// "Book … at both kavus — choose any number …": keep the part after the dash on kavu pages.
+const sub: string = t.hero.subtitle;
+const rest = current ? (sub.split(' — ')[1] ?? sub) : sub;
+const tagline = rest.charAt(0).toUpperCase() + rest.slice(1);
+const meta = pageMeta(locale, t);
+const seoTitle = current ? `${t.hero.eyebrow} – ${current.title} | ${meta.title.split(' | ').pop()}` : meta.title;
+---
+
+<Layout title={seoTitle} description={meta.description}>
+
+  <section class="pooja-hero vazhipadu-hero">
+    <div class="pooja-hero-overlay"></div>
+    <div class="pooja-hero-content">
+      <span class="pooja-badge">{t.hero.eyebrow}</span>
+      <h1>{current ? current.title : t.hero.title}</h1>
+      {current?.subtitle && <p class="vz-deity">{current.subtitle}</p>}
+      <p class="pooja-tagline">{tagline}</p>
+      {current && (
+        <div class="hero-ctas">
+          <a href="#vazhipadu-list" class="btn-primary-gold">{t.intro.title}</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="pooja-section" id="vazhipadu-list">
+    <div class="pooja-container">
+      <nav class="vz-switch" aria-label={t.hero.eyebrow}>
+        {all.map((c) => (
+          <a href={href(c.key)} class:list={['vz-switch-link', { active: c.key === kavu }]} aria-current={c.key === kavu ? 'page' : undefined}>
+            <span class="vz-switch-title">{c.title}</span>
+            {c.subtitle && <span class="vz-switch-sub">{c.subtitle}</span>}
+            {!current && <span class="vz-switch-count">{c.items.length} {t.hero.eyebrow}</span>}
+          </a>
+        ))}
+      </nav>
+
+      {current && (
+        <>
+          <div class="section-header">
+            <h2>{t.intro.title}</h2>
+          </div>
+          <VazhipaduForm categories={categories} client:load />
+          <p class="vazhipadu-payment-note">{t.payment.text}</p>
+        </>
+      )}
+    </div>
+  </section>
+
+  {current && <script src="https://checkout.razorpay.com/v1/checkout.js" is:inline></script>}
+</Layout>
+
+<style>
+.pooja-hero.vazhipadu-hero {
+  min-height: 55vh;
+  background:
+    linear-gradient(rgba(82, 14, 9, 0.75), rgba(82, 14, 9, 0.9)),
+    url('/images/temple1.jpg') center/cover;
+  padding: 8rem 2rem 3rem;
+}
+
+.pooja-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4.2rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.pooja-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(212, 165, 116, 0.12) 0%, transparent 60%);
+}
+
+.pooja-hero-content {
+  max-width: 900px;
+  position: relative;
+  z-index: 10;
+}
+
+.pooja-badge {
+  display: inline-block;
+  background: var(--laterite-red);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.pooja-tagline {
+  font-size: 1.25rem;
+  color: var(--bg-alt);
+  margin-bottom: 2.5rem;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pooja-section {
+  padding: 5rem 2rem;
+  background: var(--bg-base);
+}
+
+.pooja-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--laterite-red);
+  margin-bottom: 0.8rem;
+}
+
+.section-intro {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.vz-deity {
+  color: var(--saffron, #e8a33d);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: -0.4rem 0 1rem;
+}
+
+.vz-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0 auto 3rem;
+  max-width: 760px;
+}
+
+.vz-switch-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1.1rem 1rem;
+  border: 2px solid var(--border-light, #e6d9c8);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--laterite-red);
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.vz-switch-link:hover {
+  border-color: var(--saffron, #e8a33d);
+  box-shadow: 0 6px 18px rgba(82, 14, 9, 0.1);
+  transform: translateY(-2px);
+}
+
+.vz-switch-link.active {
+  border-color: var(--laterite-red);
+  background: var(--laterite-red);
+  color: #fff;
+}
+
+.vz-switch-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.vz-switch-sub, .vz-switch-count {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.vazhipadu-payment-note {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .pooja-hero h1 {
+    font-size: 2.6rem;
+  }
+  .vz-switch { gap: 0.6rem; }
+  .vz-switch-link { padding: 0.8rem 0.5rem; }
+  .vz-switch-title { font-size: 1.15rem; }
+}
+</style>

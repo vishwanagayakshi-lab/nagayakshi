@@ -12,6 +12,8 @@ const BY_PAGE: Record<string, string> = {
   'ambotti-thampuran': 'thampuran',
   poojas: 'poojas',
   vazhipadu: 'vazhipadu',
+  'vazhipadu/vishwanagayakshi-kavu': 'vazhipadu',
+  'vazhipadu/shankarodath-kavu': 'vazhipadu',
   muttu: 'vazhipadu',
   utsav: 'utsav',
   calendar: 'calendar',

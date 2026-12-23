@@ -110,6 +110,12 @@ export const VAZHIPADU_ITEMS_BY_ID: Map<string, VazhipaduItem> = new Map(
   VAZHIPADU_CATEGORIES.flatMap((c) => c.items).map((i) => [i.id, i])
 );
 
+/** URL slug of each kavu's page under /vazhipadu/. */
+export const VAZHIPADU_SLUGS: Record<string, string> = {
+  nagayakshi: 'vishwanagayakshi-kavu',
+  shankarodath: 'shankarodath-kavu',
+};
+
 export const VAZHIPADU_ITEM_COUNT = VAZHIPADU_ITEMS_BY_ID.size;
 
 // Display names/notes are translated per-locale in the page's i18n dictionary

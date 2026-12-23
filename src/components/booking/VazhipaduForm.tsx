@@ -169,7 +169,7 @@ export default function VazhipaduForm({ categories }: Props) {
     <div className="vazhipadu-booking">
       <Toaster richColors position="top-center" />
 
-      <div className="vazhipadu-tabs" role="tablist">
+      {categories.length > 1 && <div className="vazhipadu-tabs" role="tablist">
         {categories.map((cat) => (
           <button
             key={cat.key}
@@ -183,12 +183,12 @@ export default function VazhipaduForm({ categories }: Props) {
             {cat.subtitle && <span className="vazhipadu-tab-subtitle">{cat.subtitle}</span>}
           </button>
         ))}
-      </div>
+      </div>}
 
       {categories.map((cat) => (
         <div
           key={cat.key}
-          role="tabpanel"
+          role={categories.length > 1 ? 'tabpanel' : undefined}
           hidden={activeTab !== cat.key}
           className="vazhipadu-item-list"
         >

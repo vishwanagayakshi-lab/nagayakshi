@@ -3,6 +3,8 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { LOCALES, LABELS } from '../i18n/locales';
 import { tNav } from '../i18n/componentMessages';
+import { tPage } from '../i18n/pageMessages';
+import { localizeVazhipaduCategories, VAZHIPADU_SLUGS } from '@/lib/vazhipadu';
 
 const locale = Astro.currentLocale ?? 'en';
 const t = tNav(locale);
@@ -13,6 +15,13 @@ const pagePath = strippedPath === '/' ? '' : strippedPath.replace(/^\//, '');
 
 const href = (path: string) => getRelativeLocaleUrl(locale, path);
 const homeHref = getRelativeLocaleUrl(locale, '');
+
+// Vazhipadu submenu: one page per kavu.
+const vzT = tPage('vazhipadu', locale);
+const kavus = localizeVazhipaduCategories({ categories: vzT.categories }).map((c) => ({
+  title: c.title,
+  href: href(`vazhipadu/${VAZHIPADU_SLUGS[c.key]}`),
+}));
 ---
 
 <nav id="main-nav">
@@ -21,7 +30,12 @@ const homeHref = getRelativeLocaleUrl(locale, '');
 
     <ul class="nav-links">
       <li><a href={href('poojas')}>{t.poojas}</a></li>
-      <li><a href={href('vazhipadu')}>{t.vazhipadu}</a></li>
+      <li class="nav-dropdown">
+        <a href={href('vazhipadu')} class="dropdown-toggle">{t.vazhipadu} <span class="dropdown-arrow">▾</span></a>
+        <ul class="dropdown-menu">
+          {kavus.map((k) => <li><a href={k.href}>{k.title}</a></li>)}
+        </ul>
+      </li>
       <li><a href={href('muttu')}>{t.muttu}</a></li>
       <li><a href={href('ambotti-thampuran')}>{t.thampuran}</a></li>
       <li class="nav-dropdown">
@@ -56,6 +70,7 @@ const homeHref = getRelativeLocaleUrl(locale, '');
     <ul>
       <li><a href={href('poojas')}>{t.poojas}</a></li>
       <li><a href={href('vazhipadu')}>{t.vazhipadu}</a></li>
+      {kavus.map((k) => <li class="mobile-sub"><a href={k.href}>{k.title}</a></li>)}
       <li><a href={href('muttu')}>{t.muttu}</a></li>
       <li><a href={href('ambotti-thampuran')}>{t.thampuran}</a></li>
       <li><a href={href('calendar')}>{t.calendar}</a></li>
@@ -330,6 +345,17 @@ nav {
   transition: color 0.2s;
 }
 
+.mobile-menu ul li.mobile-sub a {
+  padding: 0.7rem 0 0.7rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+.mobile-menu ul li.mobile-sub a::before {
+  content: '› ';
+  color: var(--saffron);
+}
 .mobile-menu ul a:hover {
   color: var(--laterite-red);
 }
