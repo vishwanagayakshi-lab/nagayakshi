@@ -23,6 +23,11 @@ export const HOMAM_TYPES = [
   'On-Site Sarpa Pooja',
   'Pooja for Family & Homam at Your Home',
   'Aavahanam Homam',
+  'Bhadrakali Homam',
+  'Maha Chamundi Homam',
+  'Pitru Shanti Homam',
+  'Pancha Kosha Pindam',
+  'Kula Deivam / Dharma Deiva Pooja',
   'Other / Not Sure',
 ] as const;
 
@@ -43,19 +48,24 @@ export interface PoojaChoice {
 // A devotee may pick several in one go. Monthly poojas (Ayilyam, Noorum Paalum,
 // Sarvaishwarya Karyasiddhi) follow the temple calendar and are not on the form.
 // HOMAM_TYPES stays complete for the admin panel.
-export const REQUEST_GROUPS = ['Protection & Removal of Obstacles', 'Blessings & Wellbeing', 'At Your Home'] as const;
+export const REQUEST_GROUPS = ['Protection & Removal of Obstacles', 'Blessings & Wellbeing', 'Ancestors & Family Deities', 'At Your Home'] as const;
 
 export const REQUEST_CHOICES: PoojaChoice[] = [
   { group: 'Protection & Removal of Obstacles', name: 'Ganapathi Homam', desc: 'Removes obstacles; for auspicious beginnings' },
   { group: 'Protection & Removal of Obstacles', name: 'Sudarshana Homam', desc: 'Protection and removal of negative influences' },
   { group: 'Protection & Removal of Obstacles', name: 'Jwalamukhi Homam', desc: 'To Goddess Jwalamukhi, for protection and strength' },
   { group: 'Protection & Removal of Obstacles', name: 'Bagalamukhi Homam', desc: 'For victory over enemies, disputes and legal troubles' },
+  { group: 'Protection & Removal of Obstacles', name: 'Bhadrakali Homam', desc: 'To Goddess Bhadrakali, for protection and courage' },
+  { group: 'Protection & Removal of Obstacles', name: 'Maha Chamundi Homam', desc: 'To Goddess Chamundi, for protection from evil forces' },
   { group: 'Protection & Removal of Obstacles', name: 'Panjastra Homam', desc: "Protection through Lord Vishnu's five divine weapons" },
   { group: 'Protection & Removal of Obstacles', name: 'Avahana Dahana Homam', desc: 'As advised by the temple' },
   { group: 'Protection & Removal of Obstacles', name: 'Aavahanam Homam', desc: 'Invocation of the deity for special prayers' },
   { group: 'Blessings & Wellbeing', name: 'Mrityunjaya Homam', desc: 'For health, long life and protection' },
   { group: 'Blessings & Wellbeing', name: 'Shaiva Vaishnava Shaktheya Homam', desc: 'Combined blessings of Shiva, Vishnu and Shakti' },
   { group: 'Blessings & Wellbeing', name: 'Sukrutha Homam', desc: 'For atonement and the gaining of merit (punya)' },
+  { group: 'Ancestors & Family Deities', name: 'Pitru Shanti Homam', desc: 'For the peace of departed ancestors' },
+  { group: 'Ancestors & Family Deities', name: 'Pancha Kosha Pindam', desc: 'Pinda offering for ancestors, done with Pitru Shanti Homam' },
+  { group: 'Ancestors & Family Deities', name: 'Kula Deivam / Dharma Deiva Pooja', desc: 'Poojas to your family deity' },
   { group: 'At Your Home', name: 'Pooja for Family & Homam at Your Home', desc: 'Priests perform poojas and homams at your home', atHome: true },
   { group: 'At Your Home', name: 'Griha Pravesham', desc: 'House warming pooja and homam at your new home', atHome: true },
 ];

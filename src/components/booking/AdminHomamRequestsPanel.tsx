@@ -1,8 +1,8 @@
 'use client';
 // Pooja Requests — admin module (table: homam_requests).
-// Pooja-wise / month-wise overview, filters, bulk actions, detail drawer with
+// Summary, filters (pooja, month, year…), bulk actions, detail drawer with
 // status workflow, scheduling, revert, notes, activity history and delete.
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { toast, Toaster } from 'sonner';
 import { fmtDateTime } from '@/lib/utils';
 import { NAKSHATRAS, getNakshatraByKey, nakshatraLabel } from '@/lib/nakshatra';
@@ -103,14 +103,13 @@ export default function AdminHomamRequestsPanel() {
 
   // filters
   const [q, setQ]                   = useState('');
-  const [pooja, setPooja]           = useState('');
+  const [poojaSel, setPoojaSel]     = useState<string[]>([]);
   const [kind, setKind]             = useState<'' | RequestKind>('');
-  const [prefYear, setPrefYear]     = useState('');
-  const [prefMonth, setPrefMonth]   = useState('');   // YYYY-MM
-  const [schedMonth, setSchedMonth] = useState('');   // YYYY-MM
+  const [prefYears, setPrefYears]   = useState<string[]>([]);
+  const [prefMonthSel, setPrefMonthSel]   = useState<string[]>([]);   // YYYY-MM
+  const [schedMonthSel, setSchedMonthSel] = useState<string[]>([]);   // YYYY-MM
   const [statuses, setStatuses]     = useState<Set<RequestStatus>>(new Set());
   const [archived, setArchived]     = useState<ArchivedView>('active');
-  const [overview, setOverview]     = useState<'pooja' | 'month'>('pooja');
 
   // table
   const [sortKey, setSortKey]   = useState<SortKey>('created_at');
@@ -149,7 +148,6 @@ export default function AdminHomamRequestsPanel() {
     setSelected((cur) => { const n = new Set(cur); ids.forEach((i) => n.delete(i)); return n; });
   }, []);
 
-  // Rows matching everything except the pooja filter — the overview counts from these.
   const baseFiltered = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return rows.filter((r) => {
@@ -157,20 +155,20 @@ export default function AdminHomamRequestsPanel() {
       if (archived === 'archived' && !r.archived_at) return false;
       if (kind && r.kind !== kind) return false;
       if (statuses.size && !statuses.has(r.status)) return false;
-      if (prefYear && !r.prefYM.startsWith(prefYear)) return false;
-      if (prefMonth && r.prefYM !== prefMonth) return false;
-      if (schedMonth && r.schedYM !== schedMonth) return false;
+      if (prefYears.length && !prefYears.includes(r.prefYM.slice(0, 4))) return false;
+      if (prefMonthSel.length && !prefMonthSel.includes(r.prefYM)) return false;
+      if (schedMonthSel.length && !schedMonthSel.includes(r.schedYM)) return false;
       if (needle) {
         const hay = `${r.request_ref} ${r.devotee_name} ${r.phone} ${r.email} ${r.city ?? ''} ${r.homam_type} ${r.message ?? ''} ${r.admin_notes ?? ''}`.toLowerCase();
         if (!hay.includes(needle)) return false;
       }
       return true;
     });
-  }, [rows, q, kind, statuses, prefYear, prefMonth, schedMonth, archived]);
+  }, [rows, q, kind, statuses, prefYears, prefMonthSel, schedMonthSel, archived]);
 
   const filtered = useMemo(
-    () => (pooja ? baseFiltered.filter((r) => r.poojas.includes(pooja)) : baseFiltered),
-    [baseFiltered, pooja],
+    () => (poojaSel.length ? baseFiltered.filter((r) => r.poojas.some((p) => poojaSel.includes(p))) : baseFiltered),
+    [baseFiltered, poojaSel],
   );
 
   const sorted = useMemo(() => {
@@ -186,38 +184,8 @@ export default function AdminHomamRequestsPanel() {
 
   const pageCount = Math.max(1, Math.ceil(sorted.length / pageSize));
   const pageRows  = sorted.slice(page * pageSize, page * pageSize + pageSize);
-  useEffect(() => { setPage(0); }, [q, pooja, kind, prefYear, prefMonth, schedMonth, statuses, archived, pageSize]);
+  useEffect(() => { setPage(0); }, [q, poojaSel, kind, prefYears, prefMonthSel, schedMonthSel, statuses, archived, pageSize]);
   useEffect(() => { if (page >= pageCount) setPage(pageCount - 1); }, [page, pageCount]);
-
-  // Overview groupings
-  const byPooja = useMemo(() => {
-    const m = new Map<string, { total: number; request: number; interest: number; open: number; scheduled: number; completed: number }>();
-    for (const r of baseFiltered) {
-      for (const p of r.poojas) {
-        const g = m.get(p) ?? { total: 0, request: 0, interest: 0, open: 0, scheduled: 0, completed: 0 };
-        g.total++;
-        g[r.kind]++;
-        if (['new', 'contacted', 'approved'].includes(r.status)) g.open++;
-        if (r.status === 'scheduled') g.scheduled++;
-        if (r.status === 'completed') g.completed++;
-        m.set(p, g);
-      }
-    }
-    return [...m.entries()].sort((a, b) => b[1].total - a[1].total);
-  }, [baseFiltered]);
-
-  const byMonth = useMemo(() => {
-    const m = new Map<string, { total: number; scheduled: number; poojas: Map<string, number> }>();
-    for (const r of baseFiltered.filter((x) => !pooja || x.poojas.includes(pooja))) {
-      const key = r.prefYM || '—';
-      const g = m.get(key) ?? { total: 0, scheduled: 0, poojas: new Map() };
-      g.total++;
-      if (r.status === 'scheduled') g.scheduled++;
-      for (const p of r.poojas) g.poojas.set(p, (g.poojas.get(p) ?? 0) + 1);
-      m.set(key, g);
-    }
-    return [...m.entries()].sort((a, b) => (a[0] === '—' ? 1 : b[0] === '—' ? -1 : a[0].localeCompare(b[0])));
-  }, [baseFiltered, pooja]);
 
   // Filter option lists
   const poojaOptions = useMemo(() => {
@@ -240,9 +208,9 @@ export default function AdminHomamRequestsPanel() {
     };
   }, [rows]);
 
-  const anyFilter = !!(q || pooja || kind || prefYear || prefMonth || schedMonth || statuses.size || archived !== 'active');
+  const anyFilter = !!(q || poojaSel.length || kind || prefYears.length || prefMonthSel.length || schedMonthSel.length || statuses.size || archived !== 'active');
   function clearFilters() {
-    setQ(''); setPooja(''); setKind(''); setPrefYear(''); setPrefMonth(''); setSchedMonth(''); setStatuses(new Set()); setArchived('active');
+    setQ(''); setPoojaSel([]); setKind(''); setPrefYears([]); setPrefMonthSel([]); setSchedMonthSel([]); setStatuses(new Set()); setArchived('active');
   }
 
   function toggleSort(k: SortKey) {
@@ -286,75 +254,24 @@ export default function AdminHomamRequestsPanel() {
         <StatCard label="Special event interest" value={counts.interest} tone="green" onClick={() => { clearFilters(); setKind('interest'); }} />
       </div>
 
-      {/* Overview */}
-      <section className="prm-card">
-        <div className="prm-card-head">
-          <div className="prm-tabs">
-            <button className={overview === 'pooja' ? 'on' : ''} onClick={() => setOverview('pooja')}>By Pooja / Homam</button>
-            <button className={overview === 'month' ? 'on' : ''} onClick={() => setOverview('month')}>By Preferred Month</button>
-          </div>
-          <span className="prm-muted">Counts follow the filters below · click to filter</span>
-        </div>
-        {overview === 'pooja' ? (
-          byPooja.length ? (
-            <div className="prm-pooja-grid">
-              {byPooja.map(([name, g]) => (
-                <button key={name} className={`prm-pooja${pooja === name ? ' on' : ''}`} onClick={() => setPooja(pooja === name ? '' : name)}>
-                  <span className="prm-pooja-name">{name}</span>
-                  <span className="prm-pooja-total">{g.total}</span>
-                  <span className="prm-pooja-meta">
-                    {g.request > 0 && <span>{g.request} request{g.request > 1 ? 's' : ''}</span>}
-                    {g.interest > 0 && <span>{g.interest} interest</span>}
-                    {g.open > 0 && <span className="prm-dot-amber">{g.open} open</span>}
-                    {g.scheduled > 0 && <span className="prm-dot-violet">{g.scheduled} scheduled</span>}
-                    {g.completed > 0 && <span>{g.completed} done</span>}
-                  </span>
-                </button>
-              ))}
-            </div>
-          ) : <p className="prm-muted prm-pad">No requests match the filters.</p>
-        ) : (
-          byMonth.length ? (
-            <div className="prm-month-list">
-              {byMonth.map(([ym, g]) => (
-                <button key={ym} className={`prm-month${prefMonth === ym ? ' on' : ''}`} disabled={ym === '—'}
-                  onClick={() => setPrefMonth(prefMonth === ym ? '' : ym)}>
-                  <span className="prm-month-name">{ym === '—' ? 'No month given' : ymLabel(ym)}</span>
-                  <span className="prm-month-total">{g.total}</span>
-                  <span className="prm-month-poojas">
-                    {[...g.poojas.entries()].sort((a, b) => b[1] - a[1]).map(([p, n]) => <span key={p}>{p} · {n}</span>)}
-                  </span>
-                </button>
-              ))}
-            </div>
-          ) : <p className="prm-muted prm-pad">No requests match the filters.</p>
-        )}
-      </section>
-
       {/* Filters */}
       <section className="prm-card prm-filters">
         <input className="prm-input prm-search" placeholder="Search name, phone, email, ref, notes…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select className="prm-input" value={pooja} onChange={(e) => setPooja(e.target.value)}>
-          <option value="">All poojas / homams</option>
-          {poojaOptions.map((p) => <option key={p} value={p}>{p}</option>)}
-        </select>
+        <MultiSelect allLabel="All poojas / homams" unit="poojas" searchable
+          options={poojaOptions.map((p) => ({ value: p, label: p }))} value={poojaSel} onChange={setPoojaSel} />
         <select className="prm-input" value={kind} onChange={(e) => setKind(e.target.value as '' | RequestKind)}>
           <option value="">Requests + Special events</option>
           <option value="request">Requests only</option>
           <option value="interest">Special event interest only</option>
         </select>
-        <select className="prm-input" value={prefYear} onChange={(e) => { setPrefYear(e.target.value); setPrefMonth(''); }}>
-          <option value="">Any year</option>
-          {years.map((y) => <option key={y} value={y}>{y}</option>)}
-        </select>
-        <select className="prm-input" value={prefMonth} onChange={(e) => setPrefMonth(e.target.value)}>
-          <option value="">Any preferred month</option>
-          {prefMonths.filter((m) => !prefYear || m.startsWith(prefYear)).map((m) => <option key={m} value={m}>{ymLabel(m)}</option>)}
-        </select>
-        <select className="prm-input" value={schedMonth} onChange={(e) => setSchedMonth(e.target.value)}>
-          <option value="">Any scheduled month</option>
-          {schedMonths.map((m) => <option key={m} value={m}>{ymLabel(m)}</option>)}
-        </select>
+        <MultiSelect allLabel="Any year" unit="years"
+          options={years.map((y) => ({ value: y, label: y }))} value={prefYears}
+          onChange={(v) => { setPrefYears(v); setPrefMonthSel((cur) => (v.length ? cur.filter((m) => v.includes(m.slice(0, 4))) : cur)); }} />
+        <MultiSelect allLabel="Any preferred month" unit="months"
+          options={prefMonths.filter((m) => !prefYears.length || prefYears.includes(m.slice(0, 4))).map((m) => ({ value: m, label: ymLabel(m) }))}
+          value={prefMonthSel} onChange={setPrefMonthSel} />
+        <MultiSelect allLabel="Any scheduled month" unit="months"
+          options={schedMonths.map((m) => ({ value: m, label: ymLabel(m) }))} value={schedMonthSel} onChange={setSchedMonthSel} />
         <select className="prm-input" value={archived} onChange={(e) => setArchived(e.target.value as ArchivedView)}>
           <option value="active">Active</option>
           <option value="archived">Archived</option>
@@ -478,6 +395,62 @@ export default function AdminHomamRequestsPanel() {
           onChanged={(u) => upsert([u])}
           onDeleted={(id) => { remove([id]); setOpenId(null); }}
         />
+      )}
+    </div>
+  );
+}
+
+function MultiSelect({ allLabel, unit, options, value, onChange, searchable }: {
+  allLabel: string; unit: string; options: { value: string; label: string }[];
+  value: string[]; onChange: (v: string[]) => void; searchable?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const [find, setFind] = useState('');
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [open]);
+
+  const shown = find ? options.filter((o) => o.label.toLowerCase().includes(find.toLowerCase())) : options;
+  const label =
+    value.length === 0 ? allLabel
+    : value.length === 1 ? options.find((o) => o.value === value[0])?.label ?? value[0]
+    : `${value.length} ${unit}`;
+  const toggle = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
+
+  return (
+    <div className="prm-ms" ref={ref}>
+      <button type="button" className={`prm-input prm-ms-btn${value.length ? ' has' : ''}`} onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        <span className="prm-ms-label">{label}</span>
+        {value.length > 0 && (
+          <span className="prm-ms-clear" role="button" aria-label="Clear" onClick={(e) => { e.stopPropagation(); onChange([]); }}>×</span>
+        )}
+        <span className="prm-ms-caret">▾</span>
+      </button>
+      {open && (
+        <div className="prm-ms-pop">
+          {searchable && options.length > 6 && (
+            <input className="prm-input prm-input-sm prm-ms-find" placeholder="Search…" value={find} onChange={(e) => setFind(e.target.value)} autoFocus />
+          )}
+          <div className="prm-ms-actions">
+            <button type="button" className="prm-link" onClick={() => onChange([...new Set([...value, ...shown.map((o) => o.value)])])}>Select all</button>
+            <button type="button" className="prm-link" onClick={() => onChange([])} disabled={!value.length}>Clear</button>
+          </div>
+          <div className="prm-ms-list">
+            {shown.length ? shown.map((o) => (
+              <label key={o.value} className="prm-ms-opt">
+                <input type="checkbox" checked={value.includes(o.value)} onChange={() => toggle(o.value)} />
+                <span>{o.label}</span>
+              </label>
+            )) : <p className="prm-muted prm-ms-none">{options.length ? 'No matches' : 'Nothing to choose yet'}</p>}
+          </div>
+        </div>
       )}
     </div>
   );
@@ -908,29 +881,6 @@ const CSS = `
 .prm-stat-value { font-size: 22px; font-weight: 700; }
 .prm-stat-label { font-size: 12px; color: #64748b; }
 
-.prm-tabs { display: inline-flex; background: #f1f5f9; border-radius: 8px; padding: 3px; }
-.prm-tabs button { border: none; background: none; padding: 6px 12px; border-radius: 6px; font-size: 12.5px; color: #475569; cursor: pointer; font-weight: 500; }
-.prm-tabs button.on { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-
-.prm-pooja-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; padding: 12px; }
-.prm-pooja { text-align: left; border: 1px solid #e2e8f0; background: #fff; border-radius: 10px; padding: 10px 12px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; transition: border-color .15s, background .15s; }
-.prm-pooja:hover { border-color: #93c5fd; }
-.prm-pooja.on { border-color: #2563eb; background: #eff6ff; }
-.prm-pooja-name { font-weight: 600; font-size: 13px; }
-.prm-pooja-total { font-size: 18px; font-weight: 700; color: #2563eb; line-height: 1; }
-.prm-pooja-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11.5px; color: #64748b; }
-.prm-dot-amber { color: #b45309; } .prm-dot-violet { color: #6d28d9; }
-
-.prm-month-list { display: flex; flex-direction: column; padding: 6px 12px 12px; }
-.prm-month { display: grid; grid-template-columns: 130px 40px 1fr; align-items: center; gap: 12px; text-align: left; border: none; border-bottom: 1px solid #f1f5f9; background: none; padding: 9px 6px; cursor: pointer; border-radius: 6px; }
-.prm-month:hover:not(:disabled) { background: #f8fafc; }
-.prm-month.on { background: #eff6ff; }
-.prm-month:disabled { cursor: default; opacity: .75; }
-.prm-month-name { font-weight: 600; }
-.prm-month-total { font-weight: 700; color: #2563eb; font-size: 15px; }
-.prm-month-poojas { display: flex; flex-wrap: wrap; gap: 4px 6px; }
-.prm-month-poojas span { background: #f1f5f9; border-radius: 99px; padding: 2px 8px; font-size: 11.5px; color: #334155; }
-
 .prm-filters { padding: 12px; display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 8px; }
 .prm-search { grid-column: span 1; }
 .prm-status-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -1017,13 +967,27 @@ const CSS = `
 .prm-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin: 4px 0 8px; }
 .prm-check { flex-direction: row !important; align-items: center; gap: 6px !important; color: #0f172a !important; font-size: 12.5px !important; }
 
+.prm-ms { position: relative; }
+.prm-ms-btn { display: flex; align-items: center; gap: 6px; text-align: left; cursor: pointer; }
+.prm-ms-btn.has { border-color: #93c5fd; background: #eff6ff; color: #1e40af; font-weight: 500; }
+.prm-ms-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prm-ms-clear { color: #64748b; font-size: 15px; line-height: 1; padding: 0 2px; border-radius: 4px; }
+.prm-ms-clear:hover { color: #b91c1c; background: #fee2e2; }
+.prm-ms-caret { color: #64748b; font-size: 11px; }
+.prm-ms-pop { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 100%; width: max-content; max-width: 340px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 12px 32px rgba(15,23,42,.16); padding: 8px; }
+.prm-ms-find { width: 100%; margin-bottom: 6px; }
+.prm-ms-actions { display: flex; justify-content: space-between; padding: 2px 4px 6px; border-bottom: 1px solid #f1f5f9; margin-bottom: 4px; }
+.prm-ms-list { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; }
+.prm-ms-opt { display: flex; align-items: center; gap: 8px; padding: 6px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.prm-ms-opt:hover { background: #f1f5f9; }
+.prm-ms-opt input { width: 15px; height: 15px; cursor: pointer; }
+.prm-ms-none { padding: 8px 6px; margin: 0; }
+
 @media (max-width: 900px) {
   .prm-filters { grid-template-columns: 1fr 1fr; }
   .prm-search { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
   .prm-filters, .prm-kv-grid, .prm-form, .prm-sched, .prm-check-grid { grid-template-columns: 1fr; }
-  .prm-month { grid-template-columns: 1fr auto; }
-  .prm-month-poojas { grid-column: 1 / -1; }
 }
 `;
