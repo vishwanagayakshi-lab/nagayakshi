@@ -1,10 +1,10 @@
 ---
 export const prerender = false;
 
-import Layout from '../../layouts/Layout.astro';
-import HomamRequestForm from '../../components/booking/HomamRequestForm';
-import { tPage } from '../../i18n/pageMessages';
-import { pageMeta } from '../../i18n/seo';
+import Layout from '../layouts/Layout.astro';
+import HomamRequestForm from '../components/booking/HomamRequestForm';
+import { tPage } from '../i18n/pageMessages';
+import { pageMeta } from '../i18n/seo';
 
 const locale = Astro.currentLocale ?? 'en';
 const t = tPage('pooja-request', locale);

@@ -13,6 +13,11 @@ if (!LOCALES.includes(lang as any)) {
   return Astro.redirect(target === '/' ? '/' : target);
 }
 
+// The Pooja Request form moved to /pooja-request; keep old localized links working.
+if (slug === 'support/pooja-request') {
+  return Astro.redirect(`/${lang}/pooja-request${Astro.url.search}`, 301);
+}
+
 // Reuse the existing pages under /<locale>/... — no duplicate page files needed.
 // Admin, API, and booking flows are deliberately NOT matched here (not just
 // filtered out): they have their own session/auth handling and were never

@@ -14,6 +14,11 @@ export default defineConfig({
   integrations: [
     react(),
   ],
+  // The Pooja Request form moved from /support/pooja-request to /pooja-request.
+  // Keep the old link working (printed QR posters, shared WhatsApp links).
+  redirects: {
+    '/support/pooja-request': '/pooja-request',
+  },
   i18n: {
     locales: LOCALES,
     defaultLocale: DEFAULT_LOCALE,
