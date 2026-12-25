@@ -28,6 +28,7 @@ export const HOMAM_TYPES = [
   'Pitru Shanti Homam',
   'Pancha Kosha Pindam',
   'Kula Deivam / Dharma Deiva Pooja',
+  'Thamboola Prasnam',
   'Other / Not Sure',
 ] as const;
 
@@ -48,9 +49,10 @@ export interface PoojaChoice {
 // A devotee may pick several in one go. Monthly poojas (Ayilyam, Noorum Paalum,
 // Sarvaishwarya Karyasiddhi) follow the temple calendar and are not on the form.
 // HOMAM_TYPES stays complete for the admin panel.
-export const REQUEST_GROUPS = ['Protection & Removal of Obstacles', 'Blessings & Wellbeing', 'Ancestors & Family Deities', 'At Your Home'] as const;
+export const REQUEST_GROUPS = ['Prasnam & Guidance', 'Protection & Removal of Obstacles', 'Blessings & Wellbeing', 'Ancestors & Family Deities', 'At Your Home'] as const;
 
 export const REQUEST_CHOICES: PoojaChoice[] = [
+  { group: 'Prasnam & Guidance', name: 'Thamboola Prasnam', desc: 'Prasnam with betel leaves to find the cause of problems and the right remedies' },
   { group: 'Protection & Removal of Obstacles', name: 'Ganapathi Homam', desc: 'Removes obstacles; for auspicious beginnings' },
   { group: 'Protection & Removal of Obstacles', name: 'Sudarshana Homam', desc: 'Protection and removal of negative influences' },
   { group: 'Protection & Removal of Obstacles', name: 'Jwalamukhi Homam', desc: 'To Goddess Jwalamukhi, for protection and strength' },
